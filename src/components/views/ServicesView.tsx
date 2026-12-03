@@ -42,10 +42,9 @@ export function ServicesView() {
         <div className="glow-blob -top-20 left-1/3 h-56 w-56 bg-terracotta/15 dark:bg-violet/20" aria-hidden="true" />
         <div className="mx-auto w-full max-w-6xl px-4 pb-12 pt-14 sm:px-6 md:pb-16 md:pt-20">
           <Reveal>
-            <span className="eyebrow">Services</span>
             <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
               Services I Offer —{' '}
-              <span className="font-display-italic text-primary">Build, Automate, and Scale Your Work.</span>
+              <span className="text-primary">Build, Automate, and Scale Your Work.</span>
             </h1>
             <p className="mt-4 max-w-2xl font-display-italic text-lg leading-relaxed text-muted-foreground sm:text-xl">
               Focused engagements with clear deliverables — from a fast business website to an
@@ -68,19 +67,19 @@ export function ServicesView() {
                 >
                   <Card className="card-hover h-full rounded-xl border-border">
                     <CardContent className="flex h-full flex-col gap-4 p-6">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110">
-                        <service.icon className="h-6 w-6" aria-hidden="true" />
-                      </span>
-                      <div>
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110">
+                          <service.icon className="h-5 w-5" aria-hidden="true" />
+                        </span>
                         <h2 className="font-display text-lg font-semibold tracking-tight">{service.title}</h2>
-                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{service.tagline}</p>
                       </div>
+                      <p className="text-sm leading-relaxed text-muted-foreground">{service.tagline}</p>
                       <div className="flex flex-wrap gap-1.5">
                         {service.whoItsFor.slice(0, 3).map((a) => (
                           <Badge
                             key={a.audience}
                             variant="outline"
-                            className="rounded-full px-2.5 text-[11px] font-medium"
+                            className="rounded-full px-2.5 text-xs font-medium"
                           >
                             {a.audience}
                           </Badge>
@@ -106,7 +105,6 @@ export function ServicesView() {
       <section aria-label="Working principles" className="mt-12 border-y border-border/60 bg-card/40">
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <span className="eyebrow">How I Work</span>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
               Principles behind every engagement
             </h2>
@@ -116,10 +114,12 @@ export function ServicesView() {
               <StaggerItem key={p.title}>
                 <Card className="h-full rounded-xl border-border bg-background/60">
                   <CardContent className="flex flex-col gap-3 p-6">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                      <p.icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <h3 className="font-display text-lg font-semibold tracking-tight">{p.title}</h3>
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                        <p.icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <h3 className="font-display text-lg font-semibold tracking-tight">{p.title}</h3>
+                    </div>
                     <p className="text-sm leading-relaxed text-muted-foreground">{p.description}</p>
                   </CardContent>
                 </Card>

@@ -24,7 +24,6 @@ export function PlaceholderView({ route }: PlaceholderViewProps) {
           <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary cta-glow">
             <Construction className="h-7 w-7" aria-hidden="true" />
           </span>
-          <span className="eyebrow">{title}</span>
           <h1 className="max-w-xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
             This page is coming in the next build phase
           </h1>

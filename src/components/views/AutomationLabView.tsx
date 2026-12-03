@@ -35,7 +35,7 @@ function AutomationCard({ caseStudy }: { caseStudy: AutomationCaseStudy }) {
           <span className="relative font-mono text-xl font-bold text-white/90 transition-transform duration-500 group-hover:scale-110">
             {caseStudy.glyph}
           </span>
-          <span className="absolute right-3 top-3 rounded-full bg-black/25 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">
+          <span className="absolute right-3 top-3 rounded-full bg-black/25 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur">
             {caseStudy.metrics[0].value} {caseStudy.metrics[0].label}
           </span>
         </div>
@@ -75,10 +75,9 @@ export function AutomationLabView() {
         <div className="glow-blob bottom-0 left-1/4 h-48 w-48 bg-amberglow/15 dark:bg-plum/20" aria-hidden="true" />
         <div className="mx-auto w-full max-w-6xl px-4 pb-12 pt-14 sm:px-6 md:pb-16 md:pt-20">
           <Reveal>
-            <span className="eyebrow">Automation Lab</span>
             <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
               Business Workflows with{' '}
-              <span className="font-display-italic text-primary">n8n, Zapier &amp; AI</span>
+              <span className="text-primary">n8n, Zapier &amp; AI</span>
             </h1>
             <p className="mt-4 max-w-2xl font-display-italic text-lg leading-relaxed text-muted-foreground sm:text-xl">
               I connect your tools into workflows that run themselves — saving real hours every
@@ -122,7 +121,6 @@ export function AutomationLabView() {
       <section aria-label="How it works">
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <Reveal>
-            <span className="eyebrow">The Process</span>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
               How It Works
             </h2>
@@ -131,7 +129,7 @@ export function AutomationLabView() {
             {automationHowItWorks.map((step, i) => (
               <StaggerItem key={step.step} className="relative">
                 <div className="flex h-full flex-col gap-3 rounded-xl border border-border bg-card p-5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 font-display text-base font-bold text-primary">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 font-display text-base font-bold text-rust">
                     {i + 1}
                   </span>
                   <h3 className="font-display text-lg font-semibold tracking-tight">{step.step}</h3>
@@ -176,7 +174,6 @@ export function AutomationLabView() {
       <section aria-label="Featured case studies">
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <Reveal>
-            <span className="eyebrow">Featured Case Studies</span>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
               Workflows that already run
             </h2>

@@ -49,7 +49,6 @@ export function BlogDetailView({ slug }: { slug: string }) {
   if (!post) {
     return (
       <section className="mx-auto flex w-full max-w-6xl flex-col items-center gap-5 px-4 py-24 text-center sm:px-6">
-        <span className="eyebrow">Not Found</span>
         <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
           That article does not exist
         </h1>
@@ -145,7 +144,6 @@ export function BlogDetailView({ slug }: { slug: string }) {
         <div className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 md:py-16">
           {/* Overview */}
           <Reveal>
-            <span className="eyebrow">Overview</span>
             <p className="mt-3 text-lg leading-relaxed">{post.overview}</p>
           </Reveal>
 
@@ -240,7 +238,6 @@ export function BlogDetailView({ slug }: { slug: string }) {
           {/* Lessons learned */}
           <Reveal className="mt-12">
             <div className="rounded-2xl border border-border bg-card p-6 shadow-warm sm:p-8 dark:shadow-dusk">
-              <span className="eyebrow">Takeaways</span>
               <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
                 Lessons Learned
               </h2>

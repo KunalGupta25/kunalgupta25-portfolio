@@ -31,7 +31,7 @@ export function BrowserPanel({ title, children, className }: BrowserPanelProps) 
           <span className="h-2.5 w-2.5 rounded-full bg-amberglow/70 dark:bg-violet/60" />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/60 dark:bg-plum/80" />
         </span>
-        <span className="ml-1 flex min-w-0 flex-1 items-center gap-1.5 truncate rounded-full border border-border bg-background px-3 py-1 text-[11px] text-muted-foreground">
+        <span className="ml-1 flex min-w-0 flex-1 items-center gap-1.5 truncate rounded-full border border-border bg-background px-3 py-1 text-xs text-muted-foreground">
           <Lock className="h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
           <span className="truncate">{title}</span>
         </span>
@@ -66,7 +66,7 @@ export function MockSkeleton({ rows = 3, wide = true }: { rows?: number; wide?: 
 export function MockChat() {
   return (
     <div className="flex flex-col gap-3" aria-hidden="true">
-      <div className="ml-auto w-3/5 rounded-lg rounded-br-sm bg-primary/15 px-3 py-2 text-[11px] leading-snug">
+      <div className="ml-auto w-3/5 rounded-lg rounded-br-sm bg-primary/15 px-3 py-2 text-xs leading-snug">
         Explain chapter 3 with references to my notes
       </div>
       <div className="flex max-w-[85%] flex-col gap-1.5 rounded-lg rounded-bl-sm border border-border bg-card px-3 py-2">

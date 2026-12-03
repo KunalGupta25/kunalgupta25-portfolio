@@ -29,7 +29,7 @@ function HeroIllustration() {
             <span className="h-3 w-3 rounded-full bg-white/20" />
           </div>
           <div className="font-mono text-6xl font-bold text-white/90 sm:text-7xl">{'</>'}</div>
-          <div className="flex flex-col gap-2 font-mono text-[11px] leading-relaxed text-white/70">
+          <div className="flex flex-col gap-2 font-mono text-xs leading-relaxed text-white/70">
             <span>$ npm run build-idea</span>
             <span className="text-white/85">&gt; shipping... done in 0.42s</span>
             <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-white/90">
@@ -46,7 +46,7 @@ function HeroIllustration() {
         </span>
         <div className="flex flex-col">
           <span className="text-xs font-semibold">AI Automation</span>
-          <span className="text-[11px] text-muted-foreground">agents &amp; workflows</span>
+          <span className="text-xs text-muted-foreground">agents &amp; workflows</span>
         </div>
       </div>
 
@@ -57,7 +57,7 @@ function HeroIllustration() {
         </span>
         <div className="flex flex-col">
           <span className="text-xs font-semibold">Web Apps</span>
-          <span className="text-[11px] text-muted-foreground">fast &amp; SEO-ready</span>
+          <span className="text-xs text-muted-foreground">fast &amp; SEO-ready</span>
         </div>
       </div>
     </div>
@@ -99,7 +99,7 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
           <p className="text-sm leading-relaxed text-muted-foreground">{project.description}</p>
           <div className="flex flex-wrap gap-1.5 pt-1">
             {project.tags.map((tag) => (
-              <Badge key={tag} variant="outline" className="rounded-full px-2.5 text-[11px] font-medium">
+              <Badge key={tag} variant="outline" className="rounded-full px-2.5 text-xs font-medium">
                 {tag}
               </Badge>
             ))}
@@ -119,9 +119,6 @@ export function HomeView() {
       <section className="relative overflow-hidden">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-16 pt-12 sm:px-6 md:py-20 lg:grid-cols-2 lg:gap-16">
           <div className="flex flex-col items-start gap-6">
-            <Reveal>
-              <span className="eyebrow">{heroCopy.eyebrow}</span>
-            </Reveal>
             <Reveal delay={0.05}>
               <h1 className="font-display text-4xl font-bold leading-[1.15] tracking-tight sm:text-5xl md:text-6xl">
                 {heroCopy.name}
@@ -180,7 +177,6 @@ export function HomeView() {
       <section className="border-y border-border/60 bg-card/40">
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <span className="eyebrow">What I Do</span>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
               Websites, automations and AI tools
             </h2>
@@ -195,13 +191,13 @@ export function HomeView() {
                 >
                   <Card className="card-hover h-full rounded-xl border-border">
                     <CardContent className="flex h-full flex-col gap-4 p-6">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110">
-                        <service.icon className="h-6 w-6" aria-hidden="true" />
-                      </span>
-                      <div>
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110">
+                          <service.icon className="h-5 w-5" aria-hidden="true" />
+                        </span>
                         <h3 className="font-display text-lg font-semibold tracking-tight">{service.title}</h3>
-                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{service.tagline}</p>
                       </div>
+                      <p className="text-sm leading-relaxed text-muted-foreground">{service.tagline}</p>
                       <span className="mt-auto inline-flex items-center gap-1 text-sm font-medium text-primary">
                         Learn more
                         <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
@@ -220,7 +216,6 @@ export function HomeView() {
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-20">
           <Reveal className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="eyebrow">Portfolio</span>
               <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
                 Selected Work
               </h2>

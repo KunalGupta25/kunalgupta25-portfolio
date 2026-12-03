@@ -22,25 +22,25 @@ const labSections = [
     icon: Hammer,
     title: 'Hands-on AI',
     description:
-      'Prompt engineering, fine-tuning studies, structured extraction — tested on real tasks, measured against real baselines.',
+      'Prompt engineering, fine-tuning studies and structured extraction, tested on real tasks and measured against real baselines.',
   },
   {
     icon: Workflow,
     title: 'MCP Tools',
     description:
-      'Typed tool servers built on the Model Context Protocol: search, fetch, summarize — the plumbing behind grounded agents.',
+      'Typed tool servers built on the Model Context Protocol: search, fetch and summarize, the plumbing behind grounded agents.',
   },
   {
     icon: FlaskConical,
     title: 'Working Demos',
     description:
-      'Small but complete demos of each experiment — no screenshots of vaporware. If it is listed here, it runs.',
+      'Small but complete demos of each experiment, no screenshots of vaporware. If it is listed here, it runs.',
   },
   {
     icon: Microscope,
     title: 'Research Projects',
     description:
-      'Longer investigations: retrieval quality, agentic patterns, evaluation methods — documented from hypothesis to result.',
+      'Longer investigations: retrieval quality, agentic patterns and evaluation methods, documented from hypothesis to result.',
   },
 ]
 
@@ -58,7 +58,7 @@ const featuredExperiments: FeaturedExperiment[] = [
     title: 'Agentic Research Assistant',
     tags: ['RAG'],
     description:
-      'An agent that researches a topic end to end — searching sources, extracting findings with per-claim citations, and assembling a structured brief.',
+      'An agent that researches a topic end to end, searching sources, extracting findings with per-claim citations, and assembling a structured brief.',
     href: '#/projects/agentic-research-assistant',
     gradient: 'from-violet via-plum to-ink',
     glyph: '<research/>',
@@ -67,7 +67,7 @@ const featuredExperiments: FeaturedExperiment[] = [
     title: 'Personal Knowledge Agent',
     tags: ['MCP', 'Knowledge'],
     description:
-      'A personal AI agent connected to my notes, highlights and project docs through MCP — grounded answers from my own knowledge base.',
+      'A personal AI agent connected to my notes, highlights and project docs through MCP, with grounded answers from my own knowledge base.',
     href: '#/projects/personal-knowledge-agent',
     gradient: 'from-plum via-violet to-night',
     glyph: '<agent/>',
@@ -76,9 +76,9 @@ const featuredExperiments: FeaturedExperiment[] = [
     title: 'AI Coding Companion',
     tags: ['Tools', 'VS Code', 'Agents'],
     description:
-      'An editor-integrated assistant experiment exploring tool use and agentic coding patterns — read the write-up on the blog.',
+      'An editor-integrated assistant experiment exploring tool use and agentic coding patterns; read the write-up on the blog.',
     href: '#/blog/idea-to-prototype-ai-workflows',
-    gradient: 'from-terracotta via-amberglow to-sand',
+    gradient: 'from-ink via-terracotta to-rust',
     glyph: '<companion/>',
   },
 ]
@@ -94,13 +94,12 @@ export function AILabView() {
         <div className="glow-blob -bottom-16 right-1/4 h-48 w-48 bg-amberglow/15 dark:bg-plum/20" aria-hidden="true" />
         <div className="mx-auto w-full max-w-6xl px-4 pb-12 pt-14 sm:px-6 md:pb-16 md:pt-20">
           <Reveal>
-            <span className="eyebrow">AI Lab</span>
             <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
               Experiments, Tools &amp;{' '}
-              <span className="font-display-italic text-primary">Research.</span>
+              <span className="text-primary">Research.</span>
             </h1>
             <p className="mt-4 max-w-2xl font-display-italic text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              A working lab where AI ideas get tested in the open — every experiment documented,
+              A working lab where AI ideas get tested in the open: every experiment documented,
               every demo shippable.
             </p>
           </Reveal>
@@ -114,7 +113,7 @@ export function AILabView() {
                   <chip.icon className="h-4 w-4 text-primary" aria-hidden="true" />
                   {chip.label}
                   <span className="hidden text-xs font-normal text-muted-foreground sm:inline">
-                    — {chip.note}
+                    {chip.note}
                   </span>
                 </span>
               ))}
@@ -131,10 +130,12 @@ export function AILabView() {
               <StaggerItem key={section.title}>
                 <Card className="card-hover h-full rounded-xl border-border">
                   <CardContent className="flex h-full flex-col gap-3 p-6">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                      <section.icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <h2 className="font-display text-lg font-semibold tracking-tight">{section.title}</h2>
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                        <section.icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <h2 className="font-display text-lg font-semibold tracking-tight">{section.title}</h2>
+                    </div>
                     <p className="text-sm leading-relaxed text-muted-foreground">{section.description}</p>
                   </CardContent>
                 </Card>
@@ -148,7 +149,6 @@ export function AILabView() {
       <section aria-label="Featured experiments">
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <Reveal>
-            <span className="eyebrow">Featured Experiments</span>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
               Currently running in the lab
             </h2>
@@ -172,7 +172,7 @@ export function AILabView() {
                       )}
                     >
                       <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:18px_18px]" />
-                      <span className="relative font-mono text-lg font-bold text-white/90 transition-transform duration-500 group-hover:scale-110">
+                      <span className="relative font-mono text-lg font-bold text-white transition-transform duration-500 group-hover:scale-110">
                         {experiment.glyph}
                       </span>
                     </div>
@@ -182,7 +182,7 @@ export function AILabView() {
                           <Badge
                             key={tag}
                             variant="outline"
-                            className="rounded-full px-2.5 text-[11px] font-medium"
+                            className="rounded-full px-2.5 text-xs font-medium"
                           >
                             {tag}
                           </Badge>

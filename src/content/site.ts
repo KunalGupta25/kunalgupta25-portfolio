@@ -109,9 +109,9 @@ export const projects: Project[] = [
     title: 'Anil Agro',
     subtitle: 'Business Website',
     description:
-      'A clean, professional website for a coconut and agro export business — SEO-ready and built to turn visitors into lead enquiries.',
+      'A clean, professional website for a coconut and agro export business, SEO-ready and built to turn visitors into lead enquiries.',
     tags: ['Business Website', 'SEO', 'Lead Generation'],
-    coverGradient: 'from-terracotta via-amberglow to-sand',
+    coverGradient: 'from-rust via-terracotta to-ink',
     glyph: '<agro/>',
     featured: true,
   },
@@ -120,9 +120,9 @@ export const projects: Project[] = [
     title: 'Plexi AI Study Hub',
     subtitle: 'AI Learning Platform',
     description:
-      'An AI study platform built on RAG and MCP for grounded, personalized learning — conversational knowledge spaces with a built-in AI tutor.',
+      'An AI study platform built on RAG and MCP for grounded, personalized learning, with conversational knowledge spaces and a built-in AI tutor.',
     tags: ['AI Platform', 'RAG', 'MCP', 'Full-Stack'],
-    coverGradient: 'from-violet via-plum to-lilac',
+    coverGradient: 'from-violet via-plum to-night',
     glyph: '<study/>',
     featured: true,
   },
@@ -133,7 +133,7 @@ export const projects: Project[] = [
     description:
       'An office-first knowledge management app that captures, organizes and connects ideas with AI. Offline-first by design.',
     tags: ['Offline-first AI', 'Productivity', 'Knowledge'],
-    coverGradient: 'from-rust via-terracotta to-amberglow',
+    coverGradient: 'from-ink via-rust to-terracotta',
     glyph: '<notes/>',
     featured: true,
   },
@@ -142,7 +142,7 @@ export const projects: Project[] = [
     title: 'AI Experiments',
     subtitle: 'Research & Prototyping',
     description:
-      'A space for exploring, testing and prototyping AI ideas, tools and capabilities — from quick prompts to full agentic workflows.',
+      'A space for exploring, testing and prototyping AI ideas, tools and capabilities, from quick prompts to full agentic workflows.',
     tags: ['Research', 'Experiments', 'Prototyping'],
     coverGradient: 'from-plum via-violet to-night',
     glyph: '<lab/>',
@@ -232,7 +232,6 @@ export const contact: ContactInfo = {
 }
 
 export const heroCopy = {
-  eyebrow: 'AI & FULL-STACK DEVELOPER',
   name: 'Kunal Gupta',
   subtitle: 'I build websites, AI applications, and automations for businesses and teams.',
   positioning:
@@ -241,6 +240,6 @@ export const heroCopy = {
 
 export const ideaBannerCopy = {
   title: 'Have an idea or a project in mind?',
-  copy: 'Tell me what you are building — I will help you ship it, fast and well.',
+  copy: 'Tell me what you are building. I will help you ship it, fast and well.',
   cta: 'Discuss Your Project',
 }

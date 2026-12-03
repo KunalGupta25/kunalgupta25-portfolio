@@ -71,7 +71,7 @@ export function Navbar() {
           <BrandGlyph />
           <span className="flex flex-col leading-tight">
             <span className="font-mono text-sm font-semibold tracking-tight">kunalgupta25.me</span>
-            <span className="font-display-italic text-[11px] text-muted-foreground">/ LazyHuman</span>
+            <span className="font-display-italic text-xs text-muted-foreground">/ LazyHuman</span>
           </span>
         </a>
 

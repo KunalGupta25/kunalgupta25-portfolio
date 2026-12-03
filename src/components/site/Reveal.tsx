@@ -11,15 +11,14 @@ interface RevealProps {
   y?: number
 }
 
-/** Fade-up-on-scroll wrapper. Animates once when scrolled into view. */
+/** Fade-up wrapper. Animates once on mount — content is never gated behind scroll. */
 export function Reveal({ children, className, delay = 0, y = 24 }: RevealProps) {
   return (
     <motion.div
       className={className}
       initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-48px' }}
-      transition={{ duration: 0.5, delay, ease: 'easeOut' }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, delay, ease: 'easeOut' }}
     >
       {children}
     </motion.div>
@@ -49,8 +48,7 @@ export function Stagger({ children, className }: { children: React.ReactNode; cl
       className={className}
       variants={staggerContainer}
       initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: '-48px' }}
+      animate="show"
     >
       {children}
     </motion.div>

@@ -40,7 +40,7 @@ export function ArrowButton({
       className={cn(
         'group h-11 min-w-[44px] rounded-lg px-5 font-medium',
         variants[variant],
-        variant === 'secondary' && 'border-primary/40 text-primary hover:bg-primary/10',
+        variant === 'secondary' && 'border-primary/40 hover:bg-primary/10',
         variant === 'ghost' && 'text-foreground/80 hover:bg-foreground/5',
         className,
       )}

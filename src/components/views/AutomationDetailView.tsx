@@ -17,7 +17,6 @@ export function AutomationDetailView({ slug }: { slug: string }) {
   if (!study) {
     return (
       <section className="mx-auto flex w-full max-w-6xl flex-col items-center gap-5 px-4 py-24 text-center sm:px-6">
-        <span className="eyebrow">Not Found</span>
         <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
           That workflow case study does not exist
         </h1>
@@ -43,7 +42,6 @@ export function AutomationDetailView({ slug }: { slug: string }) {
               ]}
               className="mb-8"
             />
-            <span className="eyebrow">Workflow Case Study</span>
             <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
               {study.title}
             </h1>
@@ -102,7 +100,6 @@ export function AutomationDetailView({ slug }: { slug: string }) {
       <section aria-label="Workflow diagram">
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <Reveal>
-            <span className="eyebrow">The Flow</span>
             <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
               The Workflow at a Glance
             </h2>
@@ -185,7 +182,6 @@ export function AutomationDetailView({ slug }: { slug: string }) {
               <Sparkles className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <span className="eyebrow">Why It Works</span>
               <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
                 What This Workflow Gives You
               </h2>

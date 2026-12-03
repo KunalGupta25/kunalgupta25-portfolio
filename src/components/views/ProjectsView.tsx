@@ -39,10 +39,10 @@ function ProjectGridCard({ project }: { project: (typeof allProjects)[number] })
         <CardContent className="flex flex-col gap-3 p-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+              <p className="text-xs font-medium text-muted-foreground">
                 {project.category}
               </p>
-              <h3 className="font-display text-xl font-semibold tracking-tight">{project.title}</h3>
+              <h2 className="font-display text-xl font-semibold tracking-tight">{project.title}</h2>
             </div>
             <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -51,7 +51,7 @@ function ProjectGridCard({ project }: { project: (typeof allProjects)[number] })
           <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
           <div className="flex flex-wrap gap-1.5 pt-1">
             {project.tags.slice(0, 3).map((tag) => (
-              <Badge key={tag} variant="outline" className="rounded-full px-2.5 text-[11px] font-medium">
+              <Badge key={tag} variant="outline" className="rounded-full px-2.5 text-xs font-medium">
                 {tag}
               </Badge>
             ))}
@@ -90,10 +90,9 @@ export function ProjectsView() {
         <div className="glow-blob -top-20 right-1/4 h-56 w-56 bg-terracotta/15 dark:bg-violet/20" aria-hidden="true" />
         <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-14 sm:px-6 md:pb-14 md:pt-20">
           <Reveal>
-            <span className="eyebrow">My Work</span>
             <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
               Real Projects.{' '}
-              <span className="font-display-italic text-primary">Real Impact.</span>
+              <span className="text-primary">Real Impact.</span>
             </h1>
             <p className="mt-4 max-w-2xl font-display-italic text-lg leading-relaxed text-muted-foreground sm:text-xl">
               From grounded AI platforms to automations that quietly save hours every week —
@@ -122,7 +121,7 @@ export function ProjectsView() {
                 {f}
                 <span
                   className={cn(
-                    'ml-1.5 rounded-full px-1.5 text-[11px] font-semibold',
+                    'ml-1.5 rounded-full px-1.5 text-xs font-semibold',
                     filter === f ? 'bg-white/20 dark:bg-white/15' : 'bg-muted text-muted-foreground',
                   )}
                 >

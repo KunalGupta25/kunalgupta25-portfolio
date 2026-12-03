@@ -740,10 +740,9 @@ export function StartProjectView() {
         />
         <div className="mx-auto w-full max-w-4xl px-4 pb-8 pt-14 sm:px-6 md:pb-10 md:pt-20">
           <Reveal>
-            <span className="eyebrow">Start Your Project</span>
             <h1 className="mt-3 max-w-3xl font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
               Let&apos;s build something{' '}
-              <span className="font-display-italic text-primary">great together.</span>
+              <span className="text-primary">great together.</span>
             </h1>
             <p className="mt-4 max-w-2xl font-display-italic text-lg leading-relaxed text-muted-foreground sm:text-xl">
               Five quick steps. Your answers are saved as a draft in this browser, so you can

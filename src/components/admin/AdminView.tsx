@@ -82,7 +82,6 @@ export function AdminView() {
     <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 md:py-14">
       {/* Suite header */}
       <Reveal>
-        <p className="eyebrow">Admin Suite</p>
         <h1 className="mt-3 font-display text-3xl leading-tight md:text-4xl">
           kunalgupta25.me — Admin Dashboard &amp; CMS Suite
         </h1>

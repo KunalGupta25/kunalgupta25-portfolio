@@ -14,7 +14,6 @@ export function ServiceDetailView({ slug }: { slug: string }) {
   if (!service) {
     return (
       <section className="mx-auto flex w-full max-w-6xl flex-col items-center gap-5 px-4 py-24 text-center sm:px-6">
-        <span className="eyebrow">Not Found</span>
         <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
           That service does not exist
         </h1>
@@ -64,7 +63,6 @@ export function ServiceDetailView({ slug }: { slug: string }) {
       <section aria-label="About this service" className="border-t border-border/60">
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-2">
           <Reveal>
-            <span className="eyebrow">What It Is</span>
             <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
               What This Service Is
             </h2>
@@ -75,7 +73,6 @@ export function ServiceDetailView({ slug }: { slug: string }) {
             ))}
           </Reveal>
           <Reveal delay={0.05}>
-            <span className="eyebrow">Who It Is For</span>
             <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
               Who This Is For
             </h2>
@@ -108,7 +105,6 @@ export function ServiceDetailView({ slug }: { slug: string }) {
               <ListChecks className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <span className="eyebrow">What You Get</span>
               <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
                 Deliverables
               </h2>
@@ -137,7 +133,6 @@ export function ServiceDetailView({ slug }: { slug: string }) {
               <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <span className="eyebrow">Process</span>
               <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
                 How We Work Together
               </h2>

@@ -19,12 +19,14 @@ export function IdeaBanner() {
         <div className="glow-blob -bottom-20 -right-10 h-64 w-64 bg-amberglow/20 dark:bg-violet/20" aria-hidden="true" />
 
         <div className="relative mx-auto flex max-w-2xl flex-col items-center gap-5">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary cta-glow">
-            <MessageSquareCode className="h-6 w-6" aria-hidden="true" />
+          <div className="flex items-center justify-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary cta-glow">
+              <MessageSquareCode className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+              {ideaBannerCopy.title}
+            </h2>
           </div>
-          <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-            {ideaBannerCopy.title}
-          </h2>
           <p className="text-muted-foreground">{ideaBannerCopy.copy}</p>
           <ArrowButton href="#/start-project" glow>
             {ideaBannerCopy.cta}

@@ -48,7 +48,6 @@ export function ProjectDetailView({ slug }: { slug: string }) {
   if (!project) {
     return (
       <section className="mx-auto flex w-full max-w-6xl flex-col items-center gap-5 px-4 py-24 text-center sm:px-6">
-        <span className="eyebrow">Not Found</span>
         <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
           That project does not exist yet
         </h1>
@@ -74,7 +73,6 @@ export function ProjectDetailView({ slug }: { slug: string }) {
               items={[{ label: 'Projects', href: '#/projects' }, { label: project.title }]}
               className="mb-8"
             />
-            <span className="eyebrow">{project.subtitle}</span>
             <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
               {project.title}
             </h1>
@@ -117,19 +115,19 @@ export function ProjectDetailView({ slug }: { slug: string }) {
             { label: 'Role', value: project.role },
           ].map((item) => (
             <Reveal key={item.label}>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 {item.label}
               </p>
               <p className="mt-1.5 font-medium">{item.value}</p>
             </Reveal>
           ))}
           <Reveal>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Tech Stack
             </p>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {project.stack.map((tech) => (
-                <Badge key={tech} variant="outline" className="rounded-full px-2.5 text-[11px] font-medium">
+                <Badge key={tech} variant="outline" className="rounded-full px-2.5 text-xs font-medium">
                   {tech}
                 </Badge>
               ))}
@@ -143,14 +141,12 @@ export function ProjectDetailView({ slug }: { slug: string }) {
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <div className="grid gap-10 lg:grid-cols-2">
             <Reveal>
-              <span className="eyebrow">Overview</span>
               <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
                 Project Overview
               </h2>
               <p className="mt-4 leading-relaxed text-muted-foreground">{project.overview}</p>
             </Reveal>
             <Reveal delay={0.05}>
-              <span className="eyebrow">The Problem</span>
               <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
                 The Challenge
               </h2>
@@ -166,7 +162,6 @@ export function ProjectDetailView({ slug }: { slug: string }) {
             </Reveal>
           </div>
           <Reveal className="mt-12">
-            <span className="eyebrow">What I Built</span>
             <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
               The Solution
             </h2>
@@ -176,7 +171,7 @@ export function ProjectDetailView({ slug }: { slug: string }) {
                 <div key={point} className="flex items-start gap-3 rounded-xl border border-border bg-card p-4">
                   <span
                     className={cn(
-                      'flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 font-mono text-[11px] font-bold text-primary',
+                      'flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 font-mono text-xs font-bold text-primary',
                     )}
                   >
                     {String(i + 1).padStart(2, '0')}
@@ -193,7 +188,6 @@ export function ProjectDetailView({ slug }: { slug: string }) {
       <section aria-label="Screenshots" className="border-y border-border/60 bg-card/40">
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <Reveal>
-            <span className="eyebrow">Screens</span>
             <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
               Inside the Product
             </h2>
@@ -222,7 +216,6 @@ export function ProjectDetailView({ slug }: { slug: string }) {
       <section aria-label="Architecture">
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <Reveal>
-            <span className="eyebrow">Architecture</span>
             <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
               Architecture Highlights
             </h2>
@@ -240,7 +233,6 @@ export function ProjectDetailView({ slug }: { slug: string }) {
       <section aria-label="Outcomes" className="border-y border-border/60 bg-card/40">
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <Reveal>
-            <span className="eyebrow">Outcomes</span>
             <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
               What It Delivered
             </h2>

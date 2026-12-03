@@ -37,13 +37,13 @@ export const blogPosts: BlogPost[] = [
     slug: 'ai-automation-workflow-freelance-business',
     title: 'Building an AI Automation Workflow for My Freelance Business',
     excerpt:
-      'How I connected lead capture, AI parsing, proposal generation and follow-up tracking into one automation — and gave myself about five hours back every week.',
+      'How I connected lead capture, AI parsing, proposal generation and follow-up tracking into one automation and gave myself about five hours back every week.',
     category: 'AI & ML',
     date: 'Jan 16, 2025',
     readTime: '12 min read',
     featured: true,
     editorsPick: true,
-    gradient: 'from-violet via-plum to-lilac',
+    gradient: 'from-plum via-violet to-night',
     glyph: '<workflow/>',
     overview:
       'Freelancing is a dozen small jobs wearing one title — and most of them are repetitive. This post walks through the exact automation I built to handle the busiest part of my business: turning an inbound enquiry into a follow-up conversation without touching a keyboard. It runs on n8n, a couple of LLM steps, and a Google Sheet. Total build time: one weekend. Time saved: roughly five hours a week, every week after that.',
@@ -221,13 +221,13 @@ export const blogPosts: BlogPost[] = [
     slug: 'idea-to-prototype-ai-workflows',
     title: 'From Idea to Prototype: How I Ship AI Project Workflows',
     excerpt:
-      'The exact process I use to take an AI project idea to a working prototype in under two weeks — scoping, model selection, and cutting scope without cutting value.',
+      'The exact process I use to take an AI project idea to a working prototype in under two weeks: scoping, model selection, and cutting scope without cutting value.',
     category: 'Development',
     date: 'Jan 8, 2025',
     readTime: '9 min read',
     featured: true,
     editorsPick: true,
-    gradient: 'from-terracotta via-amberglow to-sand',
+    gradient: 'from-ink via-terracotta to-rust',
     glyph: '<proto/>',
     overview:
       'AI prototypes die from two failures: never starting, and never stopping. This is the process I use to do both correctly — a two-week path from idea to something real that survives contact with users.',
@@ -273,13 +273,13 @@ export const blogPosts: BlogPost[] = [
     slug: 'lessons-building-shipping-side-projects',
     title: 'Lessons from Building and Shipping Side Projects',
     excerpt:
-      'A retrospective of the side projects that taught me the most — including the ones that flopped — and the rules I now follow before starting any new one.',
+      'A retrospective of the side projects that taught me the most, including the ones that flopped, and the rules I now follow before starting any new one.',
     category: 'Career',
     date: 'Dec 14, 2024',
     readTime: '8 min read',
     featured: true,
     editorsPick: true,
-    gradient: 'from-rust via-terracotta to-amberglow',
+    gradient: 'from-terracotta via-rust to-ink',
     glyph: '<ship/>',
     overview:
       'Side projects are the best education in software — mostly because they are the only projects where every decision is yours. Looking back across the ones that worked and the ones that quietly died, the same lessons keep repeating.',
@@ -325,12 +325,12 @@ export const blogPosts: BlogPost[] = [
     slug: 'automations-for-real-businesses',
     title: 'Automations for Real Businesses: Use Cases That Actually Pay',
     excerpt:
-      'Beyond the hype: four automation patterns I have seen deliver real, measurable hours back — lead qualification, invoice processing, content repurposing and reporting.',
+      'Beyond the hype: four automation patterns I have seen deliver real, measurable hours back: lead qualification, invoice processing, content repurposing and reporting.',
     category: 'Product',
     date: 'Jan 3, 2025',
     readTime: '7 min read',
     featured: true,
-    gradient: 'from-sand via-terracotta to-rust',
+    gradient: 'from-terracotta via-rust to-night',
     glyph: '<usecases/>',
     overview:
       'Most automation content shows impressive demos of useless workflows. This post covers the opposite: four unimpressive-looking patterns that consistently return real hours to real businesses, based on workflows I have built or audited.',
@@ -376,12 +376,12 @@ export const blogPosts: BlogPost[] = [
     slug: 'full-stack-developer-roadmap',
     title: 'My Full-Stack Developer Roadmap (2024–2027)',
     excerpt:
-      'The plan I am following from second year through graduation — foundations, projects, AI specialization, and how I am turning coursework into shipped work.',
+      'The plan I am following from second year through graduation: foundations, projects, AI specialization, and how I am turning coursework into shipped work.',
     category: 'Career',
     date: 'Nov 20, 2024',
     readTime: '10 min read',
     featured: true,
-    gradient: 'from-lilac via-violet to-plum',
+    gradient: 'from-night via-plum to-violet',
     glyph: '<roadmap/>',
     overview:
       'A public roadmap keeps me honest. This is the plan I am following from NIT through graduation in 2027: the foundations I am drilling, the projects that anchor each phase, and how AI tooling changes what a full-stack developer should actually be good at.',

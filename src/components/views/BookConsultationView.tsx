@@ -250,10 +250,9 @@ export function BookConsultationView() {
         />
         <div className="mx-auto w-full max-w-6xl px-4 pb-8 pt-14 sm:px-6 md:pb-10 md:pt-20">
           <Reveal>
-            <span className="eyebrow">Consultation</span>
             <h1 className="mt-3 max-w-3xl font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
               Book a Consultation —{' '}
-              <span className="font-display-italic text-primary">
+              <span className="text-primary">
                 Let&apos;s discuss your idea, goals, or challenges.
               </span>
             </h1>
@@ -325,7 +324,7 @@ export function BookConsultationView() {
                       <span className="flex flex-1 flex-col gap-0.5">
                         <span className="flex flex-wrap items-center gap-2 font-medium text-foreground">
                           {option.title}
-                          <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
                             <Clock className="h-3 w-3" aria-hidden="true" />
                             {option.duration}
                           </span>

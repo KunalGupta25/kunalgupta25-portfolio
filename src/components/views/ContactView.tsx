@@ -170,10 +170,9 @@ export function ContactView() {
         />
         <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-14 sm:px-6 md:pb-14 md:pt-20">
           <Reveal>
-            <span className="eyebrow">Contact</span>
             <h1 className="mt-3 max-w-3xl font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
               Let&apos;s Work Together —{' '}
-              <span className="font-display-italic text-primary">
+              <span className="text-primary">
                 Have a project, idea, or question?
               </span>
             </h1>
@@ -379,7 +378,6 @@ export function ContactView() {
       >
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <span className="eyebrow">How It Works</span>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
               From first message to working software
             </h2>
@@ -389,15 +387,9 @@ export function ContactView() {
               <StaggerItem key={step.title}>
                 <Card className="h-full rounded-xl border-border bg-background/60">
                   <CardContent className="flex flex-col gap-3 p-6">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center">
                       <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
                         <step.icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <span
-                        className="font-display text-2xl font-semibold text-primary/25"
-                        aria-hidden="true"
-                      >
-                        {String(index + 1).padStart(2, '0')}
                       </span>
                     </div>
                     <h3 className="font-display text-lg font-semibold tracking-tight">

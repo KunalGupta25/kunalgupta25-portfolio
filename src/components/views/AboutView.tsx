@@ -15,7 +15,6 @@ export function AboutView() {
         <div className="glow-blob -top-20 right-0 h-64 w-64 bg-terracotta/15 dark:bg-violet/20" aria-hidden="true" />
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-20">
           <Reveal>
-            <span className="eyebrow">About Me</span>
             <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
               Hi, I&apos;m Kunal Gupta
             </h1>
@@ -29,8 +28,7 @@ export function AboutView() {
       {/* My Story */}
       <section className="border-t border-border/60 bg-card/40">
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
-          <Reveal className="max-w-3xl">
-            <span className="eyebrow">My Story</span>
+          <Reveal className="max-w-2xl">
             <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg sm:leading-relaxed">
               I&apos;m a computer science undergraduate graduating in 2027, with a keen interest in AI,
               web development, and practical automation. I focus on improving quality and impact —
@@ -49,7 +47,6 @@ export function AboutView() {
       <section>
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <Reveal>
-            <span className="eyebrow">Education</span>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
               Where I&apos;ve studied
             </h2>
@@ -91,7 +88,6 @@ export function AboutView() {
       <section className="border-y border-border/60 bg-card/40">
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <Reveal>
-            <span className="eyebrow">Skills</span>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
               Tools I work with
             </h2>
@@ -119,7 +115,6 @@ export function AboutView() {
           {/* Certifications */}
           <div className="lg:col-span-2">
             <Reveal>
-              <span className="eyebrow">Certifications</span>
               <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight">
                 Verified learning
               </h2>
@@ -143,7 +138,6 @@ export function AboutView() {
           {/* Values */}
           <div className="lg:col-span-3">
             <Reveal>
-              <span className="eyebrow">My Values</span>
               <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight">
                 How I approach work
               </h2>
@@ -153,10 +147,12 @@ export function AboutView() {
                 <StaggerItem key={value.title}>
                   <Card className="card-hover h-full rounded-xl border-border">
                     <CardContent className="flex h-full flex-col gap-3 p-5">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                        <value.icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <h3 className="font-display text-lg font-semibold tracking-tight">{value.title}</h3>
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                          <value.icon className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <h3 className="font-display text-lg font-semibold tracking-tight">{value.title}</h3>
+                      </div>
                       <p className="text-sm leading-relaxed text-muted-foreground">{value.description}</p>
                     </CardContent>
                   </Card>

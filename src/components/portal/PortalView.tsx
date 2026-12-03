@@ -88,7 +88,6 @@ function PortalLanding({ onLogin }: { onLogin: () => void }) {
         {/* Hero + feature cards */}
         <div>
           <Reveal>
-            <p className="eyebrow">Client Portal</p>
             <h1 className="mt-3 font-display text-4xl leading-tight md:text-5xl">
               Client Portal Suite
             </h1>

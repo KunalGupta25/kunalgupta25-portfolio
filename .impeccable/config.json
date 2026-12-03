@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-12-03T18:09:32.146Z",
+        "reason": "Warm Editorial palette (cream + terracotta) is the deliberate brand system from the client's Figma design, not a reflex default"
+      }
+    ]
+  }
+}

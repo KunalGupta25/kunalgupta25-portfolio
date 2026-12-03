@@ -59,7 +59,6 @@ export function LegalPage({ title, updated, sections }: LegalPageProps) {
         />
         <div className="mx-auto w-full max-w-6xl px-4 pb-8 pt-14 sm:px-6 md:pb-10 md:pt-20">
           <Reveal>
-            <span className="eyebrow">Legal</span>
             <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
               {title}
             </h1>

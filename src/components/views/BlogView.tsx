@@ -51,14 +51,14 @@ function FeaturedPostCard({ post }: { post: BlogPost }) {
           <span className="relative font-mono text-xl font-bold text-white/90 transition-transform duration-500 group-hover:scale-110">
             {post.glyph}
           </span>
-          <span className="absolute left-3 top-3 rounded-full bg-black/25 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur">
+          <span className="absolute left-3 top-3 rounded-full bg-black/25 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur">
             Editor&apos;s Pick
           </span>
         </div>
         <CardContent className="flex flex-col gap-3 p-6">
           <Badge
             variant="outline"
-            className="w-fit rounded-full border-primary/30 px-3 py-0.5 text-[11px] font-semibold text-primary"
+            className="w-fit rounded-full border-primary/30 px-3 py-0.5 text-xs font-semibold text-primary"
           >
             {post.category}
           </Badge>
@@ -90,7 +90,7 @@ function PostCard({ post }: { post: BlogPost }) {
           <div className="flex items-center justify-between gap-3">
             <Badge
               variant="outline"
-              className="rounded-full border-primary/30 px-2.5 text-[11px] font-semibold text-primary"
+              className="rounded-full border-primary/30 px-2.5 text-xs font-semibold text-primary"
             >
               {post.category}
             </Badge>
@@ -129,13 +129,12 @@ export function BlogView() {
         <div className="glow-blob -top-20 right-1/4 h-56 w-56 bg-terracotta/15 dark:bg-violet/20" aria-hidden="true" />
         <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-14 sm:px-6 md:pb-12 md:pt-20">
           <Reveal>
-            <span className="eyebrow">Blog</span>
             <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
               Ideas, Learnings &amp;{' '}
-              <span className="font-display-italic text-primary">Builds.</span>
+              <span className="text-primary">Builds.</span>
             </h1>
             <p className="mt-4 max-w-2xl font-display-italic text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              Notes from building AI products, automations and side projects — including what
+              Notes from building AI products, automations and side projects, including what
               broke along the way.
             </p>
           </Reveal>
@@ -146,7 +145,6 @@ export function BlogView() {
       <section aria-label="Editor's picks">
         <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6">
           <Reveal>
-            <span className="eyebrow">Featured</span>
             <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
               Editor&apos;s Picks
             </h2>
@@ -192,7 +190,7 @@ export function BlogView() {
                 {cat.name}
                 <span
                   className={cn(
-                    'ml-1.5 rounded-full px-1.5 text-[11px] font-semibold',
+                    'ml-1.5 rounded-full px-1.5 text-xs font-semibold',
                     category === cat.name ? 'bg-white/20 dark:bg-white/15' : 'bg-muted text-muted-foreground',
                   )}
                 >

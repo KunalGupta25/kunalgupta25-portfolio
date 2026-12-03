@@ -43,7 +43,6 @@ export function RecruitersView() {
         <div className="glow-blob -top-16 left-1/3 h-56 w-56 bg-terracotta/15 dark:bg-violet/20" aria-hidden="true" />
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <Reveal>
-            <span className="eyebrow">For Recruiters</span>
             <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
               Recruiter Profile
             </h1>
@@ -125,7 +124,6 @@ export function RecruitersView() {
       <section>
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <Reveal>
-            <span className="eyebrow">Education</span>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
               Academic background
             </h2>
@@ -160,7 +158,6 @@ export function RecruitersView() {
       <section className="border-t border-border/60 bg-card/40">
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <Reveal>
-            <span className="eyebrow">Selected Projects</span>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
               Proof of work
             </h2>
