@@ -20,7 +20,7 @@ export function AboutView() {
               Hi, I&apos;m Kunal Gupta
             </h1>
             <p className="font-display-italic mt-4 text-xl text-primary sm:text-2xl">
-              I build things that make work feel effortless.
+              I build software that removes repetitive work.
             </p>
           </Reveal>
         </div>

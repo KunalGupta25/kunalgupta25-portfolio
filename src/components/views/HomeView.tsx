@@ -33,7 +33,7 @@ function HeroIllustration() {
             <span>$ npm run build-idea</span>
             <span className="text-white/85">&gt; shipping... done in 0.42s</span>
             <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-white/90">
-              <Sparkles className="h-3 w-3" /> +40 hrs saved this week
+              <Sparkles className="h-3 w-3" /> 0 errors, 0 warnings
             </span>
           </div>
         </div>
@@ -182,7 +182,7 @@ export function HomeView() {
           <Reveal className="mx-auto max-w-2xl text-center">
             <span className="eyebrow">What I Do</span>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-              Services that ship results
+              Websites, automations and AI tools
             </h2>
           </Reveal>
           <Stagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -225,7 +225,7 @@ export function HomeView() {
                 Selected Work
               </h2>
               <p className="mt-2 max-w-xl text-muted-foreground">
-                Real projects, real impact — from business websites to grounded AI platforms.
+                Case studies with real decisions and trade-offs — from business websites to grounded AI platforms.
               </p>
             </div>
             <Button asChild variant="outline" className="h-11 rounded-lg px-5 font-medium">

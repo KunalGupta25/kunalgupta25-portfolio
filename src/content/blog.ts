@@ -30,16 +30,6 @@ export interface BlogPost {
   lessons: string[]
 }
 
-/* ------------------------- Display-only category counts ------------------- */
-
-export const blogCategories: { name: string; count: number }[] = [
-  { name: 'AI & ML', count: 28 },
-  { name: 'Development', count: 19 },
-  { name: 'Product', count: 12 },
-  { name: 'Experiments', count: 14 },
-  { name: 'Career', count: 9 },
-]
-
 /* ---------------------------------- Posts --------------------------------- */
 
 export const blogPosts: BlogPost[] = [
@@ -47,17 +37,16 @@ export const blogPosts: BlogPost[] = [
     slug: 'ai-automation-workflow-freelance-business',
     title: 'Building an AI Automation Workflow for My Freelance Business',
     excerpt:
-      'How I connected lead capture, AI parsing, proposal generation and follow-up tracking into one automation — and gave myself a full workday back every week.',
+      'How I connected lead capture, AI parsing, proposal generation and follow-up tracking into one automation — and gave myself about five hours back every week.',
     category: 'AI & ML',
     date: 'Jan 16, 2025',
     readTime: '12 min read',
-    views: '6.2k',
     featured: true,
     editorsPick: true,
     gradient: 'from-violet via-plum to-lilac',
     glyph: '<workflow/>',
     overview:
-      'Freelancing is a dozen small jobs wearing one title — and most of them are repetitive. This post walks through the exact automation I built to handle the busiest part of my business: turning an inbound enquiry into a follow-up conversation without touching a keyboard. It runs on n8n, a couple of LLM steps, and a Google Sheet. Total build time: one weekend. Time saved: about five hours a week, forever.',
+      'Freelancing is a dozen small jobs wearing one title — and most of them are repetitive. This post walks through the exact automation I built to handle the busiest part of my business: turning an inbound enquiry into a follow-up conversation without touching a keyboard. It runs on n8n, a couple of LLM steps, and a Google Sheet. Total build time: one weekend. Time saved: roughly five hours a week, every week after that.',
     whatYouLearn: [
       'How to map a freelance workflow before automating it',
       'Where AI genuinely helps — and where plain code is better',
@@ -435,6 +424,17 @@ export const blogPosts: BlogPost[] = [
     ],
   },
 ]
+
+/* --------------- Display-only category counts (computed, real) ------------ */
+
+const countByCategory = blogPosts.reduce<Record<string, number>>((acc, post) => {
+  acc[post.category] = (acc[post.category] ?? 0) + 1
+  return acc
+}, {})
+
+export const blogCategories: { name: string; count: number }[] = Object.entries(
+  countByCategory,
+).map(([name, count]) => ({ name, count }))
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
   return blogPosts.find((p) => p.slug === slug)

@@ -38,10 +38,10 @@ export const automationCaseStudies: AutomationCaseStudy[] = [
     gradient: 'from-violet via-plum to-lilac',
     glyph: '<leads/>',
     metrics: [
-      { value: '+38%', label: 'Qualified leads' },
-      { value: '-15 hrs/wk', label: 'Manual triage time' },
-      { value: '<5 min', label: 'Lead response time' },
-      { value: 'Higher', label: 'Conversion on hot leads' },
+      { value: '1 wk', label: 'Build time' },
+      { value: 'Explicit criteria', label: 'Scoring is transparent, not a black box' },
+      { value: 'Every lead', label: 'Enriched and scored on arrival' },
+      { value: 'Audit log', label: 'Every score explainable and auditable' },
     ],
     workflow: [
       { label: 'New Lead', detail: 'Captured from website forms, inbound email and campaign landing pages.' },
@@ -78,10 +78,10 @@ export const automationCaseStudies: AutomationCaseStudy[] = [
     gradient: 'from-rust via-terracotta to-amberglow',
     glyph: '<invoice/>',
     metrics: [
-      { value: '-90%', label: 'Manual processing work' },
-      { value: '-2 days', label: 'Invoice turnaround time' },
-      { value: '0', label: 'Entry errors since launch' },
-      { value: '100%', label: 'Documents archived' },
+      { value: '2 wks', label: 'Build time' },
+      { value: 'Any format', label: 'PDF, scans and email tables' },
+      { value: 'Exception queue', label: 'Human review only for mismatches' },
+      { value: '100%', label: 'Originals archived with entries' },
     ],
     workflow: [
       { label: 'Invoice Email', detail: 'Watched inbox captures every incoming attachment automatically.' },
@@ -117,10 +117,10 @@ export const automationCaseStudies: AutomationCaseStudy[] = [
     gradient: 'from-terracotta via-amberglow to-sand',
     glyph: '<content/>',
     metrics: [
-      { value: '3x', label: 'Content output' },
-      { value: '4+ hrs/wk', label: 'Saved on repurposing' },
+      { value: '10 days', label: 'Build time' },
       { value: '4', label: 'Platforms covered' },
-      { value: '10 min', label: 'Weekly review time' },
+      { value: 'Human approval', label: 'Required before anything publishes' },
+      { value: '1 voice guide', label: 'Shared style prompt across platforms' },
     ],
     workflow: [
       { label: 'Publish Article', detail: 'New or updated long-form piece detected as the source.' },
@@ -152,10 +152,10 @@ export function getAutomationBySlug(slug: string): AutomationCaseStudy | undefin
 }
 
 export const automationStats: AutomationMetric[] = [
-  { value: '10–40 hrs/wk', label: 'Save 10–40 hrs/week on repetitive work' },
-  { value: 'Lower', label: 'Reduce Costs on manual operations' },
-  { value: 'Higher', label: 'Increase Revenue with faster follow-ups' },
-  { value: 'Always on', label: 'Reliable & Scalable around the clock' },
+  { value: 'Map first', label: 'Your manual process is timed before anything is built' },
+  { value: 'Human in the loop', label: 'Judgment stays with you; transfers and retyping get automated' },
+  { value: 'Failure paths', label: 'Every automated step has a defined fallback and exception queue' },
+  { value: 'Docs & handover', label: 'You own the workflow after delivery — with documentation' },
 ]
 
 export const automationHowItWorks: { step: string; description: string }[] = [

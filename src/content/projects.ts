@@ -110,7 +110,6 @@ export const allProjects: ProjectDetail[] = [
     metrics: [
       { value: '6 wks', label: 'Idea to production' },
       { value: '100%', label: 'Answers with citations' },
-      { value: '<1.2s', label: 'First token latency' },
       { value: '3', label: 'Study modes shipped' },
     ],
   },
@@ -147,8 +146,8 @@ export const allProjects: ProjectDetail[] = [
     ],
     metrics: [
       { value: '4 wks', label: 'Design to launch' },
-      { value: '95+', label: 'Lighthouse performance' },
-      { value: '2x', label: 'Monthly lead enquiries' },
+      { value: 'Schema', label: 'Structured data for search engines' },
+      { value: 'Email + WhatsApp', label: 'Enquiry routing built in' },
     ],
     liveUrl: '#/projects',
   },
@@ -184,8 +183,8 @@ export const allProjects: ProjectDetail[] = [
       { label: 'Sync', detail: 'Background sync when online' },
     ],
     metrics: [
-      { value: '0 ms', label: 'Offline write latency' },
-      { value: '100%', label: 'Feature parity offline' },
+      { value: 'Local', label: 'Notes stored on-device, sync when online' },
+      { value: '100%', label: 'Core features work offline' },
     ],
   },
   {
@@ -218,8 +217,8 @@ export const allProjects: ProjectDetail[] = [
       { label: 'Write-up', detail: 'Documented results and learnings' },
     ],
     metrics: [
-      { value: '14+', label: 'Documented experiments' },
-      { value: '3', label: 'Graduated to production' },
+      { value: '100%', label: 'Experiments documented with write-ups' },
+      { value: '2', label: 'Graduated to production projects' },
     ],
   },
   {
@@ -227,7 +226,7 @@ export const allProjects: ProjectDetail[] = [
     title: 'Invoice Processing Automation',
     subtitle: 'Business Automation',
     description:
-      'An automation that reads incoming invoices, extracts the line items, validates totals and files everything — cutting manual invoice work by 90%.',
+      'An automation that reads incoming invoices, extracts the line items, validates totals and files everything — no more manual entry.',
     tags: ['Automation', 'n8n', 'AI Extraction', 'Accounting'],
     coverGradient: 'from-rust via-terracotta to-amberglow',
     glyph: '<invoice/>',
@@ -262,9 +261,9 @@ export const allProjects: ProjectDetail[] = [
       { label: 'Filing', detail: 'Sheet row + archived document' },
     ],
     metrics: [
-      { value: '-90%', label: 'Manual processing work' },
-      { value: '-2 days', label: 'Invoice turnaround time' },
-      { value: '0', label: 'Copy-paste errors since launch' },
+      { value: '2 wks', label: 'Build time' },
+      { value: 'Any format', label: 'PDF, scans and email tables in one pipeline' },
+      { value: 'Exception queue', label: 'Human review only for validation mismatches' },
     ],
   },
   {
@@ -307,9 +306,9 @@ export const allProjects: ProjectDetail[] = [
       { label: 'Route to Sales', detail: 'Pipeline entry with context brief, or nurture' },
     ],
     metrics: [
-      { value: '+38%', label: 'Qualified leads' },
-      { value: '-15 hrs/wk', label: 'Manual triage time' },
-      { value: '<5 min', label: 'Lead response time' },
+      { value: '1 wk', label: 'Build time' },
+      { value: 'Explicit criteria', label: 'Scoring is transparent, not a black box' },
+      { value: 'Every lead', label: 'Enriched and scored on arrival' },
     ],
   },
   {
@@ -352,9 +351,9 @@ export const allProjects: ProjectDetail[] = [
       { label: 'Review & Schedule', detail: 'Human approval, then auto-publish' },
     ],
     metrics: [
-      { value: '3x', label: 'Content output' },
-      { value: '4+ hrs/wk', label: 'Saved on repurposing' },
+      { value: '10 days', label: 'Build time' },
       { value: '4', label: 'Platforms covered' },
+      { value: 'Human approval', label: 'Nothing publishes without review' },
     ],
   },
   {
@@ -480,8 +479,8 @@ export const allProjects: ProjectDetail[] = [
       { label: 'Brief', detail: 'Synthesis with source appendix' },
     ],
     metrics: [
+      { value: '3 wks', label: 'Build time' },
       { value: '100%', label: 'Claims with citations' },
-      { value: '10x', label: 'Faster than manual sweep' },
     ],
   },
   {
@@ -525,8 +524,9 @@ export const allProjects: ProjectDetail[] = [
       { label: 'Track', detail: 'Admin pipeline dashboard' },
     ],
     metrics: [
-      { value: '0', label: 'Double-bookings since launch' },
-      { value: '-32%', label: 'No-shows with reminders' },
+      { value: '5 wks', label: 'Build time' },
+      { value: 'Real-time', label: 'Availability engine prevents conflicts' },
+      { value: 'Automatic', label: 'Invoice issued on booking confirmation' },
     ],
   },
   {
@@ -570,8 +570,9 @@ export const allProjects: ProjectDetail[] = [
       { label: 'Talk', detail: 'Direct support thread' },
     ],
     metrics: [
-      { value: '-60%', label: 'Status-update emails' },
-      { value: '1', label: 'Login for everything' },
+      { value: '4 wks', label: 'Build time' },
+      { value: 'One login', label: 'Projects, files, invoices and support' },
+      { value: 'Demo', label: 'Try the experience in this portfolio' },
     ],
     liveUrl: '#/portal',
   },
