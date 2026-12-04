@@ -52,3 +52,17 @@ prompt
 server.log
 # Skills directory
 /skills/
+# Sandbox-only files (not part of the portfolio project)
+.env
+/agent-ctx/
+/.zscripts/
+/db/
+/download/
+/upload/
+/scripts/
+/examples/
+/mini-services/
+/tests/
+/Caddyfile
+/.impeccable/
+*.db
