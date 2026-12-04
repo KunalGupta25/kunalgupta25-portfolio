@@ -36,7 +36,7 @@ function ThemeToggle({ className }: { className?: string }) {
 function BrandGlyph() {
   return (
     <span
-      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-terracotta to-rust font-mono text-[13px] font-bold text-white shadow-warm dark:from-violet dark:to-plum dark:shadow-dusk"
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-pine to-fir font-mono text-[13px] font-bold text-white shadow-warm dark:from-brass dark:to-bronze dark:shadow-dusk"
       aria-hidden="true"
     >
       {'</>'}

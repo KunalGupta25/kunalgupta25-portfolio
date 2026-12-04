@@ -70,7 +70,7 @@ export function BlogDetailView({ slug }: { slug: string }) {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="glow-blob -top-16 left-1/3 h-48 w-48 bg-terracotta/15 dark:bg-violet/20" aria-hidden="true" />
+        <div className="glow-blob -top-16 left-1/3 h-48 w-48 bg-pine/15 dark:bg-brass/20" aria-hidden="true" />
         <div className="mx-auto w-full max-w-3xl px-4 pb-10 pt-10 sm:px-6 md:pt-14">
           <Reveal>
             <Breadcrumbs
@@ -118,7 +118,7 @@ export function BlogDetailView({ slug }: { slug: string }) {
           <Reveal delay={0.1}>
             <div className="mt-6 flex items-center gap-3 rounded-xl border border-border bg-card p-4">
               <span
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-terracotta to-rust font-display text-sm font-bold text-white dark:from-violet dark:to-plum"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-pine to-fir font-display text-sm font-bold text-white dark:from-brass dark:to-bronze"
                 aria-hidden="true"
               >
                 KG

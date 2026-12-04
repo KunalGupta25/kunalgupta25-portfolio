@@ -228,7 +228,7 @@ export const allProjects: ProjectDetail[] = [
     description:
       'An automation that reads incoming invoices, extracts the line items, validates totals and files everything, with no more manual entry.',
     tags: ['Automation', 'n8n', 'AI Extraction', 'Accounting'],
-    coverGradient: 'from-terracotta via-rust to-ink',
+    coverGradient: 'from-pine via-fir to-ink',
     glyph: '<invoice/>',
     featured: false,
     category: 'AI & Automation',
@@ -273,7 +273,7 @@ export const allProjects: ProjectDetail[] = [
     description:
       'An automation that enriches and scores every new lead with AI, routes the hot ones to sales in minutes, and logs the rest for nurture.',
     tags: ['Automation', 'AI Scoring', 'CRM', 'Zapier'],
-    coverGradient: 'from-plum via-violet to-night',
+    coverGradient: 'from-bronze via-brass to-night',
     glyph: '<leads/>',
     featured: false,
     category: 'AI & Automation',
@@ -318,7 +318,7 @@ export const allProjects: ProjectDetail[] = [
     description:
       'One long-form piece becomes a week of platform-native content: posts, threads and newsletters generated, reviewed and scheduled automatically.',
     tags: ['Automation', 'Content AI', 'Scheduling', 'n8n'],
-    coverGradient: 'from-ink via-terracotta to-rust',
+    coverGradient: 'from-ink via-pine to-fir',
     glyph: '<content/>',
     featured: false,
     category: 'AI & Automation',
@@ -363,7 +363,7 @@ export const allProjects: ProjectDetail[] = [
     description:
       'A personal AI agent connected to my notes, reading lists and projects through MCP: ask anything and get answers grounded in my own knowledge base.',
     tags: ['MCP', 'Knowledge Base', 'Personal AI', 'RAG'],
-    coverGradient: 'from-plum via-violet to-night',
+    coverGradient: 'from-bronze via-brass to-night',
     glyph: '<agent/>',
     featured: false,
     category: 'Tools & Productivity',
@@ -405,7 +405,7 @@ export const allProjects: ProjectDetail[] = [
     description:
       'A lightweight content engine behind this portfolio: projects, posts and pages managed as structured data with an editorial workflow.',
     tags: ['Next.js', 'Content Engine', 'TypeScript'],
-    coverGradient: 'from-terracotta via-rust to-night',
+    coverGradient: 'from-pine via-fir to-night',
     glyph: '<cms/>',
     featured: false,
     category: 'Web Apps',
@@ -447,7 +447,7 @@ export const allProjects: ProjectDetail[] = [
     description:
       'An agent that researches a topic end to end, searching sources, extracting findings with citations, and producing a structured brief.',
     tags: ['RAG', 'Agents', 'Research', 'Citations'],
-    coverGradient: 'from-violet via-plum to-ink',
+    coverGradient: 'from-brass via-bronze to-ink',
     glyph: '<research/>',
     featured: false,
     category: 'AI & Automation',
@@ -490,7 +490,7 @@ export const allProjects: ProjectDetail[] = [
     description:
       'A service-business portal for appointments and payments: real-time booking, automated invoices and a clean admin view of the whole pipeline.',
     tags: ['Web App', 'Payments', 'Scheduling', 'Full-Stack'],
-    coverGradient: 'from-rust via-ink to-night',
+    coverGradient: 'from-fir via-ink to-night',
     glyph: '<booking/>',
     featured: false,
     category: 'Web Apps',
@@ -536,7 +536,7 @@ export const allProjects: ProjectDetail[] = [
     description:
       'A branded space where my clients track projects, approve deliverables, settle invoices and reach me directly, replacing scattered email threads.',
     tags: ['Web App', 'Client Experience', 'Full-Stack'],
-    coverGradient: 'from-night via-plum to-violet',
+    coverGradient: 'from-night via-bronze to-brass',
     glyph: '<portal/>',
     featured: false,
     category: 'Web Apps',

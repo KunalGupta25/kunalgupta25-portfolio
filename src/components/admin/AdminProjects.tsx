@@ -115,7 +115,7 @@ export function AdminProjects() {
                       className={cn(
                         'h-4 w-4',
                         project.featured
-                          ? 'fill-amberglow text-amberglow'
+                          ? 'fill-brass text-brass dark:fill-celadon dark:text-celadon'
                           : 'text-muted-foreground',
                       )}
                       aria-hidden="true"
@@ -159,12 +159,12 @@ export function AdminProjects() {
               className={cn(
                 'mt-3 inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors',
                 project.featured
-                  ? 'border-amberglow/40 bg-amberglow/10 text-amberglow'
+                  ? 'border-brass/40 bg-brass/10 text-brass dark:text-celadon'
                   : 'border-border text-muted-foreground',
               )}
             >
               <Star
-                className={cn('h-3.5 w-3.5', project.featured && 'fill-amberglow')}
+                className={cn('h-3.5 w-3.5', project.featured && 'fill-brass')}
                 aria-hidden="true"
               />
               {project.featured ? 'Featured' : 'Not featured'}

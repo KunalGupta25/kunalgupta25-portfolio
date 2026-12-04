@@ -10,7 +10,7 @@ interface ArrowButtonProps {
   onClick?: () => void
   variant?: 'primary' | 'secondary' | 'ghost'
   className?: string
-  /** Adds the violet CTA glow in dark theme (and subtle warm shadow in light) */
+  /** Adds the brass CTA glow in dark theme (and subtle warm shadow in light) */
   glow?: boolean
   ariaLabel?: string
 }

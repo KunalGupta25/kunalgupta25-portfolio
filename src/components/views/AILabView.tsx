@@ -60,7 +60,7 @@ const featuredExperiments: FeaturedExperiment[] = [
     description:
       'An agent that researches a topic end to end, searching sources, extracting findings with per-claim citations, and assembling a structured brief.',
     href: '#/projects/agentic-research-assistant',
-    gradient: 'from-violet via-plum to-ink',
+    gradient: 'from-brass via-bronze to-ink',
     glyph: '<research/>',
   },
   {
@@ -69,7 +69,7 @@ const featuredExperiments: FeaturedExperiment[] = [
     description:
       'A personal AI agent connected to my notes, highlights and project docs through MCP, with grounded answers from my own knowledge base.',
     href: '#/projects/personal-knowledge-agent',
-    gradient: 'from-plum via-violet to-night',
+    gradient: 'from-bronze via-brass to-night',
     glyph: '<agent/>',
   },
   {
@@ -78,7 +78,7 @@ const featuredExperiments: FeaturedExperiment[] = [
     description:
       'An editor-integrated assistant experiment exploring tool use and agentic coding patterns; read the write-up on the blog.',
     href: '#/blog/idea-to-prototype-ai-workflows',
-    gradient: 'from-ink via-terracotta to-rust',
+    gradient: 'from-ink via-pine to-fir',
     glyph: '<companion/>',
   },
 ]
@@ -90,8 +90,8 @@ export function AILabView() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="glow-blob -top-20 left-1/3 h-56 w-56 bg-terracotta/15 dark:bg-violet/20" aria-hidden="true" />
-        <div className="glow-blob -bottom-16 right-1/4 h-48 w-48 bg-amberglow/15 dark:bg-plum/20" aria-hidden="true" />
+        <div className="glow-blob -top-20 left-1/3 h-56 w-56 bg-pine/15 dark:bg-brass/20" aria-hidden="true" />
+        <div className="glow-blob -bottom-16 right-1/4 h-48 w-48 bg-brass/15 dark:bg-bronze/20" aria-hidden="true" />
         <div className="mx-auto w-full max-w-6xl px-4 pb-12 pt-14 sm:px-6 md:pb-16 md:pt-20">
           <Reveal>
             <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">

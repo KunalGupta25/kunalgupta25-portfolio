@@ -35,7 +35,7 @@ export const automationCaseStudies: AutomationCaseStudy[] = [
     summary:
       'Every new lead is enriched with company and role data, scored by AI against explicit qualification criteria, and routed: qualified leads reach sales with a context brief in under five minutes, the rest enter a structured nurture sequence. Manual triage disappears.',
     tools: ['n8n', 'Zapier', 'LLM APIs', 'HubSpot CRM'],
-    gradient: 'from-plum via-violet to-night',
+    gradient: 'from-bronze via-brass to-night',
     glyph: '<leads/>',
     metrics: [
       { value: '1 wk', label: 'Build time' },
@@ -75,7 +75,7 @@ export const automationCaseStudies: AutomationCaseStudy[] = [
     summary:
       'Invoices arriving by email are parsed by AI into structured data, validated against the document totals, and filed automatically to the accounting sheet with the original attachment archived. Only genuine mismatches reach a human.',
     tools: ['n8n', 'OpenAI API', 'Google Sheets', 'Email Parsing'],
-    gradient: 'from-terracotta via-rust to-ink',
+    gradient: 'from-pine via-fir to-ink',
     glyph: '<invoice/>',
     metrics: [
       { value: '2 wks', label: 'Build time' },
@@ -114,7 +114,7 @@ export const automationCaseStudies: AutomationCaseStudy[] = [
     summary:
       'A published article triggers the engine: key claims are extracted, platform-native drafts are generated with a shared voice guide, queued for quick human review, and scheduled automatically across four channels.',
     tools: ['n8n', 'LLM APIs', 'Airtable', 'Buffer API'],
-    gradient: 'from-ink via-terracotta to-rust',
+    gradient: 'from-ink via-pine to-fir',
     glyph: '<content/>',
     metrics: [
       { value: '10 days', label: 'Build time' },

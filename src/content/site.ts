@@ -111,7 +111,7 @@ export const projects: Project[] = [
     description:
       'A clean, professional website for a coconut and agro export business, SEO-ready and built to turn visitors into lead enquiries.',
     tags: ['Business Website', 'SEO', 'Lead Generation'],
-    coverGradient: 'from-rust via-terracotta to-ink',
+    coverGradient: 'from-fir via-pine to-ink',
     glyph: '<agro/>',
     featured: true,
   },
@@ -122,7 +122,7 @@ export const projects: Project[] = [
     description:
       'An AI study platform built on RAG and MCP for grounded, personalized learning, with conversational knowledge spaces and a built-in AI tutor.',
     tags: ['AI Platform', 'RAG', 'MCP', 'Full-Stack'],
-    coverGradient: 'from-violet via-plum to-night',
+    coverGradient: 'from-brass via-bronze to-night',
     glyph: '<study/>',
     featured: true,
   },
@@ -133,7 +133,7 @@ export const projects: Project[] = [
     description:
       'An office-first knowledge management app that captures, organizes and connects ideas with AI. Offline-first by design.',
     tags: ['Offline-first AI', 'Productivity', 'Knowledge'],
-    coverGradient: 'from-ink via-rust to-terracotta',
+    coverGradient: 'from-ink via-fir to-pine',
     glyph: '<notes/>',
     featured: true,
   },
@@ -144,7 +144,7 @@ export const projects: Project[] = [
     description:
       'A space for exploring, testing and prototyping AI ideas, tools and capabilities, from quick prompts to full agentic workflows.',
     tags: ['Research', 'Experiments', 'Prototyping'],
-    coverGradient: 'from-plum via-violet to-night',
+    coverGradient: 'from-bronze via-brass to-night',
     glyph: '<lab/>',
     featured: true,
   },

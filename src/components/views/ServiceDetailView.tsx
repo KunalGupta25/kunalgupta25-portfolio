@@ -29,7 +29,7 @@ export function ServiceDetailView({ slug }: { slug: string }) {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="glow-blob -top-16 right-1/4 h-48 w-48 bg-terracotta/15 dark:bg-violet/20" aria-hidden="true" />
+        <div className="glow-blob -top-16 right-1/4 h-48 w-48 bg-pine/15 dark:bg-brass/20" aria-hidden="true" />
         <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-10 sm:px-6 md:pt-14">
           <Reveal>
             <Breadcrumbs

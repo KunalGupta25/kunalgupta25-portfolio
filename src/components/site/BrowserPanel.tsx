@@ -27,9 +27,9 @@ export function BrowserPanel({ title, children, className }: BrowserPanelProps) 
       {/* Chrome bar */}
       <div className="flex items-center gap-2 border-b border-border bg-muted/60 px-3 py-2">
         <span className="flex gap-1.5" aria-hidden="true">
-          <span className="h-2.5 w-2.5 rounded-full bg-rust/70 dark:bg-lilac/60" />
-          <span className="h-2.5 w-2.5 rounded-full bg-amberglow/70 dark:bg-violet/60" />
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/60 dark:bg-plum/80" />
+          <span className="h-2.5 w-2.5 rounded-full bg-fir/70 dark:bg-celadon/60" />
+          <span className="h-2.5 w-2.5 rounded-full bg-brass/70 dark:bg-brass/60" />
+          <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/60 dark:bg-bronze/80" />
         </span>
         <span className="ml-1 flex min-w-0 flex-1 items-center gap-1.5 truncate rounded-full border border-border bg-background px-3 py-1 text-xs text-muted-foreground">
           <Lock className="h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
@@ -73,10 +73,10 @@ export function MockChat() {
         <div className="h-2 w-full rounded bg-border" />
         <div className="h-2 w-4/5 rounded bg-border" />
         <div className="mt-1 flex gap-1.5">
-          <span className="h-4 w-14 rounded-full bg-violet/20 text-[9px] leading-4 text-center font-mono text-violet dark:text-lilac">
+          <span className="h-4 w-14 rounded-full bg-brass/20 text-[9px] leading-4 text-center font-mono text-brass dark:text-celadon">
             p.12
           </span>
-          <span className="h-4 w-14 rounded-full bg-terracotta/15 text-[9px] leading-4 text-center font-mono text-rust dark:text-lilac">
+          <span className="h-4 w-14 rounded-full bg-pine/15 text-[9px] leading-4 text-center font-mono text-fir dark:text-celadon">
             p.14
           </span>
         </div>

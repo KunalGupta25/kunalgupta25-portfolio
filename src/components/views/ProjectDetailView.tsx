@@ -66,7 +66,7 @@ export function ProjectDetailView({ slug }: { slug: string }) {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="glow-blob -top-16 left-1/4 h-48 w-48 bg-terracotta/15 dark:bg-violet/20" aria-hidden="true" />
+        <div className="glow-blob -top-16 left-1/4 h-48 w-48 bg-pine/15 dark:bg-brass/20" aria-hidden="true" />
         <div className="mx-auto w-full max-w-6xl px-4 pb-12 pt-10 sm:px-6 md:pt-14">
           <Reveal>
             <Breadcrumbs
@@ -154,7 +154,7 @@ export function ProjectDetailView({ slug }: { slug: string }) {
               <ul className="mt-4 flex flex-col gap-2">
                 {project.challengePoints.map((point) => (
                   <li key={point} className="flex items-start gap-2.5 text-sm text-muted-foreground">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rust dark:bg-lilac" aria-hidden="true" />
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-fir dark:bg-celadon" aria-hidden="true" />
                     {point}
                   </li>
                 ))}

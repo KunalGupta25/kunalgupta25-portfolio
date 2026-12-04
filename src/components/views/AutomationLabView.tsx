@@ -71,8 +71,8 @@ export function AutomationLabView() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="glow-blob -top-20 right-1/3 h-56 w-56 bg-terracotta/15 dark:bg-violet/20" aria-hidden="true" />
-        <div className="glow-blob bottom-0 left-1/4 h-48 w-48 bg-amberglow/15 dark:bg-plum/20" aria-hidden="true" />
+        <div className="glow-blob -top-20 right-1/3 h-56 w-56 bg-pine/15 dark:bg-brass/20" aria-hidden="true" />
+        <div className="glow-blob bottom-0 left-1/4 h-48 w-48 bg-brass/15 dark:bg-bronze/20" aria-hidden="true" />
         <div className="mx-auto w-full max-w-6xl px-4 pb-12 pt-14 sm:px-6 md:pb-16 md:pt-20">
           <Reveal>
             <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
@@ -129,7 +129,7 @@ export function AutomationLabView() {
             {automationHowItWorks.map((step, i) => (
               <StaggerItem key={step.step} className="relative">
                 <div className="flex h-full flex-col gap-3 rounded-xl border border-border bg-card p-5">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 font-display text-base font-bold text-rust">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 font-display text-base font-bold text-fir dark:text-celadon">
                     {i + 1}
                   </span>
                   <h3 className="font-display text-lg font-semibold tracking-tight">{step.step}</h3>

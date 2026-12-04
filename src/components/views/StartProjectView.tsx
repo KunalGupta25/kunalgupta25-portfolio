@@ -271,7 +271,7 @@ export function StartProjectView() {
     return (
       <section className="relative overflow-hidden">
         <div
-          className="glow-blob -top-20 left-1/3 h-56 w-56 bg-terracotta/15 dark:bg-violet/20"
+          className="glow-blob -top-20 left-1/3 h-56 w-56 bg-pine/15 dark:bg-brass/20"
           aria-hidden="true"
         />
         <div className="mx-auto w-full max-w-3xl px-4 py-20 sm:px-6 md:py-28">
@@ -735,7 +735,7 @@ export function StartProjectView() {
     <>
       <section className="relative overflow-hidden">
         <div
-          className="glow-blob -top-24 right-1/4 h-56 w-56 bg-terracotta/15 dark:bg-violet/20"
+          className="glow-blob -top-24 right-1/4 h-56 w-56 bg-pine/15 dark:bg-brass/20"
           aria-hidden="true"
         />
         <div className="mx-auto w-full max-w-4xl px-4 pb-8 pt-14 sm:px-6 md:pb-10 md:pt-20">

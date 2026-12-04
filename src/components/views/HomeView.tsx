@@ -16,11 +16,11 @@ function HeroIllustration() {
   return (
     <div className="relative mx-auto w-full max-w-md lg:max-w-none" aria-hidden="true">
       {/* Soft glow blobs */}
-      <div className="glow-blob -top-8 -left-8 h-48 w-48 bg-terracotta/20 dark:bg-violet/25" />
-      <div className="glow-blob -bottom-10 -right-6 h-56 w-56 bg-amberglow/25 dark:bg-plum/30" />
+      <div className="glow-blob -top-8 -left-8 h-48 w-48 bg-pine/20 dark:bg-brass/25" />
+      <div className="glow-blob -bottom-10 -right-6 h-56 w-56 bg-brass/25 dark:bg-bronze/30" />
 
       {/* Main gradient panel with code glyph */}
-      <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-terracotta via-rust to-ink p-6 shadow-warm dark:from-violet dark:via-plum dark:to-night dark:shadow-dusk sm:aspect-[5/4]">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-pine via-fir to-ink p-6 shadow-warm dark:from-brass dark:via-bronze dark:to-night dark:shadow-dusk sm:aspect-[5/4]">
         <div className="absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:22px_22px]" />
         <div className="relative flex h-full flex-col justify-between">
           <div className="flex items-center gap-1.5">
@@ -41,7 +41,7 @@ function HeroIllustration() {
 
       {/* Floating card: AI */}
       <div className="absolute -left-4 top-8 hidden rounded-xl border border-border bg-card/95 px-4 py-3 shadow-warm backdrop-blur dark:shadow-dusk sm:flex sm:items-center sm:gap-3">
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet/15 text-violet">
+        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brass/15 text-brass dark:text-celadon">
           <Bot className="h-5 w-5" />
         </span>
         <div className="flex flex-col">
@@ -52,7 +52,7 @@ function HeroIllustration() {
 
       {/* Floating card: Web */}
       <div className="absolute -right-3 bottom-16 hidden rounded-xl border border-border bg-card/95 px-4 py-3 shadow-warm backdrop-blur dark:shadow-dusk sm:flex sm:items-center sm:gap-3">
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-terracotta/15 text-terracotta dark:text-lilac">
+        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-pine/15 text-pine dark:text-celadon">
           <Globe className="h-5 w-5" />
         </span>
         <div className="flex flex-col">

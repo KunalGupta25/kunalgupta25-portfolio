@@ -1,20 +1,29 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, Playfair_Display } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Newsreader,
+  Schibsted_Grotesk,
+} from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 
-const plexSans = IBM_Plex_Sans({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-plex-sans",
-  weight: ["400", "500", "600", "700"],
+  variable: "--font-bricolage",
   display: "swap",
 });
 
-const playfair = Playfair_Display({
+const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
-  variable: "--font-playfair",
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+  variable: "--font-schibsted",
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  variable: "--font-newsreader",
+  style: ["italic"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -49,7 +58,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${plexSans.variable} ${playfair.variable} antialiased bg-background text-foreground`}
+        className={`${bricolage.variable} ${schibsted.variable} ${newsreader.variable} antialiased bg-background text-foreground`}
       >
         <Providers>{children}</Providers>
       </body>

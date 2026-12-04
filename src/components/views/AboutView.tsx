@@ -12,7 +12,7 @@ export function AboutView() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="glow-blob -top-20 right-0 h-64 w-64 bg-terracotta/15 dark:bg-violet/20" aria-hidden="true" />
+        <div className="glow-blob -top-20 right-0 h-64 w-64 bg-pine/15 dark:bg-brass/20" aria-hidden="true" />
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-20">
           <Reveal>
             <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">

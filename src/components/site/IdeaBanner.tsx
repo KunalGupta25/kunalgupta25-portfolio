@@ -5,18 +5,18 @@ import { Reveal } from '@/components/site/Reveal'
 import { ArrowButton } from '@/components/site/Buttons'
 import { ideaBannerCopy } from '@/content/site'
 
-/** End-of-page CTA banner. Warm gradient in light theme, violet glow in dark. */
+/** End-of-page CTA banner. Sage gradient in light theme, moss glow in dark. */
 export function IdeaBanner() {
   return (
     <Reveal className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 md:py-20">
       <div
-        className="relative overflow-hidden rounded-2xl border bg-gradient-to-br from-sand via-card to-card px-6 py-12 text-center shadow-warm sm:px-12 dark:bg-gradient-to-br dark:from-plum/40 dark:via-card dark:to-card dark:shadow-dusk"
+        className="relative overflow-hidden rounded-2xl border bg-gradient-to-br from-mist via-card to-card px-6 py-12 text-center shadow-warm sm:px-12 dark:bg-gradient-to-br dark:from-fir/40 dark:via-card dark:to-card dark:shadow-dusk"
         role="region"
         aria-label="Contact call to action"
       >
         {/* Decorative glow blobs */}
-        <div className="glow-blob -left-16 -top-16 h-56 w-56 bg-terracotta/20 dark:bg-violet/25" aria-hidden="true" />
-        <div className="glow-blob -bottom-20 -right-10 h-64 w-64 bg-amberglow/20 dark:bg-violet/20" aria-hidden="true" />
+        <div className="glow-blob -left-16 -top-16 h-56 w-56 bg-pine/20 dark:bg-brass/25" aria-hidden="true" />
+        <div className="glow-blob -bottom-20 -right-10 h-64 w-64 bg-brass/20 dark:bg-mint/20" aria-hidden="true" />
 
         <div className="relative mx-auto flex max-w-2xl flex-col items-center gap-5">
           <div className="flex items-center justify-center gap-3">

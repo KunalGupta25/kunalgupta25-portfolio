@@ -43,7 +43,7 @@ export const blogPosts: BlogPost[] = [
     readTime: '12 min read',
     featured: true,
     editorsPick: true,
-    gradient: 'from-plum via-violet to-night',
+    gradient: 'from-bronze via-brass to-night',
     glyph: '<workflow/>',
     overview:
       'Freelancing is a dozen small jobs wearing one title — and most of them are repetitive. This post walks through the exact automation I built to handle the busiest part of my business: turning an inbound enquiry into a follow-up conversation without touching a keyboard. It runs on n8n, a couple of LLM steps, and a Google Sheet. Total build time: one weekend. Time saved: roughly five hours a week, every week after that.',
@@ -166,7 +166,7 @@ export const blogPosts: BlogPost[] = [
     readTime: '12 min read',
     featured: true,
     editorsPick: true,
-    gradient: 'from-plum via-violet to-night',
+    gradient: 'from-bronze via-brass to-night',
     glyph: '<mcp/>',
     overview:
       'MCP (Model Context Protocol) makes it straightforward to give an AI agent typed tools over your own data. This post covers how I built a personal knowledge agent: a local index over my notes and documents, a small set of MCP tools, and an agent that answers questions with citations to the exact note it used.',
@@ -227,7 +227,7 @@ export const blogPosts: BlogPost[] = [
     readTime: '9 min read',
     featured: true,
     editorsPick: true,
-    gradient: 'from-ink via-terracotta to-rust',
+    gradient: 'from-ink via-pine to-fir',
     glyph: '<proto/>',
     overview:
       'AI prototypes die from two failures: never starting, and never stopping. This is the process I use to do both correctly — a two-week path from idea to something real that survives contact with users.',
@@ -279,7 +279,7 @@ export const blogPosts: BlogPost[] = [
     readTime: '8 min read',
     featured: true,
     editorsPick: true,
-    gradient: 'from-terracotta via-rust to-ink',
+    gradient: 'from-pine via-fir to-ink',
     glyph: '<ship/>',
     overview:
       'Side projects are the best education in software — mostly because they are the only projects where every decision is yours. Looking back across the ones that worked and the ones that quietly died, the same lessons keep repeating.',
@@ -330,7 +330,7 @@ export const blogPosts: BlogPost[] = [
     date: 'Jan 3, 2025',
     readTime: '7 min read',
     featured: true,
-    gradient: 'from-terracotta via-rust to-night',
+    gradient: 'from-pine via-fir to-night',
     glyph: '<usecases/>',
     overview:
       'Most automation content shows impressive demos of useless workflows. This post covers the opposite: four unimpressive-looking patterns that consistently return real hours to real businesses, based on workflows I have built or audited.',
@@ -381,7 +381,7 @@ export const blogPosts: BlogPost[] = [
     date: 'Nov 20, 2024',
     readTime: '10 min read',
     featured: true,
-    gradient: 'from-night via-plum to-violet',
+    gradient: 'from-night via-bronze to-brass',
     glyph: '<roadmap/>',
     overview:
       'A public roadmap keeps me honest. This is the plan I am following from NIT through graduation in 2027: the foundations I am drilling, the projects that anchor each phase, and how AI tooling changes what a full-stack developer should actually be good at.',

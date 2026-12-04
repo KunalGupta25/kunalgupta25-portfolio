@@ -18,7 +18,7 @@ export function PlaceholderView({ route }: PlaceholderViewProps) {
 
   return (
     <section className="relative overflow-hidden">
-      <div className="glow-blob -top-16 right-1/4 h-56 w-56 bg-terracotta/15 dark:bg-violet/20" aria-hidden="true" />
+      <div className="glow-blob -top-16 right-1/4 h-56 w-56 bg-pine/15 dark:bg-brass/20" aria-hidden="true" />
       <div className="mx-auto flex w-full max-w-6xl flex-col items-center px-4 py-24 text-center sm:px-6 md:py-32">
         <Reveal className="flex flex-col items-center gap-5">
           <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary cta-glow">

@@ -12,7 +12,7 @@ export function Footer({ className }: { className?: string }) {
         <div className="flex flex-col gap-3">
           <a href="#/home" className="flex items-center gap-2.5" aria-label="kunalgupta25.me home">
             <span
-              className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-terracotta to-rust font-mono text-[13px] font-bold text-white dark:from-violet dark:to-plum"
+              className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-pine to-fir font-mono text-[13px] font-bold text-white dark:from-brass dark:to-bronze"
               aria-hidden="true"
             >
               {'</>'}
