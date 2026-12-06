@@ -1,0 +1,78 @@
+# Kunal Gupta — portfolio
+
+Next.js portfolio with an admin dashboard. Content, enquiries, bookings and invoices are stored in a SQLite file.
+
+## Run it
+
+Needs **Node 22.13 or newer**.
+
+```sh
+npm install
+npm run setup      # choose your admin email and password
+npm run dev        # http://localhost:3000
+```
+
+Production:
+
+```sh
+npm run build
+npm start
+```
+
+Sign in at `/admin` (also linked in the footer).
+
+## Updating an earlier copy
+
+Copy your `.env` file and `data/` folder into the new folder, then run `npm install`, `npm run build` and `npm start`. Run `npm run setup` only if you want a new password.
+
+## Admin
+
+| Section | What it does |
+| --- | --- |
+| Overview | Lead, content and revenue figures from your own data |
+| Leads/CRM | Contact messages and project briefs, plus leads you add. Click a name for the message and status |
+| Projects/Content | Add, edit, feature, publish and delete projects |
+| Blog CMS | Write, preview, schedule and publish posts; view counts |
+| Automations | Edit case studies. "Run now" calls the webhook URL you set on an automation |
+| Bookings & Billing | Confirm or cancel call requests; keep an invoice record |
+| Media | All uploaded files. Uploads also work inside the project, blog, automation and settings forms |
+| Site Settings | Title, tagline, email, theme default, availability, and your profile details |
+
+The admin password needs at least 8 characters. Use a unique one.
+
+## Before you launch
+
+- Publish the blog posts you want live. The starter articles are drafts.
+- For a CV button, upload your PDF under **Site Settings → Resume / CV**, then save the profile.
+- Nothing is emailed by the site itself. Add n8n (or other) webhooks under **Webhooks** in the admin to send emails, calendar events and Discord alerts.
+
+## Webhooks (n8n)
+
+Admin → **Webhooks** holds as many slots as you like. Each has a trigger, a URL and an optional secret (sent as `x-webhook-secret`). Events: `booking.created`, `booking.updated`, `contact.created`, `brief.created`, `lead.updated`, `invoice.created`, `invoice.paid`, or `*` for all. Every call is a JSON POST: `{ "event": "...", "sentAt": "...", "booking": {...} }` (or `lead` / `invoice`). A booking carries `startsAt`, `endsAt` (UTC ISO) and `timeZone: "Asia/Kolkata"`, so a Google Calendar node can use them directly. Use **Send test** to try a slot; the last 40 deliveries are listed.
+
+Example workflows:
+- **Consultation:** Webhook (`booking.created`) → Google Calendar "Create event" (start `{{$json.body.booking.startsAt}}`) → Send Email to `booking.email` → Discord message → HTTP Request back to the site to confirm.
+- **Contact form:** Webhook (`contact.created`) → Send Email to the visitor → HTTP Request to `/api/hooks/inbound` to record the reply.
+
+To write back, set `INBOUND_WEBHOOK_KEY` in `.env`, then POST to `/api/hooks/inbound` with `Authorization: Bearer <key>` and `{ "action": "lead.update" | "booking.update" | "invoice.update", "id": 12, "status": "Contacted", "note": "Replied by email" }`. A `note` is appended to the lead's notes (or the booking's private note).
+
+## Availability and invoices
+
+- **Site Settings → Availability** blocks a date, one slot, or a weekday. Booked slots fill in on the booking page automatically and a clash is refused by the server. Slots are in IST.
+- Every invoice has a private shareable link (`/invoice/<token>`) that returns a PDF. Anyone with the link can open it, so share it only with the client. Set your name and payment details under Site Settings → Profile; they print on the invoice.
+
+## Media
+
+Uploads are stored in a second SQLite database, `data/media.db`. Keep it on the same persistent disk and back it up with the main one. Large videos grow it quickly, so link long videos from YouTube or similar instead.
+
+## Hosting
+
+- Use a host with a **persistent disk** (VPS, Dokploy, Railway or Render with a volume). Serverless hosts such as Vercel or Netlify will lose the database.
+- Set `DATABASE_PATH` to a file on that disk and back it up (stop the site first, or use SQLite's backup command, so the `-wal` file is not missed).
+- Serve over HTTPS behind a reverse proxy that sets `X-Forwarded-Proto` and `X-Forwarded-For`.
+- Run a single instance.
+
+## Where things come from
+
+The files in `src/content/` seed a **new** database only. After the first run, edit content in the admin. Service pages and legal pages are still edited in code.
+"# kunalgupta25-portfolio" 
