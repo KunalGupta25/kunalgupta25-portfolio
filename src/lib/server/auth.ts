@@ -17,6 +17,7 @@ export function authConfigured(): boolean {
 const passwordHash = (): string =>
   (db().prepare("SELECT value FROM admin_auth WHERE key = 'password_hash'").get() as { value: string } | undefined)?.value
   ?? String(process.env.ADMIN_PASSWORD_HASH)
+export const credentialStamp = () => credential()
 const credential = () => sha(`${process.env.ADMIN_EMAIL}\n${passwordHash()}`)
 
 const matches = (password: string, stored: string) => {

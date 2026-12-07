@@ -75,4 +75,21 @@ Uploads are stored in a second SQLite database, `data/media.db`. Keep it on the 
 ## Where things come from
 
 The files in `src/content/` seed a **new** database only. After the first run, edit content in the admin. Service pages and legal pages are still edited in code.
-"# kunalgupta25-portfolio" 
+
+## Connect Claude or ChatGPT (MCP)
+
+The site exposes an MCP server at `https://YOUR-DOMAIN/mcp` using Cloudflare-style *code mode*: two tools,
+`search` (find operations) and `execute` (run JavaScript that calls them with `await api.call(id, args)`).
+
+- **Sign-in:** OAuth 2.1 with PKCE and dynamic client registration. The consent page at `/oauth/authorize`
+  asks for the same admin email and password as `/admin`, and lets you choose **Read only** or **Read and write**
+  per connection. Changing the admin password disconnects every client.
+- **Claude web:** Settings → Connectors → Add custom connector → paste `https://YOUR-DOMAIN/mcp`.
+- **ChatGPT web:** Settings → Connectors → Developer mode → add a server with the same URL (OAuth).
+- **Sandbox:** model-written code runs in QuickJS (WebAssembly) in a separate Node process started with the
+  permission model (no file writes, no child processes, empty environment) with 32 MB memory, 2 s CPU slices,
+  40 calls and 30 s per run. No Dokploy feature is needed; it ships with the app (`mcp/runner.mjs`).
+- **Deleting** is disabled unless `MCP_ALLOW_DELETE=1`.
+- Known caveat: `quickjs-emscripten` 0.32.0 has an upstream memory-safety issue without a fixed release, and the
+  Node permission model does not block network access. Keep connections read-only unless you need writes.
+- Behind Dokploy, set `MCP_PUBLIC_URL=https://your-domain` if the connector reports a wrong redirect or resource URL.

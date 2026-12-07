@@ -47,6 +47,14 @@ function open(): DatabaseSync {
     CREATE TABLE IF NOT EXISTS webhook_log (
       id INTEGER PRIMARY KEY, hook INTEGER NOT NULL, name TEXT NOT NULL, event TEXT NOT NULL,
       ok INTEGER NOT NULL, detail TEXT NOT NULL DEFAULT '', created TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS oauth_clients (
+      id TEXT PRIMARY KEY, name TEXT NOT NULL, redirect_uris TEXT NOT NULL, created INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS oauth_codes (
+      hash TEXT PRIMARY KEY, client_id TEXT NOT NULL, redirect_uri TEXT NOT NULL, challenge TEXT NOT NULL,
+      scope TEXT NOT NULL, expires INTEGER NOT NULL, credential TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS oauth_tokens (
+      hash TEXT PRIMARY KEY, kind TEXT NOT NULL, client_id TEXT NOT NULL, scope TEXT NOT NULL,
+      expires INTEGER NOT NULL, credential TEXT NOT NULL, created INTEGER NOT NULL);
   `)
   // Columns added after the first release. Existing databases are upgraded in place.
   const add: Record<string, string[]> = {

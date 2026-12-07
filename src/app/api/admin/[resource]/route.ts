@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { isAdmin } from '@/lib/server/auth'
+import { bridgeScope } from '@/lib/server/mcp/access'
 import { db } from '@/lib/server/db'
 import { getSettings } from '@/lib/server/site'
 import { fail, isEmail, readJson, sameOrigin, str } from '@/lib/server/http'
@@ -51,6 +52,8 @@ function recentActivity() {
 }
 
 async function guard(request: Request) {
+  const bridge = bridgeScope(request)
+  if (bridge) return request.method !== 'GET' && bridge !== 'write' ? fail('This connection is read-only.', 403) : null
   if (!(await isAdmin())) return fail('Please sign in.', 401)
   if (request.method !== 'GET' && !sameOrigin(request)) return fail('Cross-site request blocked', 403)
   return null
