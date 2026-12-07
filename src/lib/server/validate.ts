@@ -12,7 +12,7 @@ type Shape = 'text' | 'long' | 'list' | { [key: string]: Shape }[]
 
 const shapes: Record<string, Record<string, Shape>> = {
   project: {
-    title: 'text', image: 'text', gallery: 'list', subtitle: 'text', description: 'long', category: 'text', tags: 'list', stack: 'list',
+    title: 'text', image: 'text', gallery: 'list', previewMode: 'text', previewUrl: 'text', subtitle: 'text', description: 'long', category: 'text', tags: 'list', stack: 'list',
     timeline: 'text', role: 'text', overview: 'long', challenge: 'long', challengePoints: 'list',
     solution: 'long', solutionPoints: 'list', flow: [{ label: 'text', detail: 'long' }],
     metrics: [{ value: 'text', label: 'text' }], liveUrl: 'text', codeUrl: 'text',
@@ -65,6 +65,9 @@ export function normaliseContent(kind: string, input: unknown):
   if (kind === 'project') {
     if (!projectCategories.includes(item.category as never)) return { error: 'Choose a category.' }
     if (!safeUrl(String(item.liveUrl)) || !safeUrl(String(item.codeUrl))) return { error: 'Links must start with https://' }
+    item.previewMode = item.previewMode === 'embed' ? 'embed' : 'media'
+    if (item.previewUrl && !/^https:\/\//i.test(String(item.previewUrl))) return { error: 'The preview link must start with https://' }
+    if (item.previewMode === 'embed' && !item.previewUrl) return { error: 'Add a preview link, or switch the preview back to the media gallery.' }
     item.featured = Boolean(data.featured)
     item.screenshots = []
   }

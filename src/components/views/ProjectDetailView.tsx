@@ -13,6 +13,40 @@ import { Breadcrumbs } from '@/components/site/Breadcrumbs'
 import type { Project as ProjectDetail } from '@/lib/site-types'
 import { cn } from '@/lib/utils'
 
+/* ----------------------------- Website preview ---------------------------- */
+
+/** The project's own site inside a browser-style frame. Some sites refuse to be framed, so a link out is always shown. */
+function WebsitePreview({ url, title }: { url: string; title: string }) {
+  let host = url
+  try { host = new URL(url).host } catch {}
+  return (
+    <div className="mt-4 overflow-hidden rounded-xl border border-border bg-card shadow-warm dark:shadow-dusk">
+      <div className="flex items-center gap-3 border-b border-border bg-muted/50 px-4 py-2.5">
+        <span className="flex gap-1.5" aria-hidden="true">
+          <span className="h-2.5 w-2.5 rounded-full bg-border" />
+          <span className="h-2.5 w-2.5 rounded-full bg-border" />
+          <span className="h-2.5 w-2.5 rounded-full bg-border" />
+        </span>
+        <span className="min-w-0 flex-1 truncate rounded-md bg-background px-3 py-1 font-mono text-xs text-muted-foreground">{host}</span>
+        <a href={url} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-primary hover:underline">
+          Open in new tab <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
+      </div>
+      <iframe
+        src={url}
+        title={`${title} live preview`}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+        className="h-[480px] w-full bg-background sm:h-[620px]"
+      />
+      <p className="border-t border-border px-4 py-2 text-xs text-muted-foreground">
+        Live preview. If it stays blank, the site does not allow embedding. Use &ldquo;Open in new tab&rdquo;.
+      </p>
+    </div>
+  )
+}
+
 /* ----------------------------- Flow chips row ----------------------------- */
 
 function FlowChips({ project }: { project: ProjectDetail }) {
@@ -104,10 +138,12 @@ export function ProjectDetailView({ slug }: { slug: string }) {
         </div>
       </section>
 
-      {(project.image || project.gallery?.length) ? (
+      {(project.image || project.gallery?.length || (project.previewMode === 'embed' && project.previewUrl)) ? (
         <section aria-label="Project images" className="mx-auto w-full max-w-6xl px-4 pb-12 sm:px-6">
           {project.image && <MediaEmbed src={project.image} alt={`${project.title} cover`} />}
-          {project.gallery?.length ? (
+          {project.previewMode === 'embed' && project.previewUrl ? (
+            <WebsitePreview url={project.previewUrl} title={project.title} />
+          ) : project.gallery?.length ? (
             <div className="grid gap-4 sm:grid-cols-2">
               {project.gallery.map((src, i) => (
                 <MediaEmbed key={src} src={src} alt={`${project.title} screenshot ${i + 1}`} />

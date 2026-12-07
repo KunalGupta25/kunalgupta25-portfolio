@@ -31,6 +31,10 @@ export interface ProjectDetail {
   /** Cover image, usually an upload under /media/. */
   image?: string
   gallery?: string[]
+  /** Which preview the project page shows: the media gallery or an embedded website. One at a time. */
+  previewMode?: 'media' | 'embed'
+  /** https:// address shown in a frame when previewMode is 'embed'. */
+  previewUrl?: string
   /** Glyph rendered on the cover art */
   glyph: string
   featured: boolean

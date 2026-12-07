@@ -16,7 +16,13 @@ const text = (key: string, label: string): Field => ({ key, label })
 
 const schemas: Record<string, Field[]> = {
   project: [
-    title, slugField, { key: 'image', label: 'Thumbnail image', type: 'image' }, { key: 'gallery', label: 'Screenshots and demo video', type: 'gallery' }, text('subtitle', 'Subtitle'), long('description', 'Short description'),
+    title, slugField, { key: 'image', label: 'Thumbnail image', type: 'image' }, {
+      key: 'previewMode', label: 'Project preview (pick one)', type: 'select', options: ['media', 'embed'],
+      labels: { media: 'Media gallery: screenshots and demo video', embed: 'Embedded website: live preview from a link' },
+    },
+    { key: 'gallery', label: 'Screenshots and demo video', type: 'gallery', showIf: (f) => f.previewMode !== 'embed' },
+    { key: 'previewUrl', label: 'Preview link (https://…): the site is shown inside the project page', showIf: (f) => f.previewMode === 'embed' },
+    text('subtitle', 'Subtitle'), long('description', 'Short description'),
     { key: 'category', label: 'Category', type: 'select', options: projectCategories },
     { key: 'featured', label: 'Show on home and recruiter pages', type: 'check' },
     list('tags', 'Tags'), list('stack', 'Tech stack'), text('timeline', 'Timeline'), text('role', 'Your role'),

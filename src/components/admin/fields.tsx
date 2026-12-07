@@ -12,6 +12,10 @@ export interface Field {
   /** Column names for "rows": one item per line, columns separated by | */
   columns?: string[]
   options?: string[]
+  /** Display names for select options, keyed by option value. */
+  labels?: Record<string, string>
+  /** Hide the field unless this returns true for the current form values. */
+  showIf?: (form: Record<string, unknown>) => boolean
 }
 
 type Item = Record<string, unknown>
@@ -67,7 +71,7 @@ export function fromForm(fields: Field[], form: Item): Item {
 export function FieldList({ fields, form, onChange }: { fields: Field[]; form: Item; onChange: (next: Item) => void }) {
   return (
     <div className="grid gap-4">
-      {fields.map((f) => {
+      {fields.filter((f) => !f.showIf || f.showIf(form)).map((f) => {
         const id = `field-${f.key}`
         const set = (value: unknown) => onChange({ ...form, [f.key]: value })
         if (f.type === 'check')
@@ -87,7 +91,7 @@ export function FieldList({ fields, form, onChange }: { fields: Field[]; form: I
             <Label htmlFor={id}>{f.label}</Label>
             {f.type === 'select' ? (
               <select id={id} className="h-10 w-full rounded-md border bg-background px-2 text-sm" value={value} onChange={(e) => set(e.target.value)}>
-                {f.options!.map((o) => <option key={o}>{o}</option>)}
+                {f.options!.map((o) => <option key={o} value={o}>{f.labels?.[o] ?? o}</option>)}
               </select>
             ) : !f.type || f.type === 'text' ? (
               <Input id={id} value={value} onChange={(e) => set(e.target.value)} />
