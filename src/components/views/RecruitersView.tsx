@@ -35,7 +35,7 @@ function AtAGlanceRow({
 
 export function RecruitersView() {
   const { settings, projects } = useSite()
-  const { certifications, education, experience, skills } = settings
+  const { certifications, education, skills } = settings
   const contact = { ...settings, education: settings.educationLine }
   const featuredRecruiterProjects = projects.filter((p) => p.featured).slice(0, 3)
   return (
@@ -129,22 +129,6 @@ export function RecruitersView() {
           </Reveal>
         </div>
       </section>
-
-      {/* Experience */}
-      {experience.length > 0 && (
-        <section className="border-t border-border/60">
-          <div className="mx-auto w-full max-w-6xl px-4 pt-12 sm:px-6 md:pt-16">
-            <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Experience</h2>
-            {experience.map((item) => (
-              <div key={`${item.title}-${item.period}`} className="mt-6 max-w-3xl">
-                <h3 className="font-display text-lg font-semibold">{item.title} · {item.organisation}</h3>
-                <p className="font-mono text-xs text-muted-foreground">{item.period}</p>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.summary}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
 
       {/* Education */}
       <section>
