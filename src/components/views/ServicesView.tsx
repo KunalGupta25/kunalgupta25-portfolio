@@ -1,5 +1,6 @@
 'use client'
 
+import { useSite } from '@/components/site/SiteDataContext'
 import { ArrowUpRight, Compass, Handshake, Workflow } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
@@ -7,7 +8,6 @@ import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { ArrowButton } from '@/components/site/Buttons'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
 import { serviceDetails } from '@/content/services-detail'
-import { contact } from '@/content/site'
 
 /* -------------------------------- Principles ------------------------------- */
 
@@ -35,6 +35,7 @@ const principles = [
 /* -------------------------------- Services view ---------------------------- */
 
 export function ServicesView() {
+  const { settings: contact } = useSite()
   return (
     <>
       {/* Hero */}

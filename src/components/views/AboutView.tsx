@@ -1,13 +1,16 @@
 'use client'
 
+import { useSite } from '@/components/site/SiteDataContext'
 import { Award, GraduationCap } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
-import { certifications, education, skills, values } from '@/content/site'
+import { values } from '@/content/site'
 
 export function AboutView() {
+  const { settings } = useSite()
+  const { certifications, education, experience, languages, skills } = settings
   return (
     <>
       {/* Hero */}
@@ -30,11 +33,7 @@ export function AboutView() {
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <Reveal className="max-w-2xl">
             <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg sm:leading-relaxed">
-              I&apos;m a computer science undergraduate graduating in 2027, with a keen interest in AI,
-              web development, and practical automation. I focus on improving quality and impact —
-              shipping software that is genuinely useful, not just impressive on paper. Whether it&apos;s
-              a business website that converts, an AI product grounded in real data, or an automation
-              that saves a team hours every week, I care about outcomes.
+              {settings.aboutStory}
             </p>
             <p className="font-display-italic mt-4 text-lg text-foreground/80">
               I&apos;m happily lazy about repetitive work — which is exactly why I automate it.
@@ -83,6 +82,32 @@ export function AboutView() {
           </div>
         </div>
       </section>
+
+      {/* Experience */}
+      {experience.length > 0 && (
+        <section className="border-t border-border/60">
+          <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+            <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Experience</h2>
+            <div className="mt-8 flex max-w-2xl flex-col gap-4">
+              {experience.map((item) => (
+                <Card key={`${item.title}-${item.period}`} className="rounded-xl border-border">
+                  <CardContent className="p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="font-display text-lg font-semibold tracking-tight">{item.title}</h3>
+                      <Badge variant="outline" className="rounded-full px-3 font-mono text-xs">{item.period}</Badge>
+                    </div>
+                    <p className="mt-1 text-sm font-medium text-primary">{item.organisation}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.summary}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+            {languages.length > 0 && (
+              <p className="mt-6 text-sm text-muted-foreground">Languages: {languages.join(', ')}</p>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* Skills */}
       <section className="border-y border-border/60 bg-card/40">

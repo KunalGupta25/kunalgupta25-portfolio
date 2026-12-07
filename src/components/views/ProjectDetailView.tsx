@@ -1,5 +1,7 @@
 'use client'
 
+import { MediaEmbed } from '@/components/site/Media'
+import { useSite } from '@/components/site/SiteDataContext'
 import { ArrowLeft, Code2, ExternalLink, MessageSquareCode } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -8,8 +10,7 @@ import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { ArrowButton } from '@/components/site/Buttons'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
 import { Breadcrumbs } from '@/components/site/Breadcrumbs'
-import { BrowserPanel, MockChat, MockSkeleton } from '@/components/site/BrowserPanel'
-import { getProjectBySlug, type ProjectDetail } from '@/content/projects'
+import type { Project as ProjectDetail } from '@/lib/site-types'
 import { cn } from '@/lib/utils'
 
 /* ----------------------------- Flow chips row ----------------------------- */
@@ -43,7 +44,7 @@ function FlowChips({ project }: { project: ProjectDetail }) {
 /* ------------------------------ Detail view -------------------------------- */
 
 export function ProjectDetailView({ slug }: { slug: string }) {
-  const project = getProjectBySlug(slug)
+  const project = useSite().projects.find((p) => p.slug === slug)
 
   if (!project) {
     return (
@@ -58,9 +59,6 @@ export function ProjectDetailView({ slug }: { slug: string }) {
       </section>
     )
   }
-
-  const isAiFlavored =
-    project.category === 'AI & Automation' || project.tags.some((t) => ['RAG', 'MCP', 'AI'].includes(t))
 
   return (
     <>
@@ -87,7 +85,7 @@ export function ProjectDetailView({ slug }: { slug: string }) {
               </ArrowButton>
               {project.liveUrl && (
                 <Button asChild variant="outline" className="h-11 rounded-lg px-5 font-medium">
-                  <a href={project.liveUrl}>
+                  <a href={project.liveUrl} target="_blank" rel="noreferrer">
                     <ExternalLink className="mr-2 h-4 w-4" aria-hidden="true" />
                     View Live
                   </a>
@@ -95,7 +93,7 @@ export function ProjectDetailView({ slug }: { slug: string }) {
               )}
               {project.codeUrl && (
                 <Button asChild variant="ghost" className="h-11 rounded-lg px-5 font-medium">
-                  <a href={project.codeUrl}>
+                  <a href={project.codeUrl} target="_blank" rel="noreferrer">
                     <Code2 className="mr-2 h-4 w-4" aria-hidden="true" />
                     View Code
                   </a>
@@ -105,6 +103,19 @@ export function ProjectDetailView({ slug }: { slug: string }) {
           </Reveal>
         </div>
       </section>
+
+      {(project.image || project.gallery?.length) ? (
+        <section aria-label="Project images" className="mx-auto w-full max-w-6xl px-4 pb-12 sm:px-6">
+          {project.image && <MediaEmbed src={project.image} alt={`${project.title} cover`} />}
+          {project.gallery?.length ? (
+            <div className="grid gap-4 sm:grid-cols-2">
+              {project.gallery.map((src, i) => (
+                <MediaEmbed key={src} src={src} alt={`${project.title} screenshot ${i + 1}`} />
+              ))}
+            </div>
+          ) : null}
+        </section>
+      ) : null}
 
       {/* Meta row */}
       <section aria-label="Project metadata" className="border-y border-border/60 bg-card/40">
@@ -146,7 +157,7 @@ export function ProjectDetailView({ slug }: { slug: string }) {
               </h2>
               <p className="mt-4 leading-relaxed text-muted-foreground">{project.overview}</p>
             </Reveal>
-            <Reveal delay={0.05}>
+            <Reveal delay={0.05} className={project.challenge ? undefined : 'hidden'}>
               <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
                 The Challenge
               </h2>
@@ -184,36 +195,8 @@ export function ProjectDetailView({ slug }: { slug: string }) {
         </div>
       </section>
 
-      {/* Screenshots */}
-      <section aria-label="Screenshots" className="border-y border-border/60 bg-card/40">
-        <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
-          <Reveal>
-            <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-              Inside the Product
-            </h2>
-          </Reveal>
-          <Stagger
-            className={cn(
-              'mt-8 grid gap-6',
-              project.screenshots.length > 1 ? 'md:grid-cols-2' : 'md:grid-cols-1 max-w-2xl',
-            )}
-          >
-            {project.screenshots.map((shot, i) => (
-              <StaggerItem key={shot.title}>
-                <figure className="flex flex-col gap-3">
-                  <BrowserPanel title={shot.title}>
-                    {isAiFlavored && i === 0 ? <MockChat /> : <MockSkeleton rows={3 + (i % 2)} />}
-                  </BrowserPanel>
-                  <figcaption className="text-sm text-muted-foreground">{shot.caption}</figcaption>
-                </figure>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </div>
-      </section>
-
       {/* Architecture highlights */}
-      <section aria-label="Architecture">
+      <section aria-label="Architecture" hidden={project.flow.length === 0}>
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <Reveal>
             <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -230,7 +213,7 @@ export function ProjectDetailView({ slug }: { slug: string }) {
       </section>
 
       {/* Outcomes */}
-      <section aria-label="Outcomes" className="border-y border-border/60 bg-card/40">
+      <section aria-label="Outcomes" hidden={project.metrics.length === 0} className="border-y border-border/60 bg-card/40">
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <Reveal>
             <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">

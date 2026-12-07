@@ -36,13 +36,6 @@ export interface Project {
   featured: boolean
 }
 
-export interface ContactInfo {
-  email: string
-  location: string
-  availability: string
-  education: string
-  role: string
-}
 
 /* ---------------------------------- Nav ----------------------------------- */
 
@@ -150,50 +143,6 @@ export const projects: Project[] = [
   },
 ]
 
-/* --------------------------------- About ---------------------------------- */
-
-export const skills: string[] = [
-  'Python',
-  'JavaScript',
-  'TypeScript',
-  'React',
-  'Next.js',
-  'Node.js',
-  'Express',
-  'MongoDB',
-  'SQL',
-  'AI/LLMs',
-  'Automation',
-]
-
-export interface EducationItem {
-  title: string
-  institution: string
-  period: string
-  detail?: string
-}
-
-export const education: EducationItem[] = [
-  {
-    title: 'B.Tech, Computer Science and Engineering',
-    institution: 'National Institute of Technology (NIT)',
-    period: '2023 – 2027',
-    detail: 'Undergraduate degree, graduating in 2027.',
-  },
-  {
-    title: 'Senior Secondary (Class XII)',
-    institution: 'CBSE',
-    period: '2019 – 2023',
-    detail: 'Completed higher secondary education with a focus on science and mathematics.',
-  },
-]
-
-export const certifications: string[] = [
-  'Generative AI with LLMs',
-  'Full-Stack Web Development',
-  'Python for Data Analysis',
-]
-
 export interface ValueItem {
   title: string
   description: string
@@ -220,23 +169,6 @@ export const values: ValueItem[] = [
     icon: BookOpen,
   },
 ]
-
-/* -------------------------------- Contact --------------------------------- */
-
-export const contact: ContactInfo = {
-  email: 'kunal@kunalgupta25.me',
-  location: 'India',
-  availability: 'Internship – Full-time from 2027',
-  education: 'B.Tech CSE, NIT (2023 – 2027)',
-  role: 'AI & Full-Stack Developer',
-}
-
-export const heroCopy = {
-  name: 'Kunal Gupta',
-  subtitle: 'I build websites, AI applications, and automations for businesses and teams.',
-  positioning:
-    'I turn ideas into working software — websites, AI products, and automations that save real hours every week.',
-}
 
 export const ideaBannerCopy = {
   title: 'Have an idea or a project in mind?',

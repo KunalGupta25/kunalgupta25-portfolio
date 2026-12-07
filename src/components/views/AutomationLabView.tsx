@@ -1,5 +1,7 @@
 'use client'
 
+import { CoverImage } from '@/components/site/Media'
+import { useSite } from '@/components/site/SiteDataContext'
 import { ArrowUpRight, PlugZap, TrendingUp } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
@@ -7,7 +9,6 @@ import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { ArrowButton } from '@/components/site/Buttons'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
 import {
-  automationCaseStudies,
   automationHowItWorks,
   automationStats,
   poweredByTools,
@@ -35,6 +36,7 @@ function AutomationCard({ caseStudy }: { caseStudy: AutomationCaseStudy }) {
           <span className="relative font-mono text-xl font-bold text-white/90 transition-transform duration-500 group-hover:scale-110">
             {caseStudy.glyph}
           </span>
+          <CoverImage src={caseStudy.image} />
           <span className="absolute right-3 top-3 rounded-full bg-black/25 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur">
             {caseStudy.metrics[0].value} {caseStudy.metrics[0].label}
           </span>
@@ -67,6 +69,7 @@ function AutomationCard({ caseStudy }: { caseStudy: AutomationCaseStudy }) {
 /* ------------------------------ Automation lab ----------------------------- */
 
 export function AutomationLabView() {
+  const { automations: automationCaseStudies } = useSite()
   return (
     <>
       {/* Hero */}

@@ -1,6 +1,10 @@
 'use client'
 
-import { ArrowLeft, BookOpenText, CalendarDays, Clock3, Eye, ListTree } from 'lucide-react'
+import { MediaEmbed, parseEmbed } from '@/components/site/Media'
+import { useEffect } from 'react'
+import { postJson } from '@/components/site/forms'
+import { useSite } from '@/components/site/SiteDataContext'
+import { ArrowLeft, BookOpenText, CalendarDays, Clock3, ListTree } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -8,7 +12,7 @@ import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { ArrowButton } from '@/components/site/Buttons'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
 import { Breadcrumbs } from '@/components/site/Breadcrumbs'
-import { getPostBySlug, type BlogPost } from '@/content/blog'
+import type { Post as BlogPost } from '@/lib/site-types'
 import { cn } from '@/lib/utils'
 
 /* ------------------------------- Body section ------------------------------ */
@@ -22,11 +26,16 @@ function ArticleSection({ section }: { section: BlogPost['body'][number] }) {
       >
         {section.heading}
       </h2>
-      {section.paragraphs.map((para) => (
-        <p key={para} className="mt-4 leading-relaxed text-muted-foreground">
-          {para}
-        </p>
-      ))}
+      {section.paragraphs.map((para, i) => {
+        const embed = parseEmbed(para)
+        return embed ? (
+          <MediaEmbed key={i} src={embed.src} alt={embed.alt} />
+        ) : (
+          <p key={i} className="mt-4 leading-relaxed text-muted-foreground">
+            {para}
+          </p>
+        )
+      })}
       {section.bullets && (
         <ul className="mt-4 flex flex-col gap-2.5 rounded-xl border border-border bg-card p-5">
           {section.bullets.map((bullet) => (
@@ -44,7 +53,19 @@ function ArticleSection({ section }: { section: BlogPost['body'][number] }) {
 /* ------------------------------ Detail view -------------------------------- */
 
 export function BlogDetailView({ slug }: { slug: string }) {
-  const post = getPostBySlug(slug)
+  const post = useSite().posts.find((p) => p.slug === slug)
+  const found = Boolean(post)
+
+  useEffect(() => {
+    if (!found) return
+    try {
+      if (sessionStorage.getItem(`viewed:${slug}`)) return
+      sessionStorage.setItem(`viewed:${slug}`, '1')
+    } catch {
+      // Storage can be blocked; count the view anyway.
+    }
+    postJson('/api/views', { slug })
+  }, [found, slug])
 
   if (!post) {
     return (
@@ -92,6 +113,11 @@ export function BlogDetailView({ slug }: { slug: string }) {
                   Featured
                 </Badge>
               )}
+              {post.tags?.map((tag) => (
+                <Badge key={tag} variant="outline" className="rounded-full px-3 py-1 text-xs font-medium text-muted-foreground">
+                  {tag}
+                </Badge>
+              ))}
             </div>
             <h1 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl">
               {post.title}
@@ -107,12 +133,6 @@ export function BlogDetailView({ slug }: { slug: string }) {
                 <Clock3 className="h-4 w-4" aria-hidden="true" />
                 {post.readTime}
               </span>
-              {post.views && (
-                <span className="inline-flex items-center gap-1.5">
-                  <Eye className="h-4 w-4" aria-hidden="true" />
-                  {post.views} views
-                </span>
-              )}
             </div>
           </Reveal>
           <Reveal delay={0.1}>
@@ -142,6 +162,12 @@ export function BlogDetailView({ slug }: { slug: string }) {
       {/* Article */}
       <article aria-label="Article body" className="border-t border-border/60">
         <div className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 md:py-16">
+          {post.image && (
+            <div className="mb-8">
+              <MediaEmbed src={post.image} alt="" />
+            </div>
+          )}
+
           {/* Overview */}
           <Reveal>
             <p className="mt-3 text-lg leading-relaxed">{post.overview}</p>

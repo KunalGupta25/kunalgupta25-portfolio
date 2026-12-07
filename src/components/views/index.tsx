@@ -1,7 +1,6 @@
 'use client'
 
 import { AboutView } from '@/components/views/AboutView'
-import { AdminView } from '@/components/admin/AdminView'
 import { AILabView } from '@/components/views/AILabView'
 import { AutomationDetailView } from '@/components/views/AutomationDetailView'
 import { AutomationLabView } from '@/components/views/AutomationLabView'
@@ -11,7 +10,6 @@ import { BookConsultationView } from '@/components/views/BookConsultationView'
 import { ContactView } from '@/components/views/ContactView'
 import { HomeView } from '@/components/views/HomeView'
 import { PlaceholderView } from '@/components/views/PlaceholderView'
-import { PortalView } from '@/components/portal/PortalView'
 import { PrivacyView } from '@/components/views/PrivacyView'
 import { ProjectDetailView } from '@/components/views/ProjectDetailView'
 import { ProjectsView } from '@/components/views/ProjectsView'
@@ -26,7 +24,7 @@ import { TermsView } from '@/components/views/TermsView'
  * segment (when present) is a slug for detail views.
  * Routes: #/home, #/about, #/recruiters, #/projects/[slug], #/services/[slug],
  * #/automation-lab/[slug], #/ai-lab, #/blog/[slug], #/contact, #/start-project,
- * #/book-consultation, #/privacy, #/terms, #/portal, #/admin.
+ * #/book-consultation, #/privacy, #/terms. The admin is a separate page at /admin.
  * All other routes render a placeholder until their build phase lands.
  */
 export function RouteSwitch({ segments }: { segments: string[] }) {
@@ -60,10 +58,6 @@ export function RouteSwitch({ segments }: { segments: string[] }) {
       return <PrivacyView />
     case 'terms':
       return <TermsView />
-    case 'portal':
-      return <PortalView />
-    case 'admin':
-      return <AdminView />
     default:
       return <PlaceholderView route={root} />
   }

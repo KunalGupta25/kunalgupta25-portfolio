@@ -1,18 +1,32 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { Play, Plus } from 'lucide-react'
-import { toast } from 'sonner'
+import { Pencil, Play, Plus, Trash2 } from 'lucide-react'
+import { ContentDialog } from './ContentDialog'
+import { ago, useAdminData, type ContentRow } from './api'
 
 import { Button } from '@/components/ui/button'
 import { StatusChip } from '@/components/site/StatusChip'
-import { adminAutomations } from '@/content/admin'
 import { cn } from '@/lib/utils'
 
 type Filter = 'All' | 'Published' | 'Draft'
 
 export function AdminAutomations() {
   const [filter, setFilter] = useState<Filter>('All')
+  const { data: rows, mutate } = useAdminData<ContentRow[]>('/api/admin/content?kind=automation', [])
+  const [editing, setEditing] = useState<ContentRow | 'new' | null>(null)
+  const adminAutomations = useMemo(
+    () => rows.map((row) => ({
+      id: row.slug,
+      name: String(row.data.title),
+      description: String(row.data.tagline || row.data.summary || ''),
+      category: String(row.data.category || 'Automation'),
+      status: row.published ? 'Published' : 'Draft',
+      runs: row.hook?.runs ? `${row.hook.runs} runs · last ${ago(row.hook.last_run)}` : row.hook?.url ? 'Never run' : 'No webhook set',
+      row,
+    })),
+    [rows],
+  )
 
   const counts = useMemo(
     () => ({
@@ -20,7 +34,7 @@ export function AdminAutomations() {
       Published: adminAutomations.filter((a) => a.status === 'Published').length,
       Draft: adminAutomations.filter((a) => a.status === 'Draft').length,
     }),
-    [],
+    [adminAutomations],
   )
 
   const visible = adminAutomations.filter((a) => filter === 'All' || a.status === filter)
@@ -50,7 +64,7 @@ export function AdminAutomations() {
         <Button
           size="sm"
           className="cta-glow h-9"
-          onClick={() => toast.success('Automation builder opened — drag-and-drop editor ships in the live CMS (demo).')}
+          onClick={() => setEditing('new')}
         >
           <Plus className="mr-2 h-4 w-4" aria-hidden="true" />
           Add Automation
@@ -62,7 +76,11 @@ export function AdminAutomations() {
         {visible.map((automation) => (
           <div key={automation.id} className="card-hover rounded-xl border bg-card p-5">
             <div className="flex flex-wrap items-start justify-between gap-2">
-              <h5 className="font-display text-lg leading-snug">{automation.name}</h5>
+              <h5 className="font-display text-lg leading-snug">
+                <button type="button" className="text-left hover:text-primary hover:underline" onClick={() => setEditing(automation.row)}>
+                  {automation.name}
+                </button>
+              </h5>
               <StatusChip status={automation.status} />
             </div>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -73,12 +91,28 @@ export function AdminAutomations() {
                 {automation.category}
               </span>
               <span className="text-xs text-muted-foreground">{automation.runs}</span>
-              <div className="ml-auto flex gap-2">
+              <div className="ml-auto flex flex-wrap gap-1">
+                <Button size="sm" variant="ghost" className="h-8" onClick={() => setEditing(automation.row)}>
+                  <Pencil className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+                  Edit
+                </Button>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className="h-8 text-destructive"
+                  onClick={() => {
+                    if (confirm(`Delete "${automation.name}" permanently?`))
+                      mutate(`/api/admin/content?kind=automation&slug=${encodeURIComponent(automation.row.slug)}`, 'DELETE', undefined, 'Automation deleted')
+                  }}
+                >
+                  <Trash2 className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+                  Delete
+                </Button>
                 <Button
                   size="sm"
                   variant="ghost"
                   className="h-8 text-primary"
-                  onClick={() => toast(`Manual run started: ${automation.name} (demo)`)}
+                  onClick={() => mutate('/api/admin/run', 'POST', { slug: automation.id }, `Manual run started: ${automation.name}`)}
                 >
                   <Play className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
                   Run now
@@ -93,6 +127,10 @@ export function AdminAutomations() {
           </p>
         ) : null}
       </div>
+
+      {editing ? (
+        <ContentDialog kind="automation" row={editing === 'new' ? null : editing} nextSort={rows.length} mutate={mutate} onClose={() => setEditing(null)} />
+      ) : null}
     </div>
   )
 }

@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Menu, Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
+import { usePathname } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import {
   Sheet,
@@ -12,6 +13,7 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet'
 import { useHashRoute } from '@/hooks/useHashRoute'
+import { useSite } from '@/components/site/SiteDataContext'
 import { navLinks } from '@/content/site'
 import { cn } from '@/lib/utils'
 
@@ -46,7 +48,9 @@ function BrandGlyph() {
 
 export function Navbar() {
   const { path } = useHashRoute()
-  const active = path === '' ? 'home' : path.split('/')[1]
+  const pathname = usePathname()
+  const { settings } = useSite()
+  const active = pathname === '/admin' ? '' : path === '' ? 'home' : path.split('/')[1]
   const [open, setOpen] = useState(false)
 
   const linkCls = (href: string) => {
@@ -67,10 +71,10 @@ export function Navbar() {
         aria-label="Main navigation"
       >
         {/* Brand */}
-        <a href="#/home" className="flex items-center gap-2.5" aria-label="kunalgupta25.me home">
+        <a href="#/home" className="flex items-center gap-2.5" aria-label={`${settings.siteTitle} home`}>
           <BrandGlyph />
           <span className="flex flex-col leading-tight">
-            <span className="font-mono text-sm font-semibold tracking-tight">kunalgupta25.me</span>
+            <span className="font-mono text-sm font-semibold tracking-tight">{settings.siteTitle}</span>
             <span className="font-display-italic text-xs text-muted-foreground">/ LazyHuman</span>
           </span>
         </a>
@@ -107,7 +111,7 @@ export function Navbar() {
               <SheetHeader>
                 <SheetTitle className="flex items-center gap-2 text-left">
                   <BrandGlyph />
-                  <span className="font-mono text-sm font-semibold">kunalgupta25.me</span>
+                  <span className="font-mono text-sm font-semibold">{settings.siteTitle}</span>
                 </SheetTitle>
               </SheetHeader>
               <ul className="flex flex-col gap-1 px-2">

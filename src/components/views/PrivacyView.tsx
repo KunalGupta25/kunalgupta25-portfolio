@@ -1,9 +1,9 @@
 'use client'
 
 import { LegalPage, type LegalSectionData } from '@/components/site/LegalPage'
-import { contact } from '@/content/site'
+import { useSite } from '@/components/site/SiteDataContext'
 
-const sections: LegalSectionData[] = [
+const buildSections = (contact: { email: string }): LegalSectionData[] => [
   {
     id: 'overview',
     title: 'Overview',
@@ -16,7 +16,7 @@ const sections: LegalSectionData[] = [
     id: 'information-i-collect',
     title: 'Information I Collect',
     paragraphs: [
-      'I collect the minimum information required to understand your request and reply to it. There are no tracking ads or analytics profiles built around you as an individual.',
+      'I collect the minimum information required to understand your request and reply to it. There are no tracking ads or third-party analytics; the site only counts how often each article is opened, without identifying anyone. Form submissions are stored in this site\'s own database. Your browser keeps your theme choice and any unsent project brief draft.',
     ],
     bullets: [
       'Identity and contact details you provide — such as your name, email address, and any other contact information you choose to share.',
@@ -35,7 +35,7 @@ const sections: LegalSectionData[] = [
       'To respond to your messages, project briefs, and booking requests.',
       'To prepare proposals, estimates, and consultation calls you asked for.',
       'To deliver and support projects you engage me for, and to keep records required for billing.',
-      'To improve the site — for example, understanding which pages are useful — in aggregate, without building personal profiles.',
+      'To keep the site secure, for example by limiting repeated form submissions and sign-in attempts.',
     ],
   },
   {
@@ -70,5 +70,7 @@ const sections: LegalSectionData[] = [
 ]
 
 export function PrivacyView() {
-  return <LegalPage title="Privacy Policy" updated="Jan 16, 2025" sections={sections} />
+  const { settings } = useSite()
+  const sections = buildSections(settings)
+  return <LegalPage title="Privacy Policy" updated="Dec 5, 2026" sections={sections} />
 }

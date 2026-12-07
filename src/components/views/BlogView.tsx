@@ -1,13 +1,15 @@
 'use client'
 
+import { CoverImage } from '@/components/site/Media'
+import { useSite } from '@/components/site/SiteDataContext'
 import { useMemo, useState } from 'react'
-import { ArrowUpRight, CalendarDays, Clock3, Eye } from 'lucide-react'
+import { ArrowUpRight, CalendarDays, Clock3 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
-import { blogPosts, blogCategories, type BlogPost } from '@/content/blog'
+import type { Post as BlogPost } from '@/lib/site-types'
 import { cn } from '@/lib/utils'
 
 /* --------------------------------- Cards ----------------------------------- */
@@ -23,12 +25,6 @@ function PostMeta({ post }: { post: BlogPost }) {
         <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
         {post.readTime}
       </span>
-      {post.views && (
-        <span className="inline-flex items-center gap-1.5">
-          <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-          {post.views} views
-        </span>
-      )}
     </div>
   )
 }
@@ -51,6 +47,7 @@ function FeaturedPostCard({ post }: { post: BlogPost }) {
           <span className="relative font-mono text-xl font-bold text-white/90 transition-transform duration-500 group-hover:scale-110">
             {post.glyph}
           </span>
+          <CoverImage src={post.image} />
           <span className="absolute left-3 top-3 rounded-full bg-black/25 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur">
             Editor&apos;s Pick
           </span>
@@ -85,7 +82,12 @@ function PostCard({ post }: { post: BlogPost }) {
       className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       aria-label={`${post.title} — read article`}
     >
-      <Card className="card-hover h-full rounded-xl border-border">
+      <Card className="card-hover h-full overflow-hidden rounded-xl border-border">
+        {post.image && (
+          <div className="relative -mt-6 h-36">
+            <CoverImage src={post.image} />
+          </div>
+        )}
         <CardContent className="flex h-full flex-col gap-3 p-5">
           <div className="flex items-center justify-between gap-3">
             <Badge
@@ -114,13 +116,18 @@ function PostCard({ post }: { post: BlogPost }) {
 export function BlogView() {
   const [category, setCategory] = useState<string>('All Posts')
 
-  const editorsPicks = useMemo(() => blogPosts.filter((p) => p.editorsPick).slice(0, 2), [])
+  const { posts: blogPosts } = useSite()
+  const blogCategories = useMemo(
+    () => [...new Set(blogPosts.map((p) => p.category))].map((name) => ({ name, count: blogPosts.filter((p) => p.category === name).length })),
+    [blogPosts],
+  )
+  const editorsPicks = useMemo(() => blogPosts.filter((p) => p.editorsPick).slice(0, 2), [blogPosts])
 
   const visible = useMemo(() => {
     const posts = blogPosts.filter((p) => !editorsPicks.includes(p))
     if (category === 'All Posts') return posts
     return posts.filter((p) => p.category === category)
-  }, [category, editorsPicks])
+  }, [blogPosts, category, editorsPicks])
 
   return (
     <>
@@ -142,7 +149,7 @@ export function BlogView() {
       </section>
 
       {/* Editor's Picks */}
-      <section aria-label="Editor's picks">
+      <section aria-label="Editor's picks" hidden={editorsPicks.length === 0}>
         <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6">
           <Reveal>
             <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -205,7 +212,7 @@ export function BlogView() {
       {/* Post grid */}
       <section aria-label="Article list">
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
-          {visible.length === 0 ? (
+          {visible.length === 0 && (category !== 'All Posts' || editorsPicks.length === 0) ? (
             <p className="py-12 text-center text-muted-foreground">
               No posts in this category yet — new writing is on the way.
             </p>

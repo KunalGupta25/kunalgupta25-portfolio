@@ -14,10 +14,13 @@ export interface AutomationCaseStudy {
   slug: string
   title: string
   tagline: string
+  category?: string
   summary: string
   tools: string[]
   gradient: string
   glyph: string
+  /** Cover image, usually an upload under /media/. */
+  image?: string
   metrics: AutomationMetric[]
   workflow: WorkflowStep[]
   inputs: string[]
@@ -146,10 +149,6 @@ export const automationCaseStudies: AutomationCaseStudy[] = [
     ],
   },
 ]
-
-export function getAutomationBySlug(slug: string): AutomationCaseStudy | undefined {
-  return automationCaseStudies.find((a) => a.slug === slug)
-}
 
 export const automationStats: AutomationMetric[] = [
   { value: 'Map first', label: 'Your manual process is timed before anything is built' },

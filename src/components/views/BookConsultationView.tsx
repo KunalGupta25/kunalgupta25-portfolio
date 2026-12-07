@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import {
   ArrowRight,
@@ -22,6 +22,10 @@ import { Textarea } from '@/components/ui/textarea'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
+import { Input } from '@/components/ui/input'
+import { Honeypot, postJson } from '@/components/site/forms'
+import { ContactFields, contactError, contactPayload, emptyContact, type ContactState } from '@/components/site/ContactFields'
+import { BOOKING_SLOTS as TIME_SLOTS } from '@/lib/site-types'
 import { cn } from '@/lib/utils'
 
 /* ------------------------------ Call types -------------------------------- */
@@ -47,7 +51,8 @@ const CALL_TYPES = [
   },
 ]
 
-const TIME_SLOTS = ['11:00 AM', '2:00 PM', '4:00 PM', '6:00 PM IST']
+const isoDate = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 
 const BENEFITS = [
   {
@@ -123,6 +128,43 @@ export function BookConsultationView() {
   const [selectedTime, setSelectedTime] = useState('')
   const [notes, setNotes] = useState('')
   const [booking, setBooking] = useState<Booking | null>(null)
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [website, setWebsite] = useState('')
+  const [sending, setSending] = useState(false)
+  const [contact, setContact] = useState<ContactState>(emptyContact)
+  const [slots, setSlots] = useState<{ booked: string[]; blocked: string[]; unavailable: string[] }>({ booked: [], blocked: [], unavailable: [] })
+  const [fullDays, setFullDays] = useState<string[]>([])
+  const unavailable = slots.unavailable
+  const [refresh, setRefresh] = useState(0)
+
+  useEffect(() => {
+    if (!selectedDate) return
+    let current = true
+    fetch(`/api/bookings?date=${isoDate(selectedDate)}`)
+      .then((r) => (r.ok ? r.json() : { booked: [], blocked: [], unavailable: [] }))
+      .then((d) => {
+        if (!current) return
+        setSlots(d)
+        setSelectedTime((t) => (d.unavailable.includes(t) ? '' : t))
+      })
+      .catch(() => current && setSlots({ booked: [], blocked: [], unavailable: [] }))
+    return () => {
+      current = false
+    }
+  }, [selectedDate, refresh])
+
+  // Days with nothing left to book are greyed out in the calendar.
+  useEffect(() => {
+    let current = true
+    fetch(`/api/bookings?month=${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`)
+      .then((r) => (r.ok ? r.json() : { full: [] }))
+      .then((d) => current && setFullDays(d.full ?? []))
+      .catch(() => current && setFullDays([]))
+    return () => {
+      current = false
+    }
+  }, [viewYear, viewMonth, refresh])
 
   const cells = useMemo(() => buildMonthGrid(viewYear, viewMonth), [viewYear, viewMonth])
   const monthLabel = new Date(viewYear, viewMonth, 1).toLocaleDateString('en-IN', {
@@ -145,12 +187,22 @@ export function BookConsultationView() {
     setViewMonth(target.getMonth())
   }
 
-  const ready = Boolean(callType && selectedDate && selectedTime)
+  const ready = Boolean(callType && selectedDate && selectedTime && name.trim().length > 1 && /.+@.+\..+/.test(email) && !contactError(contact, { phoneRequired: true, timeRequired: true }))
 
-  const book = () => {
-    if (!callType || !selectedDate || !selectedTime) return
+  const book = async () => {
+    if (!callType || !selectedDate || !selectedTime || sending) return
+    setSending(true)
+    const error = await postJson('/api/bookings', {
+      name, email, notes, website, ...contactPayload(contact), type: callType, date: isoDate(selectedDate), time: selectedTime,
+    })
+    setSending(false)
+    if (error) {
+      toast.error(error)
+      setRefresh((n) => n + 1)
+      return
+    }
     setBooking({ type: callType, date: selectedDate, time: selectedTime, notes })
-    toast.success('Consultation booked — a calendar invite is on its way.')
+    toast.success('Request sent — I will confirm by email.')
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -178,10 +230,10 @@ export function BookConsultationView() {
               </span>
               <div>
                 <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-                  You&apos;re booked
+                  Request received
                 </h1>
                 <p className="mt-2 text-muted-foreground">
-                  A calendar invite with the call link will arrive by email shortly.
+                  This slot is held for you. I will email you to confirm it and share the call link.
                 </p>
               </div>
 
@@ -341,7 +393,19 @@ export function BookConsultationView() {
 
             <Card className="rounded-xl border-border shadow-warm dark:shadow-dusk">
               <CardContent className="flex flex-col gap-3 p-6 sm:p-8">
-                <h2 className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="flex flex-col gap-1.5">
+                    <Label htmlFor="book-name">Your name</Label>
+                    <Input id="book-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <Label htmlFor="book-email">Email</Label>
+                    <Input id="book-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                  </div>
+                </div>
+                <ContactFields idPrefix="book" value={contact} onChange={setContact} phoneRequired timeRequired />
+                <Honeypot value={website} onChange={setWebsite} />
+                <h2 className="mt-3 flex items-center gap-2 font-display text-xl font-semibold tracking-tight">
                   <FileText className="h-5 w-5 text-primary" aria-hidden="true" />
                   Add Pre-Call Notes
                   <span className="text-xs font-normal text-muted-foreground">(optional)</span>
@@ -422,7 +486,8 @@ export function BookConsultationView() {
                         <button
                           key={cell.date.toISOString()}
                           type="button"
-                          disabled={cell.disabled}
+                          disabled={cell.disabled || fullDays.includes(isoDate(cell.date))}
+                          title={fullDays.includes(isoDate(cell.date)) ? 'No slots left' : undefined}
                           aria-pressed={isSelected}
                           aria-label={cell.date.toLocaleDateString('en-IN', {
                             weekday: 'long',
@@ -436,7 +501,7 @@ export function BookConsultationView() {
                             !cell.inMonth && 'text-muted-foreground/40',
                             cell.inMonth && !isSelected && !cell.disabled &&
                               'text-foreground hover:bg-primary/10',
-                            cell.disabled && 'cursor-not-allowed text-muted-foreground/30',
+                            (cell.disabled || fullDays.includes(isoDate(cell.date))) && 'cursor-not-allowed text-muted-foreground/30 line-through',
                             isSelected && 'bg-primary font-semibold text-primary-foreground cta-glow',
                           )}
                         >
@@ -459,10 +524,10 @@ export function BookConsultationView() {
                           type="button"
                           role="radio"
                           aria-checked={selected}
-                          disabled={!selectedDate}
+                          disabled={!selectedDate || unavailable.includes(slot)}
                           onClick={() => setSelectedTime(slot)}
                           className={cn(
-                            'inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                            'inline-flex min-h-[44px] items-center gap-1.5 rounded-full disabled:cursor-not-allowed disabled:opacity-40 border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                             selected
                               ? 'border-primary bg-primary text-primary-foreground'
                               : 'border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground',
@@ -471,6 +536,7 @@ export function BookConsultationView() {
                         >
                           <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                           {slot}
+                          {slots.booked.includes(slot) ? <span className="text-xs font-normal">· Booked</span> : slots.blocked.includes(slot) ? <span className="text-xs font-normal">· Unavailable</span> : null}
                         </button>
                       )
                     })}
@@ -480,6 +546,7 @@ export function BookConsultationView() {
                       Pick a date first — then choose a slot.
                     </p>
                   )}
+                  <p className="text-xs text-muted-foreground">Slots are in India Standard Time (IST). Taken slots fill in automatically.</p>
                 </div>
 
                 {/* Summary + CTA */}
@@ -500,16 +567,16 @@ export function BookConsultationView() {
                         {selectedTime}
                       </>
                     ) : (
-                      'Select a call type, date, and time to continue.'
+                      'Select a call type, date, and time, and add your name and email.'
                     )}
                   </p>
                   <Button
                     onClick={book}
-                    disabled={!ready}
+                    disabled={!ready || sending}
                     className="cta-glow h-11 rounded-lg px-6 font-medium"
                   >
                     <ScrollText className="mr-2 h-4 w-4" aria-hidden="true" />
-                    Book Consultation
+                    {sending ? 'Sending…' : 'Request Consultation'}
                   </Button>
                 </div>
               </CardContent>

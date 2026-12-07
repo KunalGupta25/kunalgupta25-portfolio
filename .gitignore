@@ -66,3 +66,7 @@ server.log
 /Caddyfile
 /.impeccable/
 *.db
+
+# local database
+/data/
+!.env.example

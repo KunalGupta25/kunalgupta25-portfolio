@@ -1,5 +1,6 @@
 'use client'
 
+import { useSite } from '@/components/site/SiteDataContext'
 import { useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -29,7 +30,8 @@ import {
 } from '@/components/ui/select'
 import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
-import { contact } from '@/content/site'
+import { Honeypot, postJson } from '@/components/site/forms'
+import { ContactFields, contactError, contactPayload, emptyContact, type ContactState } from '@/components/site/ContactFields'
 
 /* ------------------------------- Validation ------------------------------- */
 
@@ -55,32 +57,16 @@ const PROJECT_TYPES = [
 
 /* ------------------------------ Reach links ------------------------------- */
 
-const reachLinks = [
-  {
-    icon: Mail,
-    label: 'Email',
-    value: contact.email,
-    href: `mailto:${contact.email}`,
-  },
-  {
-    icon: Linkedin,
-    label: 'LinkedIn',
-    value: 'linkedin.com/in/kunalgupta25',
-    href: 'https://www.linkedin.com/in/kunalgupta25',
-  },
-  {
-    icon: Github,
-    label: 'GitHub',
-    value: 'github.com/kunalgupta25',
-    href: 'https://github.com/kunalgupta25',
-  },
-  {
-    icon: Twitter,
-    label: 'X / Twitter',
-    value: '@kunalgupta25',
-    href: 'https://x.com/kunalgupta25',
-  },
-]
+const short = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '')
+
+function reachLinksFor(settings: { email: string; linkedin: string; github: string; twitter: string }) {
+  return [
+    { icon: Mail, label: 'Email', value: settings.email, href: `mailto:${settings.email}` },
+    { icon: Linkedin, label: 'LinkedIn', value: short(settings.linkedin), href: settings.linkedin },
+    { icon: Github, label: 'GitHub', value: short(settings.github), href: settings.github },
+    { icon: Twitter, label: 'X / Twitter', value: short(settings.twitter), href: settings.twitter },
+  ].filter((link) => link.value)
+}
 
 const expectations = [
   {
@@ -132,7 +118,10 @@ function FieldError({ message }: { message?: string }) {
 /* ------------------------------- Contact view ----------------------------- */
 
 export function ContactView() {
+  const reachLinks = reachLinksFor(useSite().settings)
   const [sending, setSending] = useState(false)
+  const [website, setWebsite] = useState('')
+  const [contact, setContact] = useState<ContactState>(emptyContact)
 
   const {
     register,
@@ -151,13 +140,30 @@ export function ContactView() {
   })
 
 
-  const onSubmit = async (_values: ContactFormValues) => {
+  const onSubmit = async (values: ContactFormValues) => {
+    const problem = contactError(contact, { phoneRequired: false, timeRequired: false })
+    if (problem) {
+      toast.error(problem)
+      return
+    }
     setSending(true)
-    // Simulated send — the production site posts to a mail/CRM endpoint.
-    await new Promise((resolve) => setTimeout(resolve, 700))
+    const error = await postJson('/api/enquiries', {
+      source: 'contact',
+      name: values.name,
+      email: values.email,
+      service: values.projectType,
+      message: values.message,
+      ...contactPayload(contact),
+      website,
+    })
     setSending(false)
+    if (error) {
+      toast.error(error)
+      return
+    }
     toast.success("Message sent — I'll reply within 24 hours")
     reset()
+    setContact(emptyContact)
   }
 
   return (
@@ -204,6 +210,7 @@ export function ContactView() {
                   className="mt-6 flex flex-col gap-5"
                   aria-label="Contact form"
                 >
+                  <Honeypot value={website} onChange={setWebsite} />
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div className="flex flex-col gap-2">
                       <Label htmlFor="contact-name">Your Name</Label>
@@ -229,6 +236,8 @@ export function ContactView() {
                       <FieldError message={errors.email?.message} />
                     </div>
                   </div>
+
+                  <ContactFields idPrefix="contact" value={contact} onChange={setContact} />
 
                   <div className="flex flex-col gap-2">
                     <Label htmlFor="contact-type">Project Type</Label>

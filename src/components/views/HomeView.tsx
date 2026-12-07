@@ -1,5 +1,7 @@
 'use client'
 
+import { CoverImage } from '@/components/site/Media'
+import { useSite } from '@/components/site/SiteDataContext'
 import { ArrowUpRight, Bot, Calendar, Code2, Download, Globe, Sparkles, UserRound } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -7,8 +9,9 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { ArrowButton } from '@/components/site/Buttons'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
-import { heroCopy, projects, services } from '@/content/site'
+import { services } from '@/content/site'
 import { cn } from '@/lib/utils'
+import type { Project } from '@/lib/site-types'
 
 /* ------------------------------ Hero visual ------------------------------- */
 
@@ -66,7 +69,7 @@ function HeroIllustration() {
 
 /* ------------------------------ Project card ------------------------------ */
 
-function ProjectCard({ project }: { project: (typeof projects)[number] }) {
+function ProjectCard({ project }: { project: Project }) {
   return (
     <a
       href={`#/projects/${project.slug}`}
@@ -85,6 +88,7 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
           <span className="relative font-mono text-2xl font-bold text-white/90 transition-transform duration-500 group-hover:scale-110">
             {project.glyph}
           </span>
+          <CoverImage src={project.image} />
         </div>
         <CardContent className="flex flex-col gap-3 p-5">
           <div className="flex items-start justify-between gap-3">
@@ -113,6 +117,8 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
 /* -------------------------------- Home view ------------------------------- */
 
 export function HomeView() {
+  const { settings, projects: allProjects } = useSite()
+  const projects = allProjects.filter((p) => p.featured)
   return (
     <>
       {/* Hero */}
@@ -121,15 +127,15 @@ export function HomeView() {
           <div className="flex flex-col items-start gap-6">
             <Reveal delay={0.05}>
               <h1 className="font-display text-4xl font-bold leading-[1.15] tracking-tight sm:text-5xl md:text-6xl">
-                {heroCopy.name}
+                Kunal Gupta
               </h1>
               <p className="font-display-italic mt-3 text-xl text-primary sm:text-2xl">
-                {heroCopy.subtitle}
+                {settings.heroSubtitle}
               </p>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg sm:leading-relaxed">
-                {heroCopy.positioning}
+                {settings.positioning}
               </p>
             </Reveal>
             <Reveal delay={0.15}>

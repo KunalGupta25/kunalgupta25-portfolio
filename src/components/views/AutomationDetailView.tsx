@@ -1,5 +1,7 @@
 'use client'
 
+import { MediaEmbed } from '@/components/site/Media'
+import { useSite } from '@/components/site/SiteDataContext'
 import { ArrowLeft, Check, Inbox, SendHorizontal, Sparkles } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -8,11 +10,10 @@ import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { ArrowButton } from '@/components/site/Buttons'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
 import { Breadcrumbs } from '@/components/site/Breadcrumbs'
-import { getAutomationBySlug } from '@/content/automations'
 import { cn } from '@/lib/utils'
 
 export function AutomationDetailView({ slug }: { slug: string }) {
-  const study = getAutomationBySlug(slug)
+  const study = useSite().automations.find((a) => a.slug === slug)
 
   if (!study) {
     return (
@@ -74,6 +75,12 @@ export function AutomationDetailView({ slug }: { slug: string }) {
           </Reveal>
         </div>
       </section>
+
+      {study.image && (
+        <section aria-label="Workflow image" className="mx-auto w-full max-w-6xl px-4 pb-10 sm:px-6">
+          <MediaEmbed src={study.image} alt={`${study.title} cover`} />
+        </section>
+      )}
 
       {/* Summary + metrics */}
       <section aria-label="Summary and metrics" className="border-y border-border/60 bg-card/40">

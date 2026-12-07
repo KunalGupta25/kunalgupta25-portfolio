@@ -76,8 +76,8 @@ const featuredExperiments: FeaturedExperiment[] = [
     title: 'AI Coding Companion',
     tags: ['Tools', 'VS Code', 'Agents'],
     description:
-      'An editor-integrated assistant experiment exploring tool use and agentic coding patterns; read the write-up on the blog.',
-    href: '#/blog/idea-to-prototype-ai-workflows',
+      'An editor-integrated assistant experiment exploring tool use and agentic coding patterns; more writing on the blog.',
+    href: '#/blog',
     gradient: 'from-ink via-pine to-fir',
     glyph: '<companion/>',
   },

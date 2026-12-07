@@ -32,6 +32,8 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Reveal } from '@/components/site/Reveal'
+import { Honeypot, postJson } from '@/components/site/forms'
+import { ContactFields, contactError, contactPayload, emptyContact, type ContactState } from '@/components/site/ContactFields'
 import { cn } from '@/lib/utils'
 
 /* -------------------------------- Constants ------------------------------- */
@@ -41,6 +43,8 @@ const IDEA_MAX = 1200
 const FEATURES_MAX = 800
 
 interface BriefData {
+  name: string
+  email: string
   projectType: string
   title: string
   idea: string
@@ -59,6 +63,8 @@ interface BriefData {
 }
 
 const DEFAULT_BRIEF: BriefData = {
+  name: '',
+  email: '',
   projectType: '',
   title: '',
   idea: '',
@@ -178,9 +184,12 @@ function AnswerRow({ label, value }: { label: string; value: string }) {
 
 export function StartProjectView() {
   const [brief, setBrief] = useState<BriefData>(DEFAULT_BRIEF)
+  const [contact, setContact] = useState<ContactState>(emptyContact)
   const [step, setStep] = useState(0)
   const [attempted, setAttempted] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [website, setWebsite] = useState('')
   const hydrated = useRef(false)
 
   /* Load saved draft (deferred past first paint so SSR/hydration match). */
@@ -254,7 +263,37 @@ export function StartProjectView() {
     if (step < STEPS.length - 1) goTo(step + 1)
   }
 
-  const handleSubmitBrief = () => {
+  const handleSubmitBrief = async () => {
+    if (brief.name.trim().length < 2 || !/.+@.+\..+/.test(brief.email)) {
+      toast.error('Add your name and email so I can reply.')
+      return
+    }
+    const problem = contactError(contact, { phoneRequired: true, timeRequired: true })
+    if (problem) {
+      toast.error(problem)
+      return
+    }
+    const rows: [string, string][] = [
+      ['Title', brief.title], ['Idea', brief.idea], ['Goal', brief.goal], ['Audience', brief.audience],
+      ['Features', brief.features], ['Scope notes', brief.scopeNotes], ['Budget range', brief.budgetRange],
+      ['Tech preferences', brief.techPrefs], ['Existing assets', brief.assets], ['Start', brief.startDate],
+      ['Deadline', brief.deadline], ['Budget band', brief.budgetBand], ['Notes', brief.notes],
+    ]
+    setSending(true)
+    const error = await postJson('/api/enquiries', {
+      source: 'brief',
+      name: brief.name,
+      email: brief.email,
+      service: PROJECT_TYPE_LABELS[brief.projectType] ?? brief.projectType,
+      message: rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n'),
+      ...contactPayload(contact),
+      website,
+    })
+    setSending(false)
+    if (error) {
+      toast.error(error)
+      return
+    }
     setSubmitted(true)
     try {
       window.localStorage.removeItem(STORAGE_KEY)
@@ -639,6 +678,19 @@ export function StartProjectView() {
         Review everything below. Use the Edit buttons to jump back to any step — answers are kept.
       </p>
 
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="brief-name">Your name</Label>
+          <Input id="brief-name" autoComplete="name" value={brief.name} onChange={(e) => update({ name: e.target.value })} />
+        </div>
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="brief-email">Email</Label>
+          <Input id="brief-email" type="email" autoComplete="email" value={brief.email} onChange={(e) => update({ email: e.target.value })} />
+        </div>
+      </div>
+      <ContactFields idPrefix="brief" value={contact} onChange={setContact} phoneRequired timeRequired />
+      <Honeypot value={website} onChange={setWebsite} />
+
       <Card className="rounded-xl border-border">
         <CardContent className="p-6">
           <div className="flex items-center justify-between gap-3">
@@ -787,6 +839,7 @@ export function StartProjectView() {
                   {isLast ? (
                     <Button
                       onClick={handleSubmitBrief}
+                      disabled={sending}
                       className="cta-glow h-11 rounded-lg px-6 font-medium"
                     >
                       Submit Project Brief

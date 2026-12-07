@@ -23,12 +23,18 @@ import {
   YAxis,
 } from 'recharts'
 
-import {
-  adminActivity,
-  adminStats,
-  leadsBySource,
-  leadsOverTime,
-} from '@/content/admin'
+import { ago, rupees, useAdminData, type ActivityItem, type ContentRow, type Invoice, type Lead } from './api'
+
+const SOURCES: Record<string, string> = { contact: 'Contact form', brief: 'Project brief', manual: 'Added by me' }
+
+/** The last `n` months as YYYY-MM keys with short labels, oldest first. */
+function lastMonths(n: number) {
+  const now = new Date()
+  return Array.from({ length: n }, (_, i) => {
+    const d = new Date(Date.UTC(now.getFullYear(), now.getMonth() - (n - 1 - i), 1))
+    return { key: d.toISOString().slice(0, 7), month: d.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }) }
+  })
+}
 
 const CHART_COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)']
 
@@ -43,6 +49,38 @@ const tooltipStyle = {
 const statIcons = [Users, Bot, FolderKanban, Receipt]
 
 export function AdminOverview() {
+  const { data: leads } = useAdminData<Lead[]>('/api/admin/leads', [])
+  const { data: invoices } = useAdminData<Invoice[]>('/api/admin/invoices', [])
+  const { data: projects } = useAdminData<ContentRow[]>('/api/admin/content?kind=project', [])
+  const { data: automations } = useAdminData<ContentRow[]>('/api/admin/content?kind=automation', [])
+  const { data: adminActivity } = useAdminData<ActivityItem[]>('/api/admin/activity', [])
+
+  const months = lastMonths(7)
+  const leadTrend = months.map((m) => leads.filter((l) => l.created.startsWith(m.key)).length)
+  const revenueTrend = months.map((m) =>
+    invoices.filter((i) => i.status === 'Paid' && i.issued.startsWith(m.key)).reduce((t, i) => t + i.amount, 0))
+  const leadsOverTime = months.slice(1).map((m, i) => ({ month: m.month, leads: leadTrend[i + 1] }))
+  const live = (rows: ContentRow[]) => rows.filter((r) => r.published).length
+  const flat = (v: number) => months.map(() => v)
+  const revenue = revenueTrend[6]
+  const previous = revenueTrend[5]
+
+  const adminStats = [
+    { label: 'Total Leads', value: String(leads.length), delta: `+${leadTrend[6]} this month`, trend: leadTrend },
+    { label: 'Automations', value: String(live(automations)), delta: `${automations.length - live(automations)} in draft`, trend: flat(live(automations)) },
+    { label: 'Active Projects', value: String(live(projects)), delta: `${projects.length - live(projects)} in draft`, trend: flat(live(projects)) },
+    {
+      label: 'Monthly Revenue',
+      value: rupees(revenue),
+      delta: previous ? `${revenue >= previous ? '+' : ''}${Math.round(((revenue - previous) / previous) * 100)}% vs last month` : 'Paid invoices this month',
+      trend: revenueTrend,
+    },
+  ]
+
+  const leadsBySource = Object.entries(SOURCES)
+    .map(([key, name]) => ({ name, value: leads.length ? Math.round((leads.filter((l) => l.source === key).length / leads.length) * 100) : 0 }))
+    .filter((s) => s.value > 0)
+
   return (
     <div className="space-y-6">
       {/* Stat cards with trend lines */}
@@ -93,10 +131,10 @@ export function AdminOverview() {
             <h4 className="font-display text-lg">Leads Over Time</h4>
             <span className="inline-flex items-center gap-1 text-xs font-medium text-primary">
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              +50% since August
+              {`${leadsOverTime.reduce((t, m) => t + m.leads, 0)} in the last 6 months`}
             </span>
           </div>
-          <div className="mt-4 h-56" role="img" aria-label="Line chart of leads per month from August to January">
+          <div className="mt-4 h-56" role="img" aria-label="Line chart of leads per month for the last six months">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={leadsOverTime} margin={{ top: 8, right: 12, bottom: 0, left: -18 }}>
                 <XAxis
@@ -147,6 +185,7 @@ export function AdminOverview() {
               </ResponsiveContainer>
             </div>
             <ul className="space-y-2 text-sm">
+              {leadsBySource.length === 0 ? <li className="text-muted-foreground">No leads yet.</li> : null}
               {leadsBySource.map((entry, i) => (
                 <li key={entry.name} className="flex items-center gap-2">
                   <span
@@ -170,13 +209,14 @@ export function AdminOverview() {
           <h4 className="font-display text-lg">Recent Activity</h4>
         </div>
         <ul className="mt-3 divide-y">
+          {adminActivity.length === 0 ? <li className="text-sm text-muted-foreground">Nothing yet. New leads, bookings and edits show up here.</li> : null}
           {adminActivity.map((item) => (
             <li
               key={item.id}
               className="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0 last:pb-0"
             >
               <p className="text-sm">{item.text}</p>
-              <p className="text-xs text-muted-foreground">{item.time}</p>
+              <p className="text-xs text-muted-foreground">{ago(item.at)}</p>
             </li>
           ))}
         </ul>

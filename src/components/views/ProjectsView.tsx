@@ -1,5 +1,7 @@
 'use client'
 
+import { CoverImage } from '@/components/site/Media'
+import { useSite } from '@/components/site/SiteDataContext'
 import { useMemo, useState } from 'react'
 import { ArrowUpRight, Search, SearchX } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
@@ -8,7 +10,8 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
-import { allProjects, getCategoryCounts, type ProjectCategory } from '@/content/projects'
+import { projectCategories, type ProjectCategory } from '@/content/projects'
+import type { Project } from '@/lib/site-types'
 import { cn } from '@/lib/utils'
 
 type Filter = 'All Projects' | ProjectCategory
@@ -17,7 +20,7 @@ const filters: Filter[] = ['All Projects', 'AI & Automation', 'Web Apps', 'Tools
 
 /* ------------------------------ Project card ------------------------------ */
 
-function ProjectGridCard({ project }: { project: (typeof allProjects)[number] }) {
+function ProjectGridCard({ project }: { project: Project }) {
   return (
     <a
       href={`#/projects/${project.slug}`}
@@ -35,6 +38,7 @@ function ProjectGridCard({ project }: { project: (typeof allProjects)[number] })
           <span className="relative font-mono text-2xl font-bold text-white/90 transition-transform duration-500 group-hover:scale-110">
             {project.glyph}
           </span>
+          <CoverImage src={project.image} />
         </div>
         <CardContent className="flex flex-col gap-3 p-5">
           <div className="flex items-start justify-between gap-3">
@@ -67,7 +71,12 @@ function ProjectGridCard({ project }: { project: (typeof allProjects)[number] })
 export function ProjectsView() {
   const [filter, setFilter] = useState<Filter>('All Projects')
   const [query, setQuery] = useState('')
-  const counts = useMemo(() => getCategoryCounts(), [])
+  const { projects: allProjects } = useSite()
+  const counts = useMemo(() => {
+    const result: Record<string, number> = { 'All Projects': allProjects.length }
+    for (const c of projectCategories) result[c] = allProjects.filter((p) => p.category === c).length
+    return result
+  }, [allProjects])
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -81,7 +90,7 @@ export function ProjectsView() {
         p.stack.some((s) => s.toLowerCase().includes(q))
       return matchesFilter && matchesQuery
     })
-  }, [filter, query])
+  }, [allProjects, filter, query])
 
   return (
     <>

@@ -1,9 +1,9 @@
 'use client'
 
 import { LegalPage, type LegalSectionData } from '@/components/site/LegalPage'
-import { contact } from '@/content/site'
+import { useSite } from '@/components/site/SiteDataContext'
 
-const sections: LegalSectionData[] = [
+const buildSections = (contact: { email: string }): LegalSectionData[] => [
   {
     id: 'acceptance-of-terms',
     title: 'Acceptance of Terms',
@@ -67,5 +67,7 @@ const sections: LegalSectionData[] = [
 ]
 
 export function TermsView() {
+  const { settings } = useSite()
+  const sections = buildSections(settings)
   return <LegalPage title="Terms of Service" updated="Jan 16, 2025" sections={sections} />
 }

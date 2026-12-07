@@ -15,12 +15,15 @@ export interface BlogPost {
   category: string
   date: string
   readTime: string
-  /** Optional view count shown for flagship posts */
-  views?: string
   featured?: boolean
   editorsPick?: boolean
+  tags?: string[]
+  /** YYYY-MM-DD; the post is hidden before this date. */
+  publishAt?: string
   gradient: string
   glyph: string
+  /** Cover image, usually an upload under /media/. */
+  image?: string
   overview: string
   whatYouLearn: string[]
   /** Optional named step flow, e.g. "The Workflow at a Glance" */
@@ -384,7 +387,7 @@ export const blogPosts: BlogPost[] = [
     gradient: 'from-night via-bronze to-brass',
     glyph: '<roadmap/>',
     overview:
-      'A public roadmap keeps me honest. This is the plan I am following from NIT through graduation in 2027: the foundations I am drilling, the projects that anchor each phase, and how AI tooling changes what a full-stack developer should actually be good at.',
+      'A public roadmap keeps me honest. This is the plan I am following from now through graduation in 2027: the foundations I am drilling, the projects that anchor each phase, and how AI tooling changes what a full-stack developer should actually be good at.',
     whatYouLearn: [
       'How I sequence foundations versus projects',
       'Why AI skills are becoming table stakes for full-stack roles',
@@ -424,18 +427,3 @@ export const blogPosts: BlogPost[] = [
     ],
   },
 ]
-
-/* --------------- Display-only category counts (computed, real) ------------ */
-
-const countByCategory = blogPosts.reduce<Record<string, number>>((acc, post) => {
-  acc[post.category] = (acc[post.category] ?? 0) + 1
-  return acc
-}, {})
-
-export const blogCategories: { name: string; count: number }[] = Object.entries(
-  countByCategory,
-).map(([name, count]) => ({ name, count }))
-
-export function getPostBySlug(slug: string): BlogPost | undefined {
-  return blogPosts.find((p) => p.slug === slug)
-}

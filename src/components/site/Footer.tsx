@@ -1,10 +1,12 @@
 'use client'
 
+import { useSite } from '@/components/site/SiteDataContext'
 import { Mail, Moon } from 'lucide-react'
-import { contact, footerQuickLinks, footerServiceLinks } from '@/content/site'
+import { footerQuickLinks, footerServiceLinks } from '@/content/site'
 import { cn } from '@/lib/utils'
 
 export function Footer({ className }: { className?: string }) {
+  const { settings: contact } = useSite()
   return (
     <footer className={cn('mt-auto border-t border-border/70 bg-card/50', className)}>
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
@@ -70,7 +72,14 @@ export function Footer({ className }: { className?: string }) {
 
       <div className="border-t border-border/70">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-muted-foreground sm:flex-row sm:px-6">
-          <span>&copy; 2025 Kunal Gupta. All rights reserved.</span>
+          <span>&copy; {new Date().getFullYear()} Kunal Gupta. All rights reserved.</span>
+          <span className="flex gap-4">
+            <a href={contact.github} target="_blank" rel="noreferrer" className="hover:text-primary">GitHub</a>
+            <a href={contact.linkedin} target="_blank" rel="noreferrer" className="hover:text-primary">LinkedIn</a>
+            <a href="#/privacy" className="hover:text-primary">Privacy</a>
+            <a href="#/terms" className="hover:text-primary">Terms</a>
+            <a href="/admin" className="hover:text-primary">Admin login</a>
+          </span>
           <span className="font-display-italic">Lazy by choice, productive by design.</span>
         </div>
       </div>

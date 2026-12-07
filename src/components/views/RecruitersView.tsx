@@ -1,19 +1,17 @@
 'use client'
 
+import { CoverImage } from '@/components/site/Media'
+import { useSite } from '@/components/site/SiteDataContext'
 import { ArrowUpRight, Award, Briefcase, Calendar, Download, GraduationCap, MapPin, Sparkles } from 'lucide-react'
-import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { ArrowButton } from '@/components/site/Buttons'
+import { BrushReveal } from '@/components/site/BrushReveal'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
-import { certifications, contact, education, projects, skills } from '@/content/site'
 
-const cvToast = () => toast.info('CV download will be live on the production site')
-
-const featuredRecruiterProjects = projects.slice(0, 3)
 
 function AtAGlanceRow({
   icon: Icon,
@@ -36,12 +34,17 @@ function AtAGlanceRow({
 }
 
 export function RecruitersView() {
+  const { settings, projects } = useSite()
+  const { certifications, education, experience, skills } = settings
+  const contact = { ...settings, education: settings.educationLine }
+  const featuredRecruiterProjects = projects.filter((p) => p.featured).slice(0, 3)
   return (
     <>
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="glow-blob -top-16 left-1/3 h-56 w-56 bg-pine/15 dark:bg-brass/20" aria-hidden="true" />
-        <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+        <div className="mx-auto grid w-full max-w-6xl items-end gap-4 px-4 pt-12 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] md:gap-10 md:pt-16">
+          <div className="pb-4 md:pb-16">
           <Reveal>
             <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
               Recruiter Profile
@@ -52,24 +55,31 @@ export function RecruitersView() {
           </Reveal>
           <Reveal delay={0.05}>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg sm:leading-relaxed">
-              A computer science undergraduate at NIT (graduating 2027) who builds websites, AI
-              applications, and automations that save real hours every week. I move fast, ship
-              end-to-end, and keep quality high — from database schema to deployed product.
+              {settings.recruiterSummary}
             </p>
           </Reveal>
           <Reveal delay={0.1}>
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <ArrowButton onClick={cvToast}>
-                <Download className="mr-2 h-4 w-4" aria-hidden="true" />
-                View CV
-              </ArrowButton>
-              <Button
-                variant="outline"
-                onClick={cvToast}
-                className="h-11 rounded-lg border-primary/40 px-5 font-medium text-primary hover:bg-primary/10"
-              >
-                Download CV
-              </Button>
+              {settings.cvUrl ? (
+                <>
+                  <ArrowButton href={settings.cvUrl}>
+                    <Download className="mr-2 h-4 w-4" aria-hidden="true" />
+                    View CV
+                  </ArrowButton>
+                  <Button asChild variant="outline" className="h-11 rounded-lg border-primary/40 px-5 font-medium text-primary hover:bg-primary/10">
+                    <a href={settings.cvUrl} download>Download CV</a>
+                  </Button>
+                </>
+              ) : (
+                <ArrowButton href={`mailto:${settings.email}?subject=CV request`}>Request my CV</ArrowButton>
+              )}
+            </div>
+          </Reveal>
+          </div>
+          <Reveal delay={0.15}>
+            <div className="relative mx-auto w-full max-w-sm md:max-w-none">
+              <BrushReveal base="/portrait-anime.webp" reveal="/portrait-photo.webp" alt="Illustrated portrait of Kunal Gupta. Move your cursor over it to reveal the original photo." className="block" />
+              <p className="pointer-events-none absolute right-0 top-0 text-[11px] text-muted-foreground">Move over me to reveal the photo</p>
             </div>
           </Reveal>
         </div>
@@ -119,6 +129,22 @@ export function RecruitersView() {
           </Reveal>
         </div>
       </section>
+
+      {/* Experience */}
+      {experience.length > 0 && (
+        <section className="border-t border-border/60">
+          <div className="mx-auto w-full max-w-6xl px-4 pt-12 sm:px-6 md:pt-16">
+            <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Experience</h2>
+            {experience.map((item) => (
+              <div key={`${item.title}-${item.period}`} className="mt-6 max-w-3xl">
+                <h3 className="font-display text-lg font-semibold">{item.title} · {item.organisation}</h3>
+                <p className="font-mono text-xs text-muted-foreground">{item.period}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.summary}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Education */}
       <section>
@@ -176,6 +202,7 @@ export function RecruitersView() {
                       className={`relative flex h-24 items-center justify-center overflow-hidden bg-gradient-to-br ${project.coverGradient}`}
                     >
                       <span className="font-mono text-xl font-bold text-white/90">{project.glyph}</span>
+                      <CoverImage src={project.image} />
                     </div>
                     <CardContent className="flex h-full flex-col gap-2 p-5">
                       <div className="flex items-center justify-between gap-2">

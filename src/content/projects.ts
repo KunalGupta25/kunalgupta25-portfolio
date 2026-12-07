@@ -28,6 +28,9 @@ export interface ProjectDetail {
   tags: string[]
   /** Tailwind gradient classes for the CSS cover art */
   coverGradient: string
+  /** Cover image, usually an upload under /media/. */
+  image?: string
+  gallery?: string[]
   /** Glyph rendered on the cover art */
   glyph: string
   featured: boolean
@@ -75,43 +78,35 @@ if (!anilAgroBase || !plexiBase || !noterootBase || !experimentsBase) {
 export const allProjects: ProjectDetail[] = [
   {
     ...plexiBase,
+    description:
+      'An open-source AI study assistant that organizes semester study materials and answers questions grounded in them, using the AI provider you choose.',
+    tags: ['AI Platform', 'RAG', 'MCP', 'Open Source'],
     category: 'AI & Automation',
-    timeline: '6 weeks',
-    role: 'Full-Stack Developer',
-    stack: ['Next.js', 'Python', 'FastAPI', 'PostgreSQL', 'Docker'],
+    timeline: 'Sep 2024 – present',
+    role: 'Creator & Maintainer',
+    stack: ['Next.js', 'TypeScript', 'Cloudflare Workers', 'Python', 'LlamaIndex', 'MCP'],
     overview:
-      'Plexi AI Study Hub is an AI study platform built on RAG (Retrieval-Augmented Generation) and MCP (Model Context Protocol) for grounded, personalized learning. Students create conversational knowledge spaces around their own documents — lecture notes, textbooks, past papers — and study with an AI tutor that answers from their material, always with citations back to the source.',
+      'Plexi is a student-focused AI study assistant I created and maintain. It organizes semester-wise study materials (PDFs and presentations) alongside a chat that answers from the subject you have selected, so you can explain topics, summarize chapters or generate practice questions.',
     challenge:
-      'Generic chatbots hallucinate when students ask about specific course material. A study tool has to be grounded: every answer must trace back to the exact document it came from, retrieval must stay contextual across long conversations, and the chat experience has to feel instant even when the retrieval pipeline runs multiple steps.',
+      'Course notes are scattered, and a general chatbot does not know what your syllabus actually covers.',
     challengePoints: [
-      'Grounded answers with citations — no invented facts, ever',
-      'Contextual retrieval across long, multi-topic conversations',
-      'Low-latency chat UX with streaming responses',
+      'Study materials spread across many places',
+      'Answers need to come from the course material',
+      'Students need to be able to use free AI providers',
     ],
     solution:
-      'I designed the platform around a document-first pipeline. Uploaded documents are chunked and embedded into PostgreSQL with pgvector. At query time, a retrieval layer pulls the most relevant chunks with page-level citations, MCP tools expose structured actions (search notes, build a quiz, summarize a chapter), and the LLM composes the final grounded answer — streamed token by token.',
+      'A material hub with a built-in document viewer, plus a context-aware chat that searches the selected subject before answering. Users bring their own key for Gemini, Groq, Mistral, Anthropic, OpenAI or OpenRouter.',
     solutionPoints: [
-      'Document ingestion pipeline: chunking, embedding, and pgvector storage',
-      'RAG retrieval layer that returns answers with per-paragraph citations',
-      'MCP tool layer for structured study actions (quizzes, summaries, flashcards)',
-      'Streaming chat UI with citation chips that open the source passage',
+      'Browse and view materials by semester and subject',
+      'Chat grounded in the selected course material',
+      'Bring-your-own-key support for six AI providers',
+      'Web app, Windows and Android downloads, plus MCP access',
     ],
-    screenshots: [
-      { title: 'plexi.study / workspace', caption: 'Conversational knowledge space with the AI tutor and citation chips.' },
-      { title: 'plexi.study / documents', caption: 'Document ingestion view — upload, chunking status, and index health.' },
-      { title: 'plexi.study / quiz', caption: 'Generated quiz from retrieved course material, with source references.' },
-    ],
-    flow: [
-      { label: 'Documents', detail: 'Ingestion — chunk, embed, index into PostgreSQL' },
-      { label: 'RAG Retrieval', detail: 'Contextual retrieval with page-level citations' },
-      { label: 'MCP Tools', detail: 'Structured study actions exposed to the model' },
-      { label: 'LLM', detail: 'Grounded, streaming answer composition' },
-    ],
-    metrics: [
-      { value: '6 wks', label: 'Idea to production' },
-      { value: '100%', label: 'Answers with citations' },
-      { value: '3', label: 'Study modes shipped' },
-    ],
+    screenshots: [],
+    flow: [],
+    metrics: [],
+    liveUrl: 'https://plexi.cosmeta.tech',
+    codeUrl: 'https://github.com/KunalGupta25/plexi',
   },
   {
     ...anilAgroBase,
@@ -149,43 +144,42 @@ export const allProjects: ProjectDetail[] = [
       { value: 'Schema', label: 'Structured data for search engines' },
       { value: 'Email + WhatsApp', label: 'Enquiry routing built in' },
     ],
-    liveUrl: '#/projects',
   },
   {
     ...noterootBase,
+    description:
+      'A privacy-first knowledge management app that combines markdown editing, a bi-directional knowledge graph and AI copilots, and keeps working offline.',
     category: 'Tools & Productivity',
-    timeline: '8 weeks',
-    role: 'Product Developer',
-    stack: ['React', 'IndexedDB', 'Local LLMs', 'PWA'],
+    timeline: 'Active',
+    role: 'Creator',
+    stack: ['React 19', 'TypeScript', 'FastAPI', 'MongoDB', 'Neo4j', 'IndexedDB'],
     overview:
-      'NoteRootAI is an office-first knowledge management app that captures, organizes and connects ideas with AI. It is offline-first by design: notes live on the device, sync when a connection is available, and AI features degrade gracefully so work never stops.',
+      'NoteRoot AI is a local-capable second brain. Notes are written to the browser first and synced to the cloud, linked with [[wikilinks]] into a knowledge graph, and searchable by an AI copilot that cites the notes it used.',
     challenge:
-      'Cloud-only note tools fail exactly when work gets hard — on flights, in dead zones, on restricted office networks. Teams also hesitate to put internal knowledge into yet another third-party cloud.',
+      'Cloud-only note tools stall without a connection, and AI answers about your own notes are only useful if you can check them.',
     challengePoints: [
-      'Notes must work fully offline, first',
-      'AI features cannot depend on constant connectivity',
-      'Internal knowledge needs to stay on-device where possible',
+      'Editing has to work offline',
+      'Accounts sharing a browser must stay isolated',
+      'AI answers need links back to the source note',
     ],
     solution:
-      'I built a local-first architecture: notes are stored in IndexedDB with background sync, and an optional AI layer connects notes semantically — suggesting related ideas, auto-tagging, and summarizing threads. When a local model is available, AI runs on-device.',
+      'A local-first editor backed by IndexedDB with background sync, a graph view built with Cytoscape.js, and retrieval over Neo4j vector indexes with clickable citations.',
     solutionPoints: [
-      'Offline-first storage with background sync',
-      'Semantic linking: related notes surfaced while writing',
-      'On-device AI summarization and auto-tagging',
+      'Local-first storage with user-scoped namespaces',
+      'Bi-directional knowledge graph from wikilinks',
+      'Retrieval-augmented copilot with citations',
+      'Bring-your-own-key AI and a plugin system',
     ],
-    screenshots: [
-      { title: 'noteroot / editor', caption: 'Distraction-free editor with semantic related-notes rail.' },
-      { title: 'noteroot / graph', caption: 'Knowledge graph connecting captured ideas across projects.' },
-    ],
+    screenshots: [],
     flow: [
-      { label: 'Capture', detail: 'Notes written to local-first store' },
-      { label: 'AI Layer', detail: 'Auto-tag, summarize, link related ideas' },
-      { label: 'Sync', detail: 'Background sync when online' },
+      { label: 'Capture', detail: 'Notes are saved locally in IndexedDB' },
+      { label: 'Sync', detail: 'Changes replicate to the FastAPI backend in the background' },
+      { label: 'Embed', detail: 'Note chunks are indexed in Neo4j' },
+      { label: 'Ask', detail: 'The copilot answers with citations into your notes' },
     ],
-    metrics: [
-      { value: 'Local', label: 'Notes stored on-device, sync when online' },
-      { value: '100%', label: 'Core features work offline' },
-    ],
+    metrics: [],
+    liveUrl: 'https://noteroot-ai.vercel.app',
+    codeUrl: 'https://github.com/KunalGupta25/NoterootAI',
   },
   {
     ...experimentsBase,
@@ -553,7 +547,7 @@ export const allProjects: ProjectDetail[] = [
       'Invoice tracking done manually per client',
     ],
     solution:
-      'I built a portal with per-client workspaces: projects with live progress, a deliverables table with review and approval states, comment threads attached to files, invoices with payment status, and a support inbox. A demo of the experience is available in this portfolio.',
+      'I built a portal with per-client workspaces: projects with live progress, a deliverables table with review and approval states, comment threads attached to files, invoices with payment status, and a support inbox.',
     solutionPoints: [
       'Per-client workspace with live project progress',
       'Deliverable review and approval workflow',
@@ -572,25 +566,49 @@ export const allProjects: ProjectDetail[] = [
     metrics: [
       { value: '4 wks', label: 'Build time' },
       { value: 'One login', label: 'Projects, files, invoices and support' },
-      { value: 'Demo', label: 'Try the experience in this portfolio' },
     ],
-    liveUrl: '#/portal',
+  },
+  {
+    slug: 'cosmeta', title: 'Cosmeta: Incarnate', subtitle: 'E-novel Platform',
+    description: 'A Flask e-novel platform for reading chapters, tracking progress and managing content, with Discord-based role access.',
+    tags: ['Flask', 'Discord OAuth', 'Publishing'], coverGradient: 'from-fir via-pine to-ink', glyph: '<cosmeta/>',
+    featured: false, category: 'Web Apps', timeline: 'May 2025 – Sep 2025', role: 'Developer',
+    stack: ['Python', 'Flask', 'PostgreSQL', 'SQLAlchemy', 'Vercel'],
+    overview: 'A reading and publishing platform with separate experiences for readers, supporters, authors and admins.',
+    challenge: '', challengePoints: [], solution: '', solutionPoints: ['Discord OAuth2 login with role-based access', 'Chapter creation, ordering and reading progress', 'Comments, RSS feed and Discord notifications'],
+    screenshots: [], flow: [], metrics: [],
+    codeUrl: 'https://github.com/KunalGupta25/cosmeta',
+  },
+  {
+    slug: 'alingo', title: 'Alingo', subtitle: 'Ride Pooling App',
+    description: 'A mobile app for pooling rides over short distances, built with React Native and Django.',
+    tags: ['Mobile', 'React Native', 'Django'], coverGradient: 'from-fir via-pine to-ink', glyph: '<alingo/>',
+    featured: false, category: 'Web Apps', timeline: 'University project', role: 'Developer',
+    stack: ['React Native', 'Django', 'Figma'],
+    overview: 'A team project associated with Parul University: a mobile application for short-distance ride pooling.',
+    challenge: '', challengePoints: [], solution: '', solutionPoints: ['React Native mobile client', 'Django backend'],
+    screenshots: [], flow: [], metrics: [],
+  },
+  {
+    slug: 'mal-agent', title: 'MAL Agent', subtitle: 'AI Chatbot',
+    description: 'A Streamlit assistant that manages your MyAnimeList list and recommends anime through chat.',
+    tags: ['AI Agent', 'Smolagents', 'OAuth'], coverGradient: 'from-fir via-pine to-ink', glyph: '<mal/>',
+    featured: false, category: 'AI & Automation', timeline: '2025', role: 'Developer',
+    stack: ['Python', 'Streamlit', 'Smolagents', 'Docker'],
+    overview: 'A chat interface over your MyAnimeList account: view and edit your list, get recommendations and search the web for details.',
+    challenge: '', challengePoints: [], solution: '', solutionPoints: ['OAuth2 login with MyAnimeList', 'List management and recommendations in chat', 'Runs locally or in Docker'],
+    screenshots: [], flow: [], metrics: [],
+    codeUrl: 'https://github.com/KunalGupta25/MAL-Agent',
+  },
+  {
+    slug: 'bytefolio', title: 'ByteFolio', subtitle: 'Portfolio CMS',
+    description: 'A Next.js portfolio with an admin dashboard for editing its content without touching code.',
+    tags: ['Next.js', 'Firebase', 'CMS'], coverGradient: 'from-fir via-pine to-ink', glyph: '<bytefolio/>',
+    featured: false, category: 'Web Apps', timeline: '2025', role: 'Developer',
+    stack: ['Next.js', 'TypeScript', 'Firebase', 'Tailwind CSS'],
+    overview: 'My earlier developer portfolio, built so that skills, education, projects and certifications are managed from an admin dashboard.',
+    challenge: '', challengePoints: [], solution: '', solutionPoints: ['Admin dashboard for all content', 'Contact form with email delivery', 'Light and dark themes'],
+    screenshots: [], flow: [], metrics: [],
+    codeUrl: 'https://github.com/KunalGupta25/Bytefolio',
   },
 ]
-
-/* --------------------------------- Helpers -------------------------------- */
-
-export function getProjectBySlug(slug: string): ProjectDetail | undefined {
-  return allProjects.find((p) => p.slug === slug)
-}
-
-export function getCategoryCounts(): Record<ProjectCategory | 'All Projects', number> {
-  const counts: Record<ProjectCategory | 'All Projects', number> = {
-    'All Projects': allProjects.length,
-    'AI & Automation': 0,
-    'Web Apps': 0,
-    'Tools & Productivity': 0,
-  }
-  for (const p of allProjects) counts[p.category] += 1
-  return counts
-}
