@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { projectCategories } from '@/content/projects'
+import { EXPERIMENT_GRADIENTS } from '@/content/experiments'
 import type { ContentRow, Mutate } from './api'
 import { FieldList, fromForm, toForm, type Field } from './fields'
 
@@ -44,7 +45,13 @@ const schemas: Record<string, Field[]> = {
   ],
 }
 
-const names = { project: 'project', post: 'post', automation: 'automation' }
+schemas.experiment = [
+  title, slugField, { key: 'image', label: 'Cover image (optional)', type: 'image' }, list('tags', 'Tags (one per line)'),
+  long('description', 'Description'), text('href', 'Link (#/projects/your-project, #/blog or https://…)'),
+  text('glyph', 'Cover text, for example <agent/>'), { key: 'gradient', label: 'Cover colour', type: 'select', options: EXPERIMENT_GRADIENTS },
+]
+
+const names = { project: 'project', post: 'post', automation: 'automation', experiment: 'experiment' }
 
 interface Props {
   kind: keyof typeof names

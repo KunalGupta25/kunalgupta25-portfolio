@@ -22,5 +22,6 @@ export function getSiteData(): SiteData {
     // Scheduled posts stay hidden until their date (India time).
     posts: published<Post>('post').filter((p) => !p.publishAt || p.publishAt <= todayIST()),
     automations: published('automation'),
+    experiments: published('experiment'),
   }
 }

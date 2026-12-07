@@ -39,7 +39,7 @@ function recentActivity() {
   const seeded = (db().prepare("SELECT value FROM meta WHERE key = 'seeded'").get() as { value: string }).value
   const content = db().prepare('SELECT kind, data, updated FROM content WHERE updated > ? ORDER BY updated DESC LIMIT 5')
     .all(seeded) as { kind: string; data: string; updated: string }[]
-  const label: Record<string, string> = { project: 'Project', post: 'Blog post', automation: 'Automation' }
+  const label: Record<string, string> = { project: 'Project', post: 'Blog post', automation: 'Automation', experiment: 'AI Lab experiment' }
   return [
     ...query('SELECT id, name, company, created FROM leads ORDER BY id DESC LIMIT 5').map((l) => ({
       id: `l${l.id}`, text: `New lead added — ${l.name}${l.company ? ` (${l.company})` : ''}`, at: String(l.created) })),

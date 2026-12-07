@@ -23,7 +23,7 @@ export const OPERATIONS: Operation[] = [
   op('webhooks.log', 'read', 'GET', 'webhook-log', 'The last 40 webhook deliveries'),
   op('activity.recent', 'read', 'GET', 'activity', 'Recent activity feed'),
   op('settings.get', 'read', 'GET', 'settings', 'Site settings and profile text'),
-  op('content.list', 'read', 'GET', 'content', 'Projects, blog posts or automations', '{kind: "project"|"post"|"automation"}'),
+  op('content.list', 'read', 'GET', 'content', 'Projects, blog posts, automations or AI Lab experiments', '{kind: "project"|"post"|"automation"|"experiment"}'),
 
   op('leads.create', 'write', 'POST', 'leads', 'Add a lead', '{name, email?, phone?, whatsapp?, bestTime?, company?, service?, message?, notes?, value?, status?}'),
   op('leads.update', 'write', 'PATCH', 'leads', 'Change a lead (only the fields you send)', '{id, status?, name?, email?, phone?, whatsapp?, bestTime?, company?, service?, message?, notes?, value?}'),
@@ -33,7 +33,7 @@ export const OPERATIONS: Operation[] = [
   op('blocks.create', 'write', 'POST', 'blocks', 'Block a date or weekday (optionally one slot)', '{date?: "YYYY-MM-DD", weekday?: 0-6, time?, note?}'),
   op('webhooks.save', 'write', 'POST', 'webhooks', 'Create or update a webhook (id updates)', '{id?, name, event, url, secret?, enabled?}'),
   op('webhooks.test', 'write', 'POST', 'webhook-test', 'Send a test event to a webhook', '{id}'),
-  op('content.save', 'write', 'POST', 'content', 'Create or edit a project, post or automation. Read an existing item with content.list first and send it back changed.', '{kind, data, published, sort?, originalSlug?, runUrl?}'),
+  op('content.save', 'write', 'POST', 'content', 'Create or edit a project, post, automation or AI Lab experiment (experiment data: {title, tags[], description, href, glyph, gradient, image?}). Read an existing item with content.list first and send it back changed.', '{kind, data, published, sort?, originalSlug?, runUrl?}'),
   op('automations.run', 'write', 'POST', 'run', 'Trigger an automation run webhook', '{slug}'),
   op('settings.save', 'write', 'POST', 'settings', 'Replace site settings. Always start from settings.get and send the full object back.', '{...whole settings object}'),
 
@@ -42,7 +42,7 @@ export const OPERATIONS: Operation[] = [
   op('invoices.delete', 'delete', 'DELETE', 'invoices', 'Delete an invoice', '{id}'),
   op('blocks.delete', 'delete', 'DELETE', 'blocks', 'Remove an availability block', '{id}'),
   op('webhooks.delete', 'delete', 'DELETE', 'webhooks', 'Delete a webhook', '{id}'),
-  op('content.delete', 'delete', 'DELETE', 'content', 'Delete a project, post or automation', '{kind, slug}'),
+  op('content.delete', 'delete', 'DELETE', 'content', 'Delete a project, post, automation or experiment', '{kind, slug}'),
 ]
 
 export const deletesEnabled = () => process.env.MCP_ALLOW_DELETE === '1'
@@ -50,7 +50,7 @@ export const deletesEnabled = () => process.env.MCP_ALLOW_DELETE === '1'
 export const ENUMS = {
   leadStatus: LEAD_STATUSES, bookingStatus: BOOKING_STATUSES, invoiceStatus: INVOICE_STATUSES,
   bookingSlots: BOOKING_SLOTS, callTypes: CALL_TYPE_VALUES, bestTimes: BEST_TIMES,
-  webhookEvents: WEBHOOK_EVENTS.map((e) => e.value), contentKinds: ['project', 'post', 'automation'],
+  webhookEvents: WEBHOOK_EVENTS.map((e) => e.value), contentKinds: ['project', 'post', 'automation', 'experiment'],
 }
 
 export function search(query: string) {

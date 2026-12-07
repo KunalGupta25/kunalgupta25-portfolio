@@ -1,10 +1,11 @@
 import 'server-only'
 import { defaultSettings } from '@/content/profile'
 import { projectCategories } from '@/content/projects'
+import { EXPERIMENT_GRADIENTS } from '@/content/experiments'
 import type { Settings } from '@/lib/site-types'
 import { isEmail, str } from './http'
 
-export const CONTENT_KINDS = ['project', 'post', 'automation']
+export const CONTENT_KINDS = ['project', 'post', 'automation', 'experiment']
 const GRADIENTS = ['from-fir via-pine to-ink', 'from-brass via-bronze to-night', 'from-ink via-fir to-pine', 'from-bronze via-brass to-night']
 
 type Shape = 'text' | 'long' | 'list' | { [key: string]: Shape }[]
@@ -28,6 +29,7 @@ const shapes: Record<string, Record<string, Shape>> = {
     metrics: [{ value: 'text', label: 'text' }], workflow: [{ label: 'text', detail: 'long' }],
     inputs: 'list', outputs: 'list', benefits: 'list', glyph: 'text', gradient: 'text',
   },
+  experiment: { title: 'text', image: 'text', tags: 'list', description: 'long', href: 'text', glyph: 'text', gradient: 'text' },
 }
 
 function clean(shape: Shape, value: unknown): unknown {
@@ -65,6 +67,10 @@ export function normaliseContent(kind: string, input: unknown):
     if (!safeUrl(String(item.liveUrl)) || !safeUrl(String(item.codeUrl))) return { error: 'Links must start with https://' }
     item.featured = Boolean(data.featured)
     item.screenshots = []
+  }
+  if (kind === 'experiment') {
+    if (!safeUrl(String(item.href))) return { error: 'The link must start with https://, #/ or /' }
+    if (!EXPERIMENT_GRADIENTS.includes(String(item.gradient))) item.gradient = EXPERIMENT_GRADIENTS[slug.length % EXPERIMENT_GRADIENTS.length]
   }
   if (kind === 'post') {
     item.category ||= 'Development'

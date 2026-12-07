@@ -4,6 +4,7 @@ import { useState } from 'react'
 import {
   BookOpen,
   Bot,
+  FlaskConical,
   FileText,
   Image as ImageIcon,
   LayoutDashboard,
@@ -26,6 +27,7 @@ import { AdminOverview } from '@/components/admin/AdminOverview'
 import { AdminLeads } from '@/components/admin/AdminLeads'
 import { AdminProjects } from '@/components/admin/AdminProjects'
 import { AdminBlog } from '@/components/admin/AdminBlog'
+import { AdminAILab } from '@/components/admin/AdminAILab'
 import { AdminAutomations } from '@/components/admin/AdminAutomations'
 import { AdminMedia } from '@/components/admin/AdminMedia'
 import { AdminBilling } from '@/components/admin/AdminBilling'
@@ -38,6 +40,7 @@ export type AdminSection =
   | 'projects'
   | 'blog'
   | 'automations'
+  | 'ailab'
   | 'billing'
   | 'media'
   | 'webhooks'
@@ -49,6 +52,7 @@ const sectionMeta: Record<AdminSection, { label: string; icon: typeof LayoutDash
   projects: { label: 'Projects/Content', icon: FileText },
   blog: { label: 'Blog CMS', icon: BookOpen },
   automations: { label: 'Automations', icon: Bot },
+  ailab: { label: 'AI Lab', icon: FlaskConical },
   billing: { label: 'Bookings & Billing', icon: Receipt },
   media: { label: 'Media', icon: ImageIcon },
   webhooks: { label: 'Webhooks', icon: Webhook },
@@ -169,6 +173,7 @@ export function AdminView() {
               {section === 'projects' && <AdminProjects />}
               {section === 'blog' && <AdminBlog />}
               {section === 'automations' && <AdminAutomations />}
+              {section === 'ailab' && <AdminAILab />}
               {section === 'billing' && <AdminBilling />}
               {section === 'media' && <AdminMedia />}
               {section === 'webhooks' && <AdminWebhooks />}

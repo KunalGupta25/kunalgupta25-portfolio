@@ -5,6 +5,7 @@ import type { AutomationCaseStudy } from '@/content/automations'
 export type Project = ProjectDetail
 export type Post = BlogPost
 export type Automation = AutomationCaseStudy
+export type { Experiment } from '@/content/experiments'
 
 export interface EducationEntry { title: string; institution: string; period: string; detail: string }
 export interface ExperienceEntry { title: string; organisation: string; period: string; summary: string }
@@ -40,6 +41,7 @@ export interface SiteData {
   projects: Project[]
   posts: Post[]
   automations: Automation[]
+  experiments: import('@/content/experiments').Experiment[]
 }
 
 /** Today's date in India as YYYY-MM-DD. */

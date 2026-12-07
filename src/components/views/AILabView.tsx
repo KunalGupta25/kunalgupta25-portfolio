@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { ArrowButton } from '@/components/site/Buttons'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
+import { useSite } from '@/components/site/SiteDataContext'
 import { cn } from '@/lib/utils'
 
 /* --------------------------------- Content --------------------------------- */
@@ -44,48 +45,10 @@ const labSections = [
   },
 ]
 
-interface FeaturedExperiment {
-  title: string
-  tags: string[]
-  description: string
-  href: string
-  gradient: string
-  glyph: string
-}
-
-const featuredExperiments: FeaturedExperiment[] = [
-  {
-    title: 'Agentic Research Assistant',
-    tags: ['RAG'],
-    description:
-      'An agent that researches a topic end to end, searching sources, extracting findings with per-claim citations, and assembling a structured brief.',
-    href: '#/projects/agentic-research-assistant',
-    gradient: 'from-brass via-bronze to-ink',
-    glyph: '<research/>',
-  },
-  {
-    title: 'Personal Knowledge Agent',
-    tags: ['MCP', 'Knowledge'],
-    description:
-      'A personal AI agent connected to my notes, highlights and project docs through MCP, with grounded answers from my own knowledge base.',
-    href: '#/projects/personal-knowledge-agent',
-    gradient: 'from-bronze via-brass to-night',
-    glyph: '<agent/>',
-  },
-  {
-    title: 'AI Coding Companion',
-    tags: ['Tools', 'VS Code', 'Agents'],
-    description:
-      'An editor-integrated assistant experiment exploring tool use and agentic coding patterns; more writing on the blog.',
-    href: '#/blog',
-    gradient: 'from-ink via-pine to-fir',
-    glyph: '<companion/>',
-  },
-]
-
 /* --------------------------------- AI Lab view ------------------------------ */
 
 export function AILabView() {
+  const { experiments } = useSite()
   return (
     <>
       {/* Hero */}
@@ -156,9 +119,14 @@ export function AILabView() {
               The experiments that graduated from notes into working projects and write-ups.
             </p>
           </Reveal>
+          {experiments.length === 0 ? (
+            <p className="mt-10 rounded-xl border border-border bg-card p-6 text-center text-sm text-muted-foreground">
+              New experiments are on the way.
+            </p>
+          ) : null}
           <Stagger className="mt-10 grid gap-6 md:grid-cols-3">
-            {featuredExperiments.map((experiment) => (
-              <StaggerItem key={experiment.title}>
+            {experiments.map((experiment) => (
+              <StaggerItem key={experiment.slug}>
                 <a
                   href={experiment.href}
                   className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -171,10 +139,17 @@ export function AILabView() {
                         experiment.gradient,
                       )}
                     >
-                      <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:18px_18px]" />
-                      <span className="relative font-mono text-lg font-bold text-white transition-transform duration-500 group-hover:scale-110">
-                        {experiment.glyph}
-                      </span>
+                      {experiment.image ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={experiment.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                      ) : (
+                        <>
+                          <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:18px_18px]" />
+                          <span className="relative font-mono text-lg font-bold text-white transition-transform duration-500 group-hover:scale-110">
+                            {experiment.glyph}
+                          </span>
+                        </>
+                      )}
                     </div>
                     <CardContent className="flex flex-col gap-3 p-5">
                       <div className="flex flex-wrap gap-1.5">
