@@ -2,7 +2,7 @@ import { projects as flagshipBase } from '@/content/site'
 
 /* ---------------------------------- Types --------------------------------- */
 
-export type ProjectCategory = 'AI & Automation' | 'Web Apps' | 'Tools & Productivity'
+export type ProjectCategory = 'AI' | 'Automations' | 'Web Apps' | 'Tools & Productivity'
 
 export interface ProjectMetric {
   value: string
@@ -59,7 +59,8 @@ export interface ProjectDetail {
 }
 
 export const projectCategories: ProjectCategory[] = [
-  'AI & Automation',
+  'AI',
+  'Automations',
   'Web Apps',
   'Tools & Productivity',
 ]
@@ -87,7 +88,7 @@ export const allProjects: ProjectDetail[] = [
     description:
       'An open-source AI study assistant that organizes semester study materials and answers questions grounded in them, using the AI provider you choose.',
     tags: ['AI Platform', 'RAG', 'MCP', 'Open Source'],
-    category: 'AI & Automation',
+    category: 'AI',
     timeline: 'Sep 2024 – present',
     role: 'Creator & Maintainer',
     stack: ['Next.js', 'TypeScript', 'Cloudflare Workers', 'Python', 'LlamaIndex', 'MCP'],
@@ -189,7 +190,7 @@ export const allProjects: ProjectDetail[] = [
   },
   {
     ...experimentsBase,
-    category: 'AI & Automation',
+    category: 'AI',
     timeline: 'Ongoing',
     role: 'Researcher & Builder',
     stack: ['Python', 'TypeScript', 'LLM APIs', 'MCP'],
@@ -231,7 +232,7 @@ export const allProjects: ProjectDetail[] = [
     coverGradient: 'from-pine via-fir to-ink',
     glyph: '<invoice/>',
     featured: false,
-    category: 'AI & Automation',
+    category: 'AI',
     timeline: '2 weeks',
     role: 'Automation Developer',
     stack: ['n8n', 'OpenAI API', 'Google Sheets', 'Email Parsing'],
@@ -276,7 +277,7 @@ export const allProjects: ProjectDetail[] = [
     coverGradient: 'from-bronze via-brass to-night',
     glyph: '<leads/>',
     featured: false,
-    category: 'AI & Automation',
+    category: 'AI',
     timeline: '1 week',
     role: 'Automation Developer',
     stack: ['n8n', 'Zapier', 'LLM APIs', 'HubSpot CRM'],
@@ -321,7 +322,7 @@ export const allProjects: ProjectDetail[] = [
     coverGradient: 'from-ink via-pine to-fir',
     glyph: '<content/>',
     featured: false,
-    category: 'AI & Automation',
+    category: 'AI',
     timeline: '10 days',
     role: 'Automation Developer',
     stack: ['n8n', 'LLM APIs', 'Airtable', 'Buffer API'],
@@ -450,7 +451,7 @@ export const allProjects: ProjectDetail[] = [
     coverGradient: 'from-brass via-bronze to-ink',
     glyph: '<research/>',
     featured: false,
-    category: 'AI & Automation',
+    category: 'AI',
     timeline: '3 weeks',
     role: 'Solo Developer',
     stack: ['Python', 'LLM APIs', 'RAG', 'Vector DB'],
@@ -599,7 +600,7 @@ export const allProjects: ProjectDetail[] = [
     slug: 'mal-agent', title: 'MAL Agent', subtitle: 'AI Chatbot',
     description: 'A Streamlit assistant that manages your MyAnimeList list and recommends anime through chat.',
     tags: ['AI Agent', 'Smolagents', 'OAuth'], coverGradient: 'from-fir via-pine to-ink', glyph: '<mal/>',
-    featured: false, category: 'AI & Automation', timeline: '2025', role: 'Developer',
+    featured: false, category: 'AI', timeline: '2025', role: 'Developer',
     stack: ['Python', 'Streamlit', 'Smolagents', 'Docker'],
     overview: 'A chat interface over your MyAnimeList account: view and edit your list, get recommendations and search the web for details.',
     challenge: '', challengePoints: [], solution: '', solutionPoints: ['OAuth2 login with MyAnimeList', 'List management and recommendations in chat', 'Runs locally or in Docker'],

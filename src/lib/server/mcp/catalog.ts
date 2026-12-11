@@ -23,6 +23,7 @@ export const OPERATIONS: Operation[] = [
   op('webhooks.log', 'read', 'GET', 'webhook-log', 'The last 40 webhook deliveries'),
   op('activity.recent', 'read', 'GET', 'activity', 'Recent activity feed'),
   op('settings.get', 'read', 'GET', 'settings', 'Site settings and profile text'),
+  op('media.list', 'read', 'GET', 'media', 'Uploaded files (id, name, mime, size, url)'),
   op('content.list', 'read', 'GET', 'content', 'Projects, blog posts, automations or AI Lab experiments', '{kind: "project"|"post"|"automation"|"experiment"}'),
 
   op('leads.create', 'write', 'POST', 'leads', 'Add a lead', '{name, email?, phone?, whatsapp?, bestTime?, company?, service?, message?, notes?, value?, status?}'),
@@ -35,6 +36,7 @@ export const OPERATIONS: Operation[] = [
   op('webhooks.test', 'write', 'POST', 'webhook-test', 'Send a test event to a webhook', '{id}'),
   op('content.save', 'write', 'POST', 'content', 'Create or edit a project, post, automation or AI Lab experiment (experiment data: {title, tags[], description, href, glyph, gradient, image?}). Projects can also set recruiter: true to appear on the Recruiters page. Projects show either a media gallery (previewMode "media", gallery[]) or an embedded site (previewMode "embed", previewUrl https link).. Read an existing item with content.list first and send it back changed.', '{kind, data, published, sort?, originalSlug?, runUrl?}'),
   op('content.reorder', 'write', 'POST', 'reorder', 'Set the display order of projects, posts, automations or experiments (list every slug in the order you want)', '{kind, slugs: string[]}'),
+  op('media.upload', 'write', 'POST', 'media', 'Upload an image, PDF, video or mp3 and get its url to use as an image in projects, posts, automations or experiments. Prefer the upload_media tool for anything bigger than a few KB.', '{name, data?: base64, url?: public https link}'),
   op('automations.run', 'write', 'POST', 'run', 'Trigger an automation run webhook', '{slug}'),
   op('settings.save', 'write', 'POST', 'settings', 'Replace site settings. Always start from settings.get and send the full object back.', '{...whole settings object}'),
 

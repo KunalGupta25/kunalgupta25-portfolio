@@ -11,19 +11,32 @@ import { Button } from '@/components/ui/button'
 import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
 import { projectCategories, type ProjectCategory } from '@/content/projects'
-import type { Project } from '@/lib/site-types'
 import { cn } from '@/lib/utils'
 
 type Filter = 'All Projects' | ProjectCategory
 
-const filters: Filter[] = ['All Projects', 'AI & Automation', 'Web Apps', 'Tools & Productivity']
+const filters: Filter[] = ['All Projects', ...projectCategories]
+
+/** One card: a project, or a published automation shown under the Automations tag. */
+interface Card {
+  key: string
+  href: string
+  category: ProjectCategory
+  title: string
+  description: string
+  tags: string[]
+  search: string[]
+  coverGradient: string
+  glyph: string
+  image?: string
+}
 
 /* ------------------------------ Project card ------------------------------ */
 
-function ProjectGridCard({ project }: { project: Project }) {
+function ProjectGridCard({ project }: { project: Card }) {
   return (
     <a
-      href={`/projects/${project.slug}`}
+      href={project.href}
       className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       aria-label={`${project.title} — view project details`}
     >
@@ -71,7 +84,17 @@ function ProjectGridCard({ project }: { project: Project }) {
 export function ProjectsView() {
   const [filter, setFilter] = useState<Filter>('All Projects')
   const [query, setQuery] = useState('')
-  const { projects: allProjects } = useSite()
+  const { projects, automations } = useSite()
+  const allProjects = useMemo<Card[]>(() => [
+    ...projects.map((p) => ({
+      key: `p-${p.slug}`, href: `/projects/${p.slug}`, category: p.category, title: p.title, description: p.description, tags: p.tags,
+      search: p.stack, coverGradient: p.coverGradient, glyph: p.glyph, image: p.image,
+    })),
+    ...automations.map((a) => ({
+      key: `a-${a.slug}`, href: `/automation-lab/${a.slug}`, category: 'Automations' as const, title: a.title, description: a.tagline || a.summary,
+      tags: a.tools, search: [], coverGradient: a.gradient, glyph: a.glyph, image: a.image,
+    })),
+  ], [projects, automations])
   const counts = useMemo(() => {
     const result: Record<string, number> = { 'All Projects': allProjects.length }
     for (const c of projectCategories) result[c] = allProjects.filter((p) => p.category === c).length
@@ -87,7 +110,7 @@ export function ProjectsView() {
         p.title.toLowerCase().includes(q) ||
         p.description.toLowerCase().includes(q) ||
         p.tags.some((t) => t.toLowerCase().includes(q)) ||
-        p.stack.some((s) => s.toLowerCase().includes(q))
+        p.search.some((s) => s.toLowerCase().includes(q))
       return matchesFilter && matchesQuery
     })
   }, [allProjects, filter, query])
@@ -181,7 +204,7 @@ export function ProjectsView() {
           ) : (
             <Stagger key={`${filter}-${query}`} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {visible.map((project) => (
-                <StaggerItem key={project.slug}>
+                <StaggerItem key={project.key}>
                   <ProjectGridCard project={project} />
                 </StaggerItem>
               ))}

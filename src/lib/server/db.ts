@@ -71,6 +71,8 @@ function open(): DatabaseSync {
   }
   db.exec("UPDATE invoices SET token = lower(hex(randomblob(16))) WHERE token = ''")
   seed(db)
+  // The "AI & Automation" project category was renamed to "AI".
+  db.exec("UPDATE content SET data = json_set(data, '$.category', 'AI') WHERE kind = 'project' AND json_extract(data, '$.category') = 'AI & Automation'")
   return db
 }
 

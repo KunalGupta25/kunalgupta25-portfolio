@@ -49,3 +49,39 @@ export function saveFile(name: string, data: Buffer, type: { ext: string; mime: 
     .run(id, name, type.mime, data.length, new Date().toISOString(), data)
   return { id, url: `/media/${id}` }
 }
+
+const isPrivateIp = (ip: string) =>
+  /^(10\.|127\.|0\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.)/.test(ip) ||
+  ip === '::1' || /^(fc|fd|fe80)/i.test(ip) || /^::ffff:/i.test(ip)
+
+/** Downloads a public https file for the MCP uploader. Private and internal addresses are refused. */
+async function download(link: string): Promise<Buffer> {
+  const url = new URL(link)
+  if (url.protocol !== 'https:' || url.port) throw new Error('The link must start with https://')
+  const { lookup } = await import('node:dns/promises')
+  const addresses = await lookup(url.hostname, { all: true })
+  if (!addresses.length || addresses.some((a) => isPrivateIp(a.address))) throw new Error('That address is not allowed.')
+  const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(20_000) })
+  if (!response.ok) throw new Error(`The link answered with status ${response.status}.`)
+  const length = Number(response.headers.get('content-length'))
+  if (length > MAX_UPLOAD) throw new Error('Files can be up to 50 MB.')
+  const data = Buffer.from(await response.arrayBuffer())
+  if (data.length > MAX_UPLOAD) throw new Error('Files can be up to 50 MB.')
+  return data
+}
+
+/** Stores a file sent as base64 (`data`) or fetched from a public https link (`url`). */
+export async function importMedia(body: Record<string, unknown>): Promise<{ id: string; url: string; name: string }> {
+  let data: Buffer
+  if (typeof body.url === 'string' && body.url) data = await download(body.url)
+  else if (typeof body.data === 'string' && body.data) {
+    const base64 = body.data.replace(/^data:[^;]*;base64,/, '').replace(/\s+/g, '')
+    if (!/^[A-Za-z0-9+/]*={0,2}$/.test(base64)) throw new Error('"data" must be base64 text.')
+    data = Buffer.from(base64, 'base64')
+  } else throw new Error('Send either "data" (base64) or "url" (https link).')
+  const type = detect(data)
+  if (!type) throw new Error('Use a PNG, JPG, GIF, WebP, AVIF, MP4, WebM, MP3 or PDF file.')
+  if (data.length > type.limit) throw new Error(`This kind of file can be up to ${type.limit / 1024 / 1024} MB.`)
+  const name = String(body.name ?? '').replace(/[^\p{L}\p{N} ._-]+/gu, '').trim().slice(-120) || `file.${type.ext}`
+  return { ...saveFile(name, data, type), name }
+}

@@ -19,6 +19,21 @@ function tools() {
       annotations: { title: 'Search operations', readOnlyHint: true, openWorldHint: false },
     },
     {
+      name: 'upload_media',
+      description: 'Upload an image (PNG, JPG, GIF, WebP, AVIF up to 8 MB), PDF, video or mp3 to the media library. Send the file as base64 in "data", or a public https link in "url". Returns the file\'s url (for example /media/abc.png): put it in a project, post, automation or experiment "image" field (or a project "gallery" list) with the execute tool. Needs read and write access.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          name: { type: 'string', description: 'File name, for example plexi-cover.png', maxLength: 120 },
+          data: { type: 'string', description: 'The file as base64', maxLength: 14_000_000 },
+          url: { type: 'string', description: 'Public https link to download instead of sending data', maxLength: 2000 },
+        },
+        required: ['name'],
+        additionalProperties: false,
+      },
+      annotations: { title: 'Upload media', readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+    },
+    {
       name: 'execute',
       description: `Run JavaScript in a sandbox. The code is the body of an async function: use await, return a JSON-serialisable value. The only global of note is api.call(operationId, args) which returns the parsed result or throws. Operations: ${brief()}. Example: const leads = await api.call('leads.list'); return leads.filter(l => l.status === 'New').map(l => ({ id: l.id, name: l.name }))`,
       inputSchema: { type: 'object', properties: { code: { type: 'string', description: 'Async function body', maxLength: 32768 } }, required: ['code'], additionalProperties: false },
@@ -55,6 +70,13 @@ const text = (value: unknown, isError = false) => ({
 
 async function callTool(name: string, args: Record<string, unknown>, scope: 'read' | 'write') {
   if (name === 'search') return text(search(typeof args.query === 'string' ? args.query.slice(0, 200) : ''))
+  if (name === 'upload_media') {
+    try {
+      return text(await perform('media.upload', args, scope))
+    } catch (error) {
+      return text((error as Error).message, true)
+    }
+  }
   if (name === 'execute') {
     if (typeof args.code !== 'string' || !args.code.trim()) return text('Provide the JavaScript in "code".', true)
     const outcome = await runSandboxed(args.code, (id, a) => perform(id, a, scope))

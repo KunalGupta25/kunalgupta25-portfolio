@@ -15,11 +15,11 @@ export function sameOrigin(request: Request): boolean {
   }
 }
 
-export async function readJson(request: Request): Promise<Record<string, unknown> | null> {
+export async function readJson(request: Request, limit = 200_000): Promise<Record<string, unknown> | null> {
   if (!request.headers.get('content-type')?.includes('application/json')) return null
   try {
     const text = await request.text()
-    if (text.length > 200_000) return null
+    if (text.length > limit) return null
     const body = JSON.parse(text)
     return body && typeof body === 'object' && !Array.isArray(body) ? body : null
   } catch {

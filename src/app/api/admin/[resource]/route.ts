@@ -6,6 +6,7 @@ import { getSettings } from '@/lib/server/site'
 import { fail, isEmail, readJson, sameOrigin, str } from '@/lib/server/http'
 import { cleanPhone } from '@/lib/server/contact'
 import { bookingData, deliver, emit, isHttpUrl } from '@/lib/server/hooks'
+import { importMedia, mediaDb } from '@/lib/server/media'
 import { slotState, validDate } from '@/lib/server/availability'
 import { normaliseContent, normaliseSettings, CONTENT_KINDS } from '@/lib/server/validate'
 import { BOOKING_SLOTS, BOOKING_STATUSES, CALL_TYPE_VALUES, INVOICE_STATUSES, LEAD_STATUSES, WEBHOOK_EVENTS } from '@/lib/site-types'
@@ -68,6 +69,8 @@ export async function GET(request: Request, { params }: Context) {
   if (resource === 'bookings') return ok(all('SELECT * FROM bookings ORDER BY date DESC, id DESC'))
   if (resource === 'invoices') return ok(all('SELECT * FROM invoices ORDER BY issued DESC, id DESC'))
   if (resource === 'settings') return ok(getSettings())
+  if (resource === 'media')
+    return ok((mediaDb().prepare('SELECT id, name, mime, size, created FROM files ORDER BY created DESC').all() as { id: string }[]).map((f) => ({ ...f, url: `/media/${f.id}` })))
   if (resource === 'blocks') return ok(all('SELECT * FROM blocks ORDER BY date = \'\', date, weekday, time'))
   if (resource === 'webhooks')
     return ok((all('SELECT * FROM webhooks ORDER BY id') as Record<string, unknown>[]).map(({ secret, ...hook }) => ({ ...hook, hasSecret: Boolean(secret) })))
@@ -96,7 +99,7 @@ export async function POST(request: Request, { params }: Context) {
   const denied = await guard(request)
   if (denied) return denied
   const { resource } = await params
-  const body = await readJson(request)
+  const body = await readJson(request, resource === 'media' ? 15_000_000 : undefined)
   if (!body) return fail('Invalid request')
 
   if (resource === 'leads') {
@@ -209,6 +212,14 @@ export async function POST(request: Request, { params }: Context) {
       throw error
     }
     return ok({ slug: item.slug })
+  }
+
+  if (resource === 'media') {
+    try {
+      return ok(await importMedia(body))
+    } catch (error) {
+      return fail((error as Error).message)
+    }
   }
 
   if (resource === 'reorder') {

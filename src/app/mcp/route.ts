@@ -30,7 +30,7 @@ export async function POST(request: Request) {
   let body: unknown
   try {
     const text = await request.text()
-    if (text.length > 200_000) return json({ jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Request too large' } }, 413)
+    if (text.length > 15_000_000) return json({ jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Request too large' } }, 413)
     body = JSON.parse(text)
   } catch {
     return json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }, 400)
