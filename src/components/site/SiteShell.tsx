@@ -51,6 +51,13 @@ export function SiteShell({ data, admin }: Props) {
     return () => document.removeEventListener('click', onClick)
   }, [router])
 
+  if (admin?.authed)
+    return (
+      <SiteDataProvider value={data}>
+        <div className="bg-background text-foreground" id="main-content"><AdminView /></div>
+      </SiteDataProvider>
+    )
+
   return (
     <SiteDataProvider value={data}>
       <div className="flex min-h-screen flex-col bg-background text-foreground transition-colors duration-300">

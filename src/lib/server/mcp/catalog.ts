@@ -33,7 +33,8 @@ export const OPERATIONS: Operation[] = [
   op('blocks.create', 'write', 'POST', 'blocks', 'Block a date or weekday (optionally one slot)', '{date?: "YYYY-MM-DD", weekday?: 0-6, time?, note?}'),
   op('webhooks.save', 'write', 'POST', 'webhooks', 'Create or update a webhook (id updates)', '{id?, name, event, url, secret?, enabled?}'),
   op('webhooks.test', 'write', 'POST', 'webhook-test', 'Send a test event to a webhook', '{id}'),
-  op('content.save', 'write', 'POST', 'content', 'Create or edit a project, post, automation or AI Lab experiment (experiment data: {title, tags[], description, href, glyph, gradient, image?}). Projects show either a media gallery (previewMode "media", gallery[]) or an embedded site (previewMode "embed", previewUrl https link).. Read an existing item with content.list first and send it back changed.', '{kind, data, published, sort?, originalSlug?, runUrl?}'),
+  op('content.save', 'write', 'POST', 'content', 'Create or edit a project, post, automation or AI Lab experiment (experiment data: {title, tags[], description, href, glyph, gradient, image?}). Projects can also set recruiter: true to appear on the Recruiters page. Projects show either a media gallery (previewMode "media", gallery[]) or an embedded site (previewMode "embed", previewUrl https link).. Read an existing item with content.list first and send it back changed.', '{kind, data, published, sort?, originalSlug?, runUrl?}'),
+  op('content.reorder', 'write', 'POST', 'reorder', 'Set the display order of projects, posts, automations or experiments (list every slug in the order you want)', '{kind, slugs: string[]}'),
   op('automations.run', 'write', 'POST', 'run', 'Trigger an automation run webhook', '{slug}'),
   op('settings.save', 'write', 'POST', 'settings', 'Replace site settings. Always start from settings.get and send the full object back.', '{...whole settings object}'),
 

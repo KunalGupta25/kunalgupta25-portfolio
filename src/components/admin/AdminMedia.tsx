@@ -1,6 +1,7 @@
 'use client'
 
-import { FileText, Film, Music } from 'lucide-react'
+import { useState } from 'react'
+import { FileText, Film, Music, Pencil } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { shortDate, useAdminData } from './api'
@@ -12,6 +13,13 @@ const size = (bytes: number) => (bytes < 1_048_576 ? `${Math.ceil(bytes / 1024)}
 
 export function AdminMedia() {
   const { data: files, loading, mutate, reload } = useAdminData<MediaFile[]>('/api/admin/media', [])
+
+  const [renaming, setRenaming] = useState<{ id: string; name: string } | null>(null)
+  const rename = async () => {
+    if (!renaming) return
+    const ok = await mutate('/api/admin/media', 'PATCH', renaming, 'File renamed')
+    if (ok) setRenaming(null)
+  }
 
   const copy = (url: string) =>
     navigator.clipboard?.writeText(url).then(() => toast.success('Link copied'), () => toast.error(url)) ?? toast(url)
@@ -40,10 +48,30 @@ export function AdminMedia() {
                 )}
               </a>
               <div className="space-y-2 p-3">
-                <p className="truncate text-sm font-medium">{file.name}</p>
+                {renaming?.id === file.id ? (
+                  <form className="flex gap-1" onSubmit={(e) => { e.preventDefault(); void rename() }}>
+                    <input autoFocus aria-label="New file name" maxLength={120} value={renaming.name}
+                      onChange={(e) => setRenaming({ id: file.id, name: e.target.value })}
+                      onKeyDown={(e) => e.key === 'Escape' && setRenaming(null)}
+                      onFocus={(e) => e.currentTarget.select()}
+                      className="h-8 min-w-0 flex-1 rounded-md border bg-background px-2 text-sm" />
+                    <Button type="submit" size="sm" className="h-8">Save</Button>
+                    <Button type="button" size="sm" variant="ghost" className="h-8" onClick={() => setRenaming(null)}>Cancel</Button>
+                  </form>
+                ) : (
+                  <div className="flex items-center gap-1">
+                    <p className="truncate text-sm font-medium" title={file.name}>{file.name}</p>
+                    <button type="button" aria-label={`Rename ${file.name}`} title="Rename"
+                      onClick={() => setRenaming({ id: file.id, name: file.name })}
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground">
+                      <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
                 <p className="text-xs text-muted-foreground">{size(file.size)} · {shortDate(file.created)}</p>
                 <div className="flex gap-2">
                   <Button size="sm" variant="secondary" onClick={() => copy(file.url)}>Copy link</Button>
+                  <Button size="sm" variant="ghost" onClick={() => setRenaming({ id: file.id, name: file.name })}>Rename</Button>
                   <Button size="sm" variant="ghost" className="text-destructive"
                     onClick={() => confirm(`Delete ${file.name}?`) && mutate(`/api/admin/media?id=${file.id}`, 'DELETE', undefined, 'File deleted')}>
                     Delete

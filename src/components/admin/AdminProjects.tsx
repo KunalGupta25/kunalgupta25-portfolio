@@ -1,10 +1,11 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { Eye, EyeOff, Pencil, Plus, Search, Star, Trash2 } from 'lucide-react'
+import { Briefcase, Eye, EyeOff, Pencil, Plus, Search, Star, Trash2 } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { ContentDialog } from './ContentDialog'
+import { ReorderHandle, dragClass, useReorder } from './reorder'
 import { shortDate, useAdminData, type ContentRow } from './api'
 
 import { Input } from '@/components/ui/input'
@@ -24,20 +25,22 @@ type Filter = 'All' | 'Published' | 'Draft'
 export function AdminProjects() {
   const { data: rows, mutate } = useAdminData<ContentRow[]>('/api/admin/content?kind=project', [])
   const [editing, setEditing] = useState<ContentRow | 'new' | null>(null)
+  const [filter, setFilter] = useState<Filter>('All')
+  const [query, setQuery] = useState('')
+  const reorder = useReorder('project', rows, mutate, filter === 'All' && !query.trim())
   const projects = useMemo(
-    () => rows.map((row) => ({
+    () => reorder.ordered.map((row) => ({
       id: row.slug,
       title: String(row.data.title),
       category: String(row.data.category),
       featured: Boolean(row.data.featured),
+      recruiter: Boolean(row.data.recruiter),
       status: row.published ? 'Published' : 'Draft',
       updated: shortDate(row.updated),
       row,
     })),
-    [rows],
+    [reorder.ordered],
   )
-  const [filter, setFilter] = useState<Filter>('All')
-  const [query, setQuery] = useState('')
 
   const counts = useMemo(
     () => ({
@@ -56,13 +59,14 @@ export function AdminProjects() {
     return matchesFilter && matchesQuery
   })
 
-  const toggleFeatured = (id: string, title: string) => {
+  const toggleFlag = (id: string, title: string, key: 'featured' | 'recruiter') => {
     const row = rows.find((r) => r.slug === id)
     if (!row) return
-    const featured = !row.data.featured
+    const on = !row.data[key]
+    const label = key === 'featured' ? 'Featured' : 'On Recruiters page'
     mutate('/api/admin/content', 'POST',
-      { kind: 'project', originalSlug: row.slug, data: { ...row.data, featured }, published: row.published, sort: row.sort },
-      featured ? `Featured: ${title}` : `Unfeatured: ${title}`)
+      { kind: 'project', originalSlug: row.slug, data: { ...row.data, [key]: on }, published: row.published, sort: row.sort },
+      on ? `${label}: ${title}` : `Removed from ${label.toLowerCase()}: ${title}`)
   }
 
   const togglePublished = (row: ContentRow) =>
@@ -127,14 +131,22 @@ export function AdminProjects() {
         </div>
       </div>
 
+      {reorder.enabled && rows.length > 1 ? (
+        <p className="text-xs text-muted-foreground">Drag the grip (or use the arrows) to change the order projects appear on the site.</p>
+      ) : (
+        <p className="text-xs text-muted-foreground">Clear the search and show All to reorder projects.</p>
+      )}
+
       {/* Desktop table */}
       <div className="hidden rounded-xl border bg-card md:block">
         <Table>
           <TableHeader>
             <TableRow>
+              {reorder.enabled ? <TableHead className="w-14"><span className="sr-only">Order</span></TableHead> : null}
               <TableHead>Project</TableHead>
               <TableHead>Category</TableHead>
               <TableHead>Featured</TableHead>
+              <TableHead>Recruiters</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Updated</TableHead>
               <TableHead><span className="sr-only">Actions</span></TableHead>
@@ -142,7 +154,8 @@ export function AdminProjects() {
           </TableHeader>
           <TableBody>
             {visible.map((project) => (
-              <TableRow key={project.id}>
+              <TableRow key={project.id} {...reorder.itemProps(project.id)} className={dragClass(reorder.state(project.id))}>
+                {reorder.enabled ? <TableCell className="w-14 pr-0"><ReorderHandle reorder={reorder} slug={project.id} title={project.title} /></TableCell> : null}
                 <TableCell className="font-medium">
                   <button type="button" className="text-left hover:text-primary hover:underline" onClick={() => setEditing(project.row)}>
                     {project.title}
@@ -154,7 +167,7 @@ export function AdminProjects() {
                     type="button"
                     aria-pressed={project.featured}
                     aria-label={`${project.featured ? 'Unfeature' : 'Feature'} ${project.title}`}
-                    onClick={() => toggleFeatured(project.id, project.title)}
+                    onClick={() => toggleFlag(project.id, project.title, 'featured')}
                     className="flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:bg-muted"
                   >
                     <Star
@@ -169,6 +182,18 @@ export function AdminProjects() {
                   </button>
                 </TableCell>
                 <TableCell>
+                  <button
+                    type="button"
+                    aria-pressed={project.recruiter}
+                    aria-label={`${project.recruiter ? 'Remove from' : 'Add to'} Recruiters page: ${project.title}`}
+                    title="Show on the Recruiters page"
+                    onClick={() => toggleFlag(project.id, project.title, 'recruiter')}
+                    className="flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:bg-muted"
+                  >
+                    <Briefcase className={cn('h-4 w-4', project.recruiter ? 'fill-pine/25 text-pine dark:fill-celadon/25 dark:text-celadon' : 'text-muted-foreground')} aria-hidden="true" />
+                  </button>
+                </TableCell>
+                <TableCell>
                   <StatusChip status={project.status} />
                 </TableCell>
                 <TableCell className="text-muted-foreground">{project.updated}</TableCell>
@@ -177,7 +202,7 @@ export function AdminProjects() {
             ))}
             {visible.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={6} className="py-8 text-center text-muted-foreground">
+                <TableCell colSpan={8} className="py-8 text-center text-muted-foreground">
                   No projects match your filters.
                 </TableCell>
               </TableRow>
@@ -189,9 +214,10 @@ export function AdminProjects() {
       {/* Mobile stacked cards */}
       <div className="space-y-3 md:hidden">
         {visible.map((project) => (
-          <div key={project.id} className="rounded-xl border bg-card p-4">
+          <div key={project.id} {...reorder.itemProps(project.id)} className={cn('rounded-xl border bg-card p-4', dragClass(reorder.state(project.id)))}>
             <div className="flex items-start justify-between gap-2">
-              <div>
+              <ReorderHandle reorder={reorder} slug={project.id} title={project.title} className="-ml-2" />
+              <div className="mr-auto">
                 <button type="button" className="text-left text-sm font-semibold hover:underline" onClick={() => setEditing(project.row)}>
                   {project.title}
                 </button>
@@ -204,7 +230,7 @@ export function AdminProjects() {
             <button
               type="button"
               aria-pressed={project.featured}
-              onClick={() => toggleFeatured(project.id, project.title)}
+              onClick={() => toggleFlag(project.id, project.title, 'featured')}
               className={cn(
                 'mt-3 inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors',
                 project.featured
@@ -217,6 +243,18 @@ export function AdminProjects() {
                 aria-hidden="true"
               />
               {project.featured ? 'Featured' : 'Not featured'}
+            </button>
+            <button
+              type="button"
+              aria-pressed={project.recruiter}
+              onClick={() => toggleFlag(project.id, project.title, 'recruiter')}
+              className={cn(
+                'ml-2 mt-3 inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors',
+                project.recruiter ? 'border-pine/40 bg-pine/10 text-pine dark:text-celadon' : 'border-border text-muted-foreground',
+              )}
+            >
+              <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
+              {project.recruiter ? 'On Recruiters page' : 'Not on Recruiters page'}
             </button>
             <div className="mt-2">{actions(project.row)}</div>
           </div>

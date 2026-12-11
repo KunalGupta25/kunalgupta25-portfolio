@@ -2,6 +2,7 @@
 
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 import { ANY_MEDIA, IMAGES, UploadButton } from './upload'
 
@@ -16,6 +17,10 @@ export interface Field {
   labels?: Record<string, string>
   /** Hide the field unless this returns true for the current form values. */
   showIf?: (form: Record<string, unknown>) => boolean
+  /** Share a row with the next half-width field. */
+  half?: boolean
+  /** Helper line shown under the field. */
+  hint?: string
 }
 
 type Item = Record<string, unknown>
@@ -70,14 +75,19 @@ export function fromForm(fields: Field[], form: Item): Item {
 
 export function FieldList({ fields, form, onChange }: { fields: Field[]; form: Item; onChange: (next: Item) => void }) {
   return (
-    <div className="grid gap-4">
+    <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
       {fields.filter((f) => !f.showIf || f.showIf(form)).map((f) => {
         const id = `field-${f.key}`
         const set = (value: unknown) => onChange({ ...form, [f.key]: value })
+        const span = f.half || f.type === 'check' ? '' : 'sm:col-span-2'
         if (f.type === 'check')
           return (
-            <label key={f.key} className="flex items-center gap-2 text-sm">
-              <input type="checkbox" checked={Boolean(form[f.key])} onChange={(e) => set(e.target.checked)} /> {f.label}
+            <label key={f.key} htmlFor={id} className={`flex cursor-pointer items-start justify-between gap-3 rounded-lg border bg-muted/30 p-3 text-sm`}>
+              <span>
+                <span className="block font-medium">{f.label}</span>
+                {f.hint ? <span className="mt-0.5 block text-xs text-muted-foreground">{f.hint}</span> : null}
+              </span>
+              <Switch id={id} checked={Boolean(form[f.key])} onCheckedChange={(v) => set(v)} className="mt-0.5" />
             </label>
           )
         const hint =
@@ -85,9 +95,10 @@ export function FieldList({ fields, form, onChange }: { fields: Field[]; form: I
           f.type === 'gallery' ? 'One link per line. Uploads are added to the end.' :
           f.type === 'rows' ? `One per line: ${f.columns!.join(' | ')}` :
           f.type === 'sections' ? 'Start each section with "## Heading"; start bullet lines with "- "' : ''
+        const help = f.hint ?? hint
         const value = String(form[f.key] ?? '')
         return (
-          <div key={f.key} className="space-y-1.5">
+          <div key={f.key} className={`space-y-1.5 ${span}`}>
             <Label htmlFor={id}>{f.label}</Label>
             {f.type === 'select' ? (
               <select id={id} className="h-10 w-full rounded-md border bg-background px-2 text-sm" value={value} onChange={(e) => set(e.target.value)}>
@@ -112,7 +123,7 @@ export function FieldList({ fields, form, onChange }: { fields: Field[]; form: I
             {f.type === 'sections' && (
               <UploadButton accept={ANY_MEDIA} label="Insert media" onDone={(url, name) => set(`${value.trim()}\n\n![${name}](${url})`.trim())} />
             )}
-            {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
+            {help && <p className="text-xs text-muted-foreground">{help}</p>}
           </div>
         )
       })}

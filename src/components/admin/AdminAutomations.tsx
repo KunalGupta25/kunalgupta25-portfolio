@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 import { Pencil, Play, Plus, Trash2 } from 'lucide-react'
 import { ContentDialog } from './ContentDialog'
+import { ReorderHandle, dragClass, useReorder } from './reorder'
 import { ago, useAdminData, type ContentRow } from './api'
 
 import { Button } from '@/components/ui/button'
@@ -15,8 +16,9 @@ export function AdminAutomations() {
   const [filter, setFilter] = useState<Filter>('All')
   const { data: rows, mutate } = useAdminData<ContentRow[]>('/api/admin/content?kind=automation', [])
   const [editing, setEditing] = useState<ContentRow | 'new' | null>(null)
+  const reorder = useReorder('automation', rows, mutate, filter === 'All')
   const adminAutomations = useMemo(
-    () => rows.map((row) => ({
+    () => reorder.ordered.map((row) => ({
       id: row.slug,
       name: String(row.data.title),
       description: String(row.data.tagline || row.data.summary || ''),
@@ -25,7 +27,7 @@ export function AdminAutomations() {
       runs: row.hook?.runs ? `${row.hook.runs} runs · last ${ago(row.hook.last_run)}` : row.hook?.url ? 'Never run' : 'No webhook set',
       row,
     })),
-    [rows],
+    [reorder.ordered],
   )
 
   const counts = useMemo(
@@ -74,9 +76,10 @@ export function AdminAutomations() {
       {/* Automation cards */}
       <div className="grid gap-4 md:grid-cols-2">
         {visible.map((automation) => (
-          <div key={automation.id} className="card-hover rounded-xl border bg-card p-5">
+          <div key={automation.id} {...reorder.itemProps(automation.id)} className={cn('card-hover rounded-xl border bg-card p-5', dragClass(reorder.state(automation.id)))}>
             <div className="flex flex-wrap items-start justify-between gap-2">
-              <h5 className="font-display text-lg leading-snug">
+              <ReorderHandle reorder={reorder} slug={automation.id} title={automation.name} className="-ml-2 -mt-1" />
+              <h5 className="mr-auto font-display text-lg leading-snug">
                 <button type="button" className="text-left hover:text-primary hover:underline" onClick={() => setEditing(automation.row)}>
                   {automation.name}
                 </button>

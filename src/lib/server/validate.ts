@@ -69,6 +69,7 @@ export function normaliseContent(kind: string, input: unknown):
     if (item.previewUrl && !/^https:\/\//i.test(String(item.previewUrl))) return { error: 'The preview link must start with https://' }
     if (item.previewMode === 'embed' && !item.previewUrl) return { error: 'Add a preview link, or switch the preview back to the media gallery.' }
     item.featured = Boolean(data.featured)
+    item.recruiter = Boolean(data.recruiter)
     item.screenshots = []
   }
   if (kind === 'experiment') {

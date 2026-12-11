@@ -37,7 +37,8 @@ export function RecruitersView() {
   const { settings, projects } = useSite()
   const { certifications, education, skills } = settings
   const contact = { ...settings, education: settings.educationLine }
-  const featuredRecruiterProjects = projects.filter((p) => p.featured).slice(0, 3)
+  const picked = projects.filter((p) => p.recruiter)
+  const featuredRecruiterProjects = (picked.length ? picked : projects.filter((p) => p.featured)).slice(0, 6)
   return (
     <>
       {/* Hero */}
@@ -171,7 +172,7 @@ export function RecruitersView() {
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
               Proof of work
             </h2>
-            <p className="mt-2 text-muted-foreground">Three projects that show range — click any card for the full case study.</p>
+            <p className="mt-2 text-muted-foreground">Selected projects that show range. Click any card for the full case study.</p>
           </Reveal>
           <Stagger className="mt-8 grid gap-6 md:grid-cols-3">
             {featuredRecruiterProjects.map((project) => (

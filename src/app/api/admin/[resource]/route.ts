@@ -211,6 +211,23 @@ export async function POST(request: Request, { params }: Context) {
     return ok({ slug: item.slug })
   }
 
+  if (resource === 'reorder') {
+    const kind = str(body.kind, 20)
+    if (!CONTENT_KINDS.includes(kind)) return fail('Unknown content type')
+    const slugs = Array.isArray(body.slugs) ? body.slugs.filter((s): s is string => typeof s === 'string').slice(0, 500) : []
+    if (!slugs.length || new Set(slugs).size !== slugs.length) return fail('Send the full list of items in the new order.')
+    db().exec('BEGIN IMMEDIATE')
+    try {
+      const update = db().prepare('UPDATE content SET sort = ? WHERE kind = ? AND slug = ?')
+      slugs.forEach((slug, index) => update.run(index, kind, slug))
+      db().exec('COMMIT')
+    } catch (error) {
+      db().exec('ROLLBACK')
+      throw error
+    }
+    return ok()
+  }
+
   if (resource === 'run') {
     const slug = str(body.slug, 80)
     const hook = db().prepare('SELECT url FROM automation_hooks WHERE slug = ?').get(slug) as { url: string } | undefined

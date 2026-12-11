@@ -38,6 +38,8 @@ export interface ProjectDetail {
   /** Glyph rendered on the cover art */
   glyph: string
   featured: boolean
+  /** Show on the Recruiters page. When no project has this set, featured projects are shown there. */
+  recruiter?: boolean
   category: ProjectCategory
   timeline: string
   role: string

@@ -34,6 +34,18 @@ export async function POST(request: Request) {
   return NextResponse.json(saveFile(name, data, type), { status: 201 })
 }
 
+export async function PATCH(request: Request) {
+  const denied = await guard(request)
+  if (denied) return denied
+  const body = (await request.json().catch(() => null)) as { id?: unknown; name?: unknown } | null
+  const id = typeof body?.id === 'string' ? body.id : ''
+  if (!/^[a-f0-9]{32}\.[a-z0-9]{3,4}$/.test(id)) return fail('Not found', 404)
+  const name = String(body?.name ?? '').replace(/[^\p{L}\p{N} ._-]+/gu, '').trim().slice(0, 120)
+  if (!name) return fail('Type a name for the file.')
+  const result = mediaDb().prepare('UPDATE files SET name = ? WHERE id = ?').run(name, id)
+  return result.changes ? NextResponse.json({ ok: true, name }) : fail('Not found', 404)
+}
+
 export async function DELETE(request: Request) {
   const denied = await guard(request)
   if (denied) return denied

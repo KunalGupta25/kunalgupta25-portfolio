@@ -3,6 +3,8 @@
 import { useState } from 'react'
 import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { ContentDialog } from './ContentDialog'
+import { ReorderHandle, dragClass, useReorder } from './reorder'
+import { cn } from '@/lib/utils'
 import { useAdminData, type ContentRow } from './api'
 
 import { Button } from '@/components/ui/button'
@@ -10,13 +12,14 @@ import { StatusChip } from '@/components/site/StatusChip'
 
 export function AdminAILab() {
   const { data: rows, mutate } = useAdminData<ContentRow[]>('/api/admin/content?kind=experiment', [])
+  const reorder = useReorder('experiment', rows, mutate)
   const [editing, setEditing] = useState<ContentRow | 'new' | null>(null)
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">
-          These cards appear under &ldquo;Currently running in the lab&rdquo; on the AI Lab page.
+          These cards appear under &ldquo;Currently running in the lab&rdquo; on the AI Lab page. Drag the grip to change their order.
         </p>
         <Button size="sm" className="cta-glow h-9" onClick={() => setEditing('new')}>
           <Plus className="mr-2 h-4 w-4" aria-hidden="true" />
@@ -25,10 +28,11 @@ export function AdminAILab() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        {rows.map((row) => (
-          <div key={row.slug} className="card-hover rounded-xl border bg-card p-5">
+        {reorder.ordered.map((row) => (
+          <div key={row.slug} {...reorder.itemProps(row.slug)} className={cn('card-hover rounded-xl border bg-card p-5', dragClass(reorder.state(row.slug)))}>
             <div className="flex flex-wrap items-start justify-between gap-2">
-              <h5 className="font-display text-lg leading-snug">
+              <ReorderHandle reorder={reorder} slug={row.slug} title={String(row.data.title)} className="-ml-2 -mt-1" />
+              <h5 className="mr-auto font-display text-lg leading-snug">
                 <button type="button" className="text-left hover:text-primary hover:underline" onClick={() => setEditing(row)}>
                   {String(row.data.title)}
                 </button>
