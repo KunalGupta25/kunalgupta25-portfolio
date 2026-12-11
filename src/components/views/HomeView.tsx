@@ -72,7 +72,7 @@ function HeroIllustration() {
 function ProjectCard({ project }: { project: Project }) {
   return (
     <a
-      href={`#/projects/${project.slug}`}
+      href={`/projects/${project.slug}`}
       className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xl"
       aria-label={`${project.title} — view project details`}
     >
@@ -155,17 +155,17 @@ export function HomeView() {
             </Reveal>
             <Reveal delay={0.2}>
               <div className="flex flex-wrap items-center gap-3">
-                <ArrowButton href="#/start-project" glow>
+                <ArrowButton href="/start-project" glow>
                   Discuss Your Project
                 </ArrowButton>
                 <Button asChild variant="outline" className="h-11 rounded-lg px-5 font-medium">
-                  <a href="#/recruiters">
+                  <a href="/recruiters">
                     <Download className="mr-2 h-4 w-4" aria-hidden="true" />
                     View CV
                   </a>
                 </Button>
                 <Button asChild variant="ghost" className="h-11 rounded-lg px-5 font-medium">
-                  <a href="#/recruiters">
+                  <a href="/recruiters">
                     <UserRound className="mr-2 h-4 w-4" aria-hidden="true" />
                     Recruiter Profile
                   </a>
@@ -191,7 +191,7 @@ export function HomeView() {
             {services.map((service) => (
               <StaggerItem key={service.slug}>
                 <a
-                  href={`#/services/${service.slug}`}
+                  href={`/services/${service.slug}`}
                   className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   aria-label={`${service.title} — learn more`}
                 >
@@ -230,7 +230,7 @@ export function HomeView() {
               </p>
             </div>
             <Button asChild variant="outline" className="h-11 rounded-lg px-5 font-medium">
-              <a href="#/projects">
+              <a href="/projects">
                 <Code2 className="mr-2 h-4 w-4" aria-hidden="true" />
                 View All Projects
               </a>

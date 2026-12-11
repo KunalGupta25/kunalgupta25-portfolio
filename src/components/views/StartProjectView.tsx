@@ -329,7 +329,7 @@ export function StartProjectView() {
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <Button asChild className="cta-glow h-11 rounded-lg px-5 font-medium">
-                  <a href="#/book-consultation">
+                  <a href="/book-consultation">
                     Book a Consultation
                     <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                   </a>

@@ -17,16 +17,11 @@ import { RecruitersView } from '@/components/views/RecruitersView'
 import { ServiceDetailView } from '@/components/views/ServiceDetailView'
 import { ServicesView } from '@/components/views/ServicesView'
 import { StartProjectView } from '@/components/views/StartProjectView'
+import { CookiesView, DisclaimerView, RefundsView } from '@/components/views/MoreLegalViews'
+import { FaqView } from '@/components/views/FaqView'
 import { TermsView } from '@/components/views/TermsView'
 
-/**
- * SPA route switch. The first hash segment decides the view; the second
- * segment (when present) is a slug for detail views.
- * Routes: #/home, #/about, #/recruiters, #/projects/[slug], #/services/[slug],
- * #/automation-lab/[slug], #/ai-lab, #/blog/[slug], #/contact, #/start-project,
- * #/book-consultation, #/privacy, #/terms. The admin is a separate page at /admin.
- * All other routes render a placeholder until their build phase lands.
- */
+/** Route switch. The first URL segment decides the view; the second (when present) is a slug for detail views. */
 export function RouteSwitch({ segments }: { segments: string[] }) {
   const root = segments[0] ?? 'home'
   const slug = segments[1]
@@ -58,6 +53,14 @@ export function RouteSwitch({ segments }: { segments: string[] }) {
       return <PrivacyView />
     case 'terms':
       return <TermsView />
+    case 'cookies':
+      return <CookiesView />
+    case 'refunds':
+      return <RefundsView />
+    case 'disclaimer':
+      return <DisclaimerView />
+    case 'faq':
+      return <FaqView />
     default:
       return <PlaceholderView route={root} />
   }

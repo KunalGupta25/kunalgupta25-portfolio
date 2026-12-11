@@ -93,3 +93,15 @@ The site exposes an MCP server at `https://YOUR-DOMAIN/mcp` using Cloudflare-sty
 - Known caveat: `quickjs-emscripten` 0.32.0 has an upstream memory-safety issue without a fixed release, and the
   Node permission model does not block network access. Keep connections read-only unless you need writes.
 - Behind Dokploy, set `MCP_PUBLIC_URL=https://your-domain` if the connector reports a wrong redirect or resource URL.
+
+## SEO, answer engines and AI search
+
+- Every page has a real URL (`/projects/<slug>`, `/blog/<slug>`, …) rendered on the server with its own title,
+  description, canonical link, Open Graph and X cards. Old `#/…` links redirect to the new addresses.
+- `/sitemap.xml` (all published pages), `/robots.txt` (private areas blocked, AI crawlers named), `/og` (default share image),
+  and a real 404 for unknown or unpublished pages. `/admin`, `/invoice/*`, `/oauth/*`, `/mcp` and `/api/*` send `noindex`.
+- Structured data (JSON-LD): Person, WebSite, WebPage, BreadcrumbList, Service, CreativeWork, BlogPosting and FAQPage.
+- Answers: the `/faq` page (edit `src/content/faq.ts`). GEO: `/llms.txt` and `/llms-full.txt` list the site for AI assistants.
+- Set `SITE_URL` to your public address. After deploying, submit `/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+- Legal pages: Privacy, Terms, Cookies, Refund & Cancellation, Disclaimer. They are drafts written for this site;
+  have a lawyer review them, and change the refund terms to match how you really work.

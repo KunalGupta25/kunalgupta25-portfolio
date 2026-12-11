@@ -5,12 +5,19 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
+      { source: "/home", destination: "/", permanent: true },
       { source: "/login", destination: "/admin", permanent: false },
       { source: "/admin/login", destination: "/admin", permanent: false },
     ];
   },
   async headers() {
+    const noindex = { key: "X-Robots-Tag", value: "noindex, nofollow" };
     return [
+      { source: "/admin/:path*", headers: [noindex] },
+      { source: "/invoice/:path*", headers: [noindex] },
+      { source: "/oauth/:path*", headers: [noindex] },
+      { source: "/mcp", headers: [noindex] },
+      { source: "/api/:path*", headers: [noindex] },
       {
         source: "/:path*",
         headers: [

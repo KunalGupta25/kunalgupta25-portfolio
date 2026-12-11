@@ -130,7 +130,7 @@ export function AdminView() {
             <div className="mt-5 flex-1">{navList}</div>
             <Separator className="my-3" />
             <a
-              href="/#/home"
+              href="/"
               className="flex min-h-[44px] items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               Back to Site

@@ -40,29 +40,29 @@ export interface Project {
 /* ---------------------------------- Nav ----------------------------------- */
 
 export const navLinks: NavLink[] = [
-  { label: 'Home', href: '#/home' },
-  { label: 'Projects', href: '#/projects' },
-  { label: 'Services', href: '#/services' },
-  { label: 'AI Lab', href: '#/ai-lab' },
-  { label: 'Blog', href: '#/blog' },
-  { label: 'About', href: '#/about' },
-  { label: 'For Recruiters', href: '#/recruiters' },
-  { label: 'Contact', href: '#/contact' },
+  { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Services', href: '/services' },
+  { label: 'AI Lab', href: '/ai-lab' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'About', href: '/about' },
+  { label: 'For Recruiters', href: '/recruiters' },
+  { label: 'Contact', href: '/contact' },
 ]
 
 export const footerServiceLinks: NavLink[] = [
-  { label: 'Business Website Development', href: '#/services/business-website-development' },
-  { label: 'AI Automation', href: '#/services/ai-automation' },
-  { label: 'White-Label Development', href: '#/services/white-label-development' },
+  { label: 'Business Website Development', href: '/services/business-website-development' },
+  { label: 'AI Automation', href: '/services/ai-automation' },
+  { label: 'White-Label Development', href: '/services/white-label-development' },
 ]
 
 export const footerQuickLinks: NavLink[] = [
-  { label: 'Home', href: '#/home' },
-  { label: 'Projects', href: '#/projects' },
-  { label: 'About', href: '#/about' },
-  { label: 'For Recruiters', href: '#/recruiters' },
-  { label: 'Automation Lab', href: '#/automation-lab' },
-  { label: 'Contact', href: '#/contact' },
+  { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'About', href: '/about' },
+  { label: 'For Recruiters', href: '/recruiters' },
+  { label: 'Automation Lab', href: '/automation-lab' },
+  { label: 'Contact', href: '/contact' },
 ]
 
 /* -------------------------------- Services -------------------------------- */

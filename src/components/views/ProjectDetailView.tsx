@@ -89,7 +89,7 @@ export function ProjectDetailView({ slug }: { slug: string }) {
         <p className="max-w-md text-muted-foreground">
           The project you are looking for is not in the archive. Browse all work instead.
         </p>
-        <ArrowButton href="#/projects">View All Projects</ArrowButton>
+        <ArrowButton href="/projects">View All Projects</ArrowButton>
       </section>
     )
   }
@@ -102,7 +102,7 @@ export function ProjectDetailView({ slug }: { slug: string }) {
         <div className="mx-auto w-full max-w-6xl px-4 pb-12 pt-10 sm:px-6 md:pt-14">
           <Reveal>
             <Breadcrumbs
-              items={[{ label: 'Projects', href: '#/projects' }, { label: project.title }]}
+              items={[{ label: 'Projects', href: '/projects' }, { label: project.title }]}
               className="mb-8"
             />
             <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
@@ -114,7 +114,7 @@ export function ProjectDetailView({ slug }: { slug: string }) {
           </Reveal>
           <Reveal delay={0.1}>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <ArrowButton href="#/start-project" glow>
+              <ArrowButton href="/start-project" glow>
                 Discuss a Similar Project
               </ArrowButton>
               {project.liveUrl && (
@@ -274,7 +274,7 @@ export function ProjectDetailView({ slug }: { slug: string }) {
               variant="outline"
               className="h-11 rounded-lg border-primary/40 px-5 font-medium text-primary hover:bg-primary/10"
             >
-              <a href="#/projects">
+              <a href="/projects">
                 <ArrowLeft className="mr-2 h-4 w-4" aria-hidden="true" />
                 Back to All Projects
               </a>
@@ -301,7 +301,7 @@ export function ProjectDetailView({ slug }: { slug: string }) {
                   </p>
                 </div>
               </div>
-              <ArrowButton href="#/start-project" glow className="shrink-0">
+              <ArrowButton href="/start-project" glow className="shrink-0">
                 Discuss a Similar Project
               </ArrowButton>
             </CardContent>

@@ -72,7 +72,8 @@ export function normaliseContent(kind: string, input: unknown):
     item.screenshots = []
   }
   if (kind === 'experiment') {
-    if (!safeUrl(String(item.href))) return { error: 'The link must start with https://, #/ or /' }
+    if (!safeUrl(String(item.href))) return { error: 'The link must start with https:// or /' }
+    item.href = String(item.href).replace(/^#\//, '/')
     if (!EXPERIMENT_GRADIENTS.includes(String(item.gradient))) item.gradient = EXPERIMENT_GRADIENTS[slug.length % EXPERIMENT_GRADIENTS.length]
   }
   if (kind === 'post') {

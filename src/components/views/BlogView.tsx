@@ -32,7 +32,7 @@ function PostMeta({ post }: { post: BlogPost }) {
 function FeaturedPostCard({ post }: { post: BlogPost }) {
   return (
     <a
-      href={`#/blog/${post.slug}`}
+      href={`/blog/${post.slug}`}
       className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       aria-label={`${post.title} — read article`}
     >
@@ -78,7 +78,7 @@ function FeaturedPostCard({ post }: { post: BlogPost }) {
 function PostCard({ post }: { post: BlogPost }) {
   return (
     <a
-      href={`#/blog/${post.slug}`}
+      href={`/blog/${post.slug}`}
       className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       aria-label={`${post.title} — read article`}
     >

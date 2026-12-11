@@ -4,7 +4,7 @@ export interface Experiment {
   title: string
   tags: string[]
   description: string
-  /** In-site link such as #/projects/my-project, or a full https:// address. */
+  /** In-site link such as /projects/my-project, or a full https:// address. */
   href: string
   gradient: string
   glyph: string
@@ -28,7 +28,7 @@ export const defaultExperiments: Experiment[] = [
     tags: ['RAG'],
     description:
       'An agent that researches a topic end to end, searching sources, extracting findings with per-claim citations, and assembling a structured brief.',
-    href: '#/projects/agentic-research-assistant',
+    href: '/projects/agentic-research-assistant',
     gradient: 'from-brass via-bronze to-ink',
     glyph: '<research/>',
   },
@@ -38,7 +38,7 @@ export const defaultExperiments: Experiment[] = [
     tags: ['MCP', 'Knowledge'],
     description:
       'A personal AI agent connected to my notes, highlights and project docs through MCP, with grounded answers from my own knowledge base.',
-    href: '#/projects/personal-knowledge-agent',
+    href: '/projects/personal-knowledge-agent',
     gradient: 'from-bronze via-brass to-night',
     glyph: '<agent/>',
   },
@@ -48,7 +48,7 @@ export const defaultExperiments: Experiment[] = [
     tags: ['Tools', 'VS Code', 'Agents'],
     description:
       'An editor-integrated assistant experiment exploring tool use and agentic coding patterns; more writing on the blog.',
-    href: '#/blog',
+    href: '/blog',
     gradient: 'from-ink via-pine to-fir',
     glyph: '<companion/>',
   },

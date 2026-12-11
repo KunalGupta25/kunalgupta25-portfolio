@@ -28,7 +28,7 @@ export function IdeaBanner() {
             </h2>
           </div>
           <p className="text-muted-foreground">{ideaBannerCopy.copy}</p>
-          <ArrowButton href="#/start-project" glow>
+          <ArrowButton href="/start-project" glow>
             {ideaBannerCopy.cta}
           </ArrowButton>
         </div>

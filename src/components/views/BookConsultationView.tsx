@@ -264,7 +264,7 @@ export function BookConsultationView() {
 
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <Button asChild className="cta-glow h-11 rounded-lg px-5 font-medium">
-                  <a href="#/start-project">
+                  <a href="/start-project">
                     Start Your Project
                     <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                   </a>

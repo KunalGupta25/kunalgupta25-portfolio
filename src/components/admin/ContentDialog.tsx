@@ -53,7 +53,7 @@ const schemas: Record<string, Field[]> = {
 
 schemas.experiment = [
   title, slugField, { key: 'image', label: 'Cover image (optional)', type: 'image' }, list('tags', 'Tags (one per line)'),
-  long('description', 'Description'), text('href', 'Link (#/projects/your-project, #/blog or https://…)'),
+  long('description', 'Description'), text('href', 'Link (/projects/your-project, /blog or https://…)'),
   text('glyph', 'Cover text, for example <agent/>'), { key: 'gradient', label: 'Cover colour', type: 'select', options: EXPERIMENT_GRADIENTS },
 ]
 

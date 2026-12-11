@@ -177,7 +177,7 @@ export function RecruitersView() {
             {featuredRecruiterProjects.map((project) => (
               <StaggerItem key={project.slug}>
                 <a
-                  href={`#/projects/${project.slug}`}
+                  href={`/projects/${project.slug}`}
                   className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   aria-label={`${project.title} — view case study`}
                 >
@@ -212,7 +212,7 @@ export function RecruitersView() {
             <p className="mt-8 flex items-center gap-2 text-sm text-muted-foreground">
               <Sparkles className="h-4 w-4 text-primary" aria-hidden="true" />
               More projects and a full case-study archive live on the{' '}
-              <a href="#/projects" className="font-medium text-primary underline-offset-4 hover:underline">
+              <a href="/projects" className="font-medium text-primary underline-offset-4 hover:underline">
                 Projects page
               </a>
               .

@@ -21,7 +21,7 @@ import { cn } from '@/lib/utils'
 function AutomationCard({ caseStudy }: { caseStudy: AutomationCaseStudy }) {
   return (
     <a
-      href={`#/automation-lab/${caseStudy.slug}`}
+      href={`/automation-lab/${caseStudy.slug}`}
       className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       aria-label={`${caseStudy.title} — view workflow case study`}
     >
@@ -89,10 +89,10 @@ export function AutomationLabView() {
           </Reveal>
           <Reveal delay={0.1}>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <ArrowButton href="#/start-project" glow>
+              <ArrowButton href="/start-project" glow>
                 Implement This Workflow
               </ArrowButton>
-              <ArrowButton href="#/services/ai-automation" variant="secondary">
+              <ArrowButton href="/services/ai-automation" variant="secondary">
                 About the AI Automation Service
               </ArrowButton>
             </div>

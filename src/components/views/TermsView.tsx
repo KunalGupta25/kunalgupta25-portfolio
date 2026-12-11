@@ -50,6 +50,20 @@ const buildSections = (contact: { email: string }): LegalSectionData[] => [
     ],
   },
   {
+    id: 'payments-and-cancellations',
+    title: 'Payments and Cancellations',
+    paragraphs: [
+      'Prices, deliverables and payment schedules are set out in a written estimate before work starts. Cancellations, refunds and rescheduling are covered by the Refund & Cancellation Policy.',
+    ],
+  },
+  {
+    id: 'governing-law',
+    title: 'Governing Law',
+    paragraphs: [
+      'These terms are governed by the laws of India. Disputes that cannot be settled by talking them through are subject to the courts of India.',
+    ],
+  },
+  {
     id: 'changes-to-terms',
     title: 'Changes to Terms',
     paragraphs: [
@@ -69,5 +83,5 @@ const buildSections = (contact: { email: string }): LegalSectionData[] => [
 export function TermsView() {
   const { settings } = useSite()
   const sections = buildSections(settings)
-  return <LegalPage title="Terms of Service" updated="Jan 16, 2025" sections={sections} />
+  return <LegalPage title="Terms of Service" updated="Dec 10, 2026" sections={sections} />
 }

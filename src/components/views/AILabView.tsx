@@ -128,7 +128,7 @@ export function AILabView() {
             {experiments.map((experiment) => (
               <StaggerItem key={experiment.slug}>
                 <a
-                  href={experiment.href}
+                  href={experiment.href.replace(/^#\//, '/')}
                   className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   aria-label={`${experiment.title} — open experiment`}
                 >
@@ -193,8 +193,8 @@ export function AILabView() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <ArrowButton href="#/projects/ai-experiments">View the Experiments Project</ArrowButton>
-            <ArrowButton href="#/blog" variant="secondary">
+            <ArrowButton href="/projects/ai-experiments">View the Experiments Project</ArrowButton>
+            <ArrowButton href="/blog" variant="secondary">
               Read the Blog
             </ArrowButton>
           </div>

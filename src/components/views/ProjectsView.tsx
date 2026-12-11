@@ -23,7 +23,7 @@ const filters: Filter[] = ['All Projects', 'AI & Automation', 'Web Apps', 'Tools
 function ProjectGridCard({ project }: { project: Project }) {
   return (
     <a
-      href={`#/projects/${project.slug}`}
+      href={`/projects/${project.slug}`}
       className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       aria-label={`${project.title} — view project details`}
     >

@@ -62,7 +62,7 @@ export function ServicesView() {
             {serviceDetails.map((service) => (
               <StaggerItem key={service.slug}>
                 <a
-                  href={`#/services/${service.slug}`}
+                  href={`/services/${service.slug}`}
                   className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   aria-label={`${service.title} — view service details`}
                 >
@@ -147,10 +147,10 @@ export function ServicesView() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <ArrowButton href="#/start-project" glow>
+            <ArrowButton href="/start-project" glow>
               Start Your Project
             </ArrowButton>
-            <ArrowButton href="#/book-consultation" variant="secondary">
+            <ArrowButton href="/book-consultation" variant="secondary">
               Book a Consultation
             </ArrowButton>
           </div>
