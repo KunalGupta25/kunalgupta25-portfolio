@@ -2,6 +2,7 @@ import { timingSafeEqual } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/server/db'
 import { fail, readJson, str } from '@/lib/server/http'
+import { bookingData } from '@/lib/server/hooks'
 import { BOOKING_STATUSES, INVOICE_STATUSES, LEAD_STATUSES } from '@/lib/site-types'
 
 export const dynamic = 'force-dynamic'
@@ -19,6 +20,17 @@ export async function POST(request: Request) {
   const b = Buffer.from(key)
   if (a.length !== b.length || !timingSafeEqual(a, b)) return fail('Unauthorised', 401)
   const body = await readJson(request)
+  // Confirmed calls starting within the next `hours` that have not been reminded yet (used by the reminder workflow).
+  if (body?.action === 'bookings.upcoming') {
+    const hours = Math.min(168, Math.max(1, Number(body.hours) || 24))
+    const horizon = Date.now() + hours * 3_600_000
+    const rows = db().prepare("SELECT * FROM bookings WHERE status = 'Confirmed' AND reminded = 0").all() as Record<string, unknown>[]
+    const due = rows.map((b) => bookingData(b).booking).filter((b) => {
+      const start = Date.parse(b.startsAt)
+      return start > Date.now() && start <= horizon
+    })
+    return NextResponse.json({ bookings: due })
+  }
   const id = Number(body?.id)
   if (!body || !Number.isInteger(id)) return fail('Send a numeric id.')
   const status = str(body.status, 20)
@@ -27,6 +39,10 @@ export async function POST(request: Request) {
   const append = (column: string, table: string) =>
     db().prepare(`UPDATE ${table} SET ${column} = CASE WHEN ${column} = '' THEN ? ELSE ${column} || char(10) || ? END WHERE id = ?`)
       .run(`[${stamp}] ${note}`, `[${stamp}] ${note}`, id)
+  if (body.action === 'booking.reminded') {
+    db().prepare('UPDATE bookings SET reminded = 1 WHERE id = ?').run(id)
+    return NextResponse.json({ ok: true })
+  }
   const table = { 'lead.update': 'leads', 'booking.update': 'bookings', 'invoice.update': 'invoices' }[str(body.action, 20)]
   if (!table) return fail('Unknown action.')
   const allowed = { leads: LEAD_STATUSES, bookings: BOOKING_STATUSES, invoices: INVOICE_STATUSES }[table]!

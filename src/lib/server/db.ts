@@ -59,7 +59,7 @@ function open(): DatabaseSync {
   // Columns added after the first release. Existing databases are upgraded in place.
   const add: Record<string, string[]> = {
     leads: ['updated', 'phone', 'whatsapp', 'bestTime', 'timezone', 'notes'],
-    bookings: ['phone', 'whatsapp', 'bestTime', 'timezone', 'adminNote'],
+    bookings: ['phone', 'whatsapp', 'bestTime', 'timezone', 'adminNote', 'reminded INTEGER NOT NULL DEFAULT 0'],
     invoices: ['created', 'email', 'address', "items TEXT NOT NULL DEFAULT '[]'", 'taxRate REAL NOT NULL DEFAULT 0', 'notes', 'token'],
   }
   for (const [table, columns] of Object.entries(add)) {
