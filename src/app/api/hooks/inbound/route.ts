@@ -3,9 +3,16 @@ import { NextResponse } from 'next/server'
 import { db } from '@/lib/server/db'
 import { fail, readJson, str } from '@/lib/server/http'
 import { bookingData } from '@/lib/server/hooks'
+import { todayIST } from '@/lib/site-types'
 import { BOOKING_STATUSES, INVOICE_STATUSES, LEAD_STATUSES } from '@/lib/site-types'
 
 export const dynamic = 'force-dynamic'
+
+const DAY = 86_400_000
+const dayDiff = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / DAY)
+const invoiceRows = () => db().prepare("SELECT id, number, client, email, service, amount, due, status, token, reminders, lastReminded FROM invoices WHERE status = 'Pending' AND due <> ''").all() as Record<string, any>[]
+const withDays = (i: Record<string, any>, today: string) => ({ ...i, daysOverdue: dayDiff(i.due, today) })
+const confirmedBookings = () => (db().prepare("SELECT * FROM bookings WHERE status = 'Confirmed'").all() as Record<string, unknown>[]).map((b) => ({ ...bookingData(b).booking, followed: b.followed, reminded: b.reminded }))
 
 /**
  * Lets n8n (or anything else) write back into the admin. Send `Authorization: Bearer <INBOUND_WEBHOOK_KEY>` and
@@ -31,6 +38,34 @@ export async function POST(request: Request) {
     })
     return NextResponse.json({ bookings: due })
   }
+  const today = todayIST()
+  // Pending invoices past their due date that should get a payment reminder: at most 3, a week apart.
+  if (body?.action === 'invoices.overdue') {
+    const weekAgo = new Date(Date.now() - 7 * DAY).toISOString()
+    const due = invoiceRows().filter((i) => i.due < today && i.email && i.reminders < 3 && (!i.lastReminded || i.lastReminded <= weekAgo))
+    return NextResponse.json({ invoices: due.map((i) => withDays(i, today)) })
+  }
+  // Confirmed calls that ended in the last 3 days and have not had a follow-up email yet.
+  if (body?.action === 'bookings.finished') {
+    const done = confirmedBookings().filter((b) => !b.followed && Date.parse(b.endsAt) < Date.now() && Date.parse(b.endsAt) > Date.now() - 3 * DAY)
+    return NextResponse.json({ bookings: done })
+  }
+  // One summary of everything that needs attention, for the daily digest email.
+  if (body?.action === 'digest') {
+    const calls = confirmedBookings().filter((b) => Date.parse(b.endsAt) > Date.now() && Date.parse(b.startsAt) < Date.now() + 2 * DAY)
+    const waiting = (db().prepare("SELECT id, name, email, type, date, time, created FROM bookings WHERE status = 'Pending' AND date >= ? ORDER BY date, time").all(today)) as Record<string, any>[]
+    const staleBefore = new Date(Date.now() - 2 * DAY).toISOString()
+    const leads = (db().prepare("SELECT id, name, email, source, service, created FROM leads WHERE status = 'New' AND created < ? ORDER BY created").all(staleBefore)) as Record<string, any>[]
+    const unpaid = invoiceRows()
+    return NextResponse.json({
+      today,
+      upcomingCalls: calls,
+      pendingBookings: waiting,
+      untouchedLeads: leads,
+      overdueInvoices: unpaid.filter((i) => i.due < today).map((i) => withDays(i, today)),
+      dueSoonInvoices: unpaid.filter((i) => i.due >= today && dayDiff(today, i.due) <= 3),
+    })
+  }
   const id = Number(body?.id)
   if (!body || !Number.isInteger(id)) return fail('Send a numeric id.')
   const status = str(body.status, 20)
@@ -39,6 +74,14 @@ export async function POST(request: Request) {
   const append = (column: string, table: string) =>
     db().prepare(`UPDATE ${table} SET ${column} = CASE WHEN ${column} = '' THEN ? ELSE ${column} || char(10) || ? END WHERE id = ?`)
       .run(`[${stamp}] ${note}`, `[${stamp}] ${note}`, id)
+  if (body.action === 'booking.followed') {
+    db().prepare('UPDATE bookings SET followed = 1 WHERE id = ?').run(id)
+    return NextResponse.json({ ok: true })
+  }
+  if (body.action === 'invoice.reminded') {
+    db().prepare('UPDATE invoices SET reminders = reminders + 1, lastReminded = ? WHERE id = ?').run(new Date().toISOString(), id)
+    return NextResponse.json({ ok: true })
+  }
   if (body.action === 'booking.reminded') {
     db().prepare('UPDATE bookings SET reminded = 1 WHERE id = ?').run(id)
     return NextResponse.json({ ok: true })

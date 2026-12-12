@@ -59,8 +59,8 @@ function open(): DatabaseSync {
   // Columns added after the first release. Existing databases are upgraded in place.
   const add: Record<string, string[]> = {
     leads: ['updated', 'phone', 'whatsapp', 'bestTime', 'timezone', 'notes'],
-    bookings: ['phone', 'whatsapp', 'bestTime', 'timezone', 'adminNote', 'reminded INTEGER NOT NULL DEFAULT 0'],
-    invoices: ['created', 'email', 'address', "items TEXT NOT NULL DEFAULT '[]'", 'taxRate REAL NOT NULL DEFAULT 0', 'notes', 'token'],
+    bookings: ['phone', 'whatsapp', 'bestTime', 'timezone', 'adminNote', 'reminded INTEGER NOT NULL DEFAULT 0', 'followed INTEGER NOT NULL DEFAULT 0'],
+    invoices: ['created', 'email', 'address', "items TEXT NOT NULL DEFAULT '[]'", 'taxRate REAL NOT NULL DEFAULT 0', 'notes', 'token', 'reminders INTEGER NOT NULL DEFAULT 0', 'lastReminded'],
   }
   for (const [table, columns] of Object.entries(add)) {
     const have = (db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[]).map((c) => c.name)
