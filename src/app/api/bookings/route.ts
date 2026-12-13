@@ -4,6 +4,7 @@ import { parseContact } from '@/lib/server/contact'
 import { db } from '@/lib/server/db'
 import { bookingData, emit } from '@/lib/server/hooks'
 import { fail, isEmail, rateLimited, readJson, sameOrigin, str } from '@/lib/server/http'
+import { passesTurnstile } from '@/lib/server/turnstile'
 import { BOOKING_SLOTS, CALL_TYPE_VALUES } from '@/lib/site-types'
 
 export const dynamic = 'force-dynamic'
@@ -27,6 +28,7 @@ export async function POST(request: Request) {
   const body = await readJson(request)
   if (!body) return fail('Invalid request')
   if (str(body.website)) return NextResponse.json({ ok: true })
+  if (!(await passesTurnstile(body.turnstileToken))) return fail('Please complete the verification and try again.', 403)
   const contact = parseContact(body, true)
   if ('error' in contact) return fail(contact.error)
   const booking = {

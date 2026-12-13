@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { parseContact } from '@/lib/server/contact'
 import { db } from '@/lib/server/db'
 import { emit } from '@/lib/server/hooks'
+import { passesTurnstile } from '@/lib/server/turnstile'
 import { fail, isEmail, rateLimited, readJson, sameOrigin, str } from '@/lib/server/http'
 
 /** Contact messages and project briefs. Both land in the admin Leads list. */
@@ -11,6 +12,7 @@ export async function POST(request: Request) {
   const body = await readJson(request)
   if (!body) return fail('Invalid request')
   if (str(body.website)) return NextResponse.json({ ok: true }) // honeypot
+  if (!(await passesTurnstile(body.turnstileToken))) return fail('Please complete the verification and try again.', 403)
   const source = body.source === 'brief' ? 'brief' : 'contact'
   const contact = parseContact(body, source === 'brief')
   if ('error' in contact) return fail(contact.error)

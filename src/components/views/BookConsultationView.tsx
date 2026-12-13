@@ -23,7 +23,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
 import { Input } from '@/components/ui/input'
-import { Honeypot, postJson } from '@/components/site/forms'
+import { Honeypot, Turnstile, postJson } from '@/components/site/forms'
 import { ContactFields, contactError, contactPayload, emptyContact, type ContactState } from '@/components/site/ContactFields'
 import { BOOKING_SLOTS as TIME_SLOTS } from '@/lib/site-types'
 import { cn } from '@/lib/utils'
@@ -405,6 +405,7 @@ export function BookConsultationView() {
                 </div>
                 <ContactFields idPrefix="book" value={contact} onChange={setContact} phoneRequired timeRequired />
                 <Honeypot value={website} onChange={setWebsite} />
+                <Turnstile />
                 <h2 className="mt-3 flex items-center gap-2 font-display text-xl font-semibold tracking-tight">
                   <FileText className="h-5 w-5 text-primary" aria-hidden="true" />
                   Add Pre-Call Notes

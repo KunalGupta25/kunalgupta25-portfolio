@@ -94,6 +94,7 @@ export function ContentDialog({ kind, row, nextSort, mutate, onClose }: Props) {
   const [form, setForm] = useState(() => toForm(fields, { ...(row?.data ?? {}), slug: row?.slug ?? '' }))
   const [published, setPublished] = useState(row?.published ?? false)
   const [runUrl, setRunUrl] = useState(row?.hook?.url ?? '')
+  const [runSecret, setRunSecret] = useState('')
   const [tab, setTab] = useState(0)
   const [saving, setSaving] = useState(false)
 
@@ -106,7 +107,7 @@ export function ContentDialog({ kind, row, nextSort, mutate, onClose }: Props) {
       published,
       sort: row?.sort ?? nextSort,
       data: fromForm(fields, form),
-      ...(kind === 'automation' ? { runUrl } : {}),
+      ...(kind === 'automation' ? { runUrl, runSecret } : {}),
     }
     const done = await mutate('/api/admin/content', 'POST', body, 'Saved')
     setSaving(false)
@@ -151,6 +152,14 @@ export function ContentDialog({ kind, row, nextSort, mutate, onClose }: Props) {
                 <input className="h-10 w-full rounded-md border bg-background px-3 text-sm font-normal" value={runUrl}
                   onChange={(e) => setRunUrl(e.target.value)} placeholder="https://your-n8n/webhook/…" />
                 <span className="block text-xs font-normal text-muted-foreground">Private. Used by &quot;Run now&quot;.</span>
+              </label>
+            ) : null}
+            {kind === 'automation' && current.label === 'Basics' ? (
+              <label className="block space-y-1.5 text-sm font-medium">
+                Run webhook secret
+                <input type="password" autoComplete="new-password" className="h-10 w-full rounded-md border bg-background px-3 text-sm font-normal" value={runSecret}
+                  onChange={(e) => setRunSecret(e.target.value)} />
+                <span className="block text-xs font-normal text-muted-foreground">Optional. Signs the request. Leave blank to keep the saved one.</span>
               </label>
             ) : null}
           </div>

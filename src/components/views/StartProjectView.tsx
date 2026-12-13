@@ -32,7 +32,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Reveal } from '@/components/site/Reveal'
-import { Honeypot, postJson } from '@/components/site/forms'
+import { Honeypot, Turnstile, postJson } from '@/components/site/forms'
 import { ContactFields, contactError, contactPayload, emptyContact, type ContactState } from '@/components/site/ContactFields'
 import { cn } from '@/lib/utils'
 
@@ -690,6 +690,7 @@ export function StartProjectView() {
       </div>
       <ContactFields idPrefix="brief" value={contact} onChange={setContact} phoneRequired timeRequired />
       <Honeypot value={website} onChange={setWebsite} />
+      <Turnstile />
 
       <Card className="rounded-xl border-border">
         <CardContent className="p-6">

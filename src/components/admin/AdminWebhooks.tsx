@@ -48,6 +48,17 @@ export function AdminWebhooks() {
     log.reload()
   }
 
+  const retry = async () => {
+    try {
+      const { retried } = await adminFetch('/api/admin/webhook-retry', 'POST', {}) as { retried: number }
+      toast.success(retried ? `Retried ${retried} failed ${retried === 1 ? 'delivery' : 'deliveries'}` : 'Nothing to retry')
+    } catch (error) {
+      toast.error((error as Error).message)
+    }
+    hooks.reload()
+    log.reload()
+  }
+
   return (
     <div className="space-y-6">
       <div className="rounded-xl border bg-card p-5">
@@ -113,11 +124,15 @@ export function AdminWebhooks() {
           <code className="rounded bg-muted px-1">Authorization: Bearer &lt;INBOUND_WEBHOOK_KEY&gt;</code> and a body like:
         </p>
         <pre className="mt-2 overflow-x-auto rounded-lg bg-muted p-3 text-xs">{`{ "action": "lead.update", "id": 12, "status": "Contacted", "note": "Replied by email" }`}</pre>
-        <p className="mt-2 text-xs text-muted-foreground">Actions: lead.update, booking.update (status Confirmed or Cancelled), invoice.update. Set INBOUND_WEBHOOK_KEY in your environment first.</p>
+        <p className="mt-2 text-xs text-muted-foreground">Write: lead.update, booking.update (status Confirmed or Cancelled), invoice.update, booking.reminded, booking.followed, invoice.reminded. Read: bookings.upcoming, bookings.finished, invoices.overdue, digest. INBOUND_WEBHOOK_READ_KEY, if set, can only read.</p>
       </div>
 
       <div className="rounded-xl border bg-card p-5">
-        <h4 className="font-display text-xl">Recent deliveries</h4>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h4 className="font-display text-xl">Recent deliveries</h4>
+          <Button type="button" size="sm" variant="outline" onClick={retry}>Retry failed</Button>
+        </div>
+        <p className="mt-1 text-xs text-muted-foreground">A failed delivery is retried after 1, 5, 30, 120 and 360 minutes.</p>
         {log.data.length === 0 ? <p className="mt-2 text-sm text-muted-foreground">Nothing sent yet.</p> : (
           <ul className="mt-3 divide-y text-sm">
             {log.data.map((entry) => (
@@ -150,7 +165,7 @@ export function AdminWebhooks() {
               <div className="space-y-1.5">
                 <Label htmlFor="wh-secret">Secret (optional)</Label>
                 <Input id="wh-secret" value={form.secret} onChange={(e) => patch({ secret: e.target.value })}
-                  placeholder={form.hasSecret ? 'A secret is saved. Type to replace it.' : 'Sent as the x-webhook-secret header'} />
+                  placeholder={form.hasSecret ? 'A secret is saved. Type to replace it.' : 'Signs each request (x-webhook-signature)'} />
                 {form.hasSecret ? <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={form.clearSecret} onChange={(e) => patch({ clearSecret: e.target.checked })} />Remove the saved secret</label> : null}
               </div>
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.enabled} onChange={(e) => patch({ enabled: e.target.checked })} />Enabled</label>

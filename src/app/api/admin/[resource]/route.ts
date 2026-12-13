@@ -5,7 +5,7 @@ import { db } from '@/lib/server/db'
 import { getSettings } from '@/lib/server/site'
 import { fail, isEmail, readJson, sameOrigin, str } from '@/lib/server/http'
 import { cleanPhone } from '@/lib/server/contact'
-import { bookingData, deliver, emit, isHttpUrl } from '@/lib/server/hooks'
+import { bookingData, deliver, drainOutbox, emit, isAllowedUrl } from '@/lib/server/hooks'
 import { importMedia, mediaDb } from '@/lib/server/media'
 import { slotState, validDate } from '@/lib/server/availability'
 import { normaliseContent, normaliseSettings, CONTENT_KINDS } from '@/lib/server/validate'
@@ -50,6 +50,24 @@ function recentActivity() {
       id: `i${i.id}`, text: `Invoice ${i.number} recorded — ${i.client} (${i.status})`, at: String(i.created) })),
     ...content.map((c, n) => ({ id: `c${n}`, text: `${label[c.kind]} updated — ${JSON.parse(c.data).title}`, at: c.updated })),
   ].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 5)
+}
+
+/** Test data shaped like the real payload of each event, so field mappings can be built from it. */
+function sampleEvent(event: string): Record<string, unknown> {
+  const client = { name: 'Test Client', email: 'test@example.com', phone: '+919876543210' }
+  const today = new Date().toISOString().slice(0, 10)
+  if (event.startsWith('booking')) {
+    const date = new Date(Date.now() + 2 * 86_400_000).toISOString().slice(0, 10)
+    const booking = bookingData({ id: 0, ...client, whatsapp: client.phone, bestTime: 'Evening (4 – 8 PM)', type: 'project-discussion',
+      date, time: '10:00 AM', notes: 'Test event from the admin panel', status: 'Pending' })
+    return event === 'booking.updated' ? { ...booking, previousStatus: 'Pending', previousDate: date, previousTime: '10:00 AM' } : booking
+  }
+  if (event.startsWith('invoice'))
+    return { invoice: { id: 0, number: 'TEST-001', client: client.name, email: client.email, address: '', service: 'Test service', amount: 1000,
+      items: JSON.stringify([{ description: 'Test service', qty: 1, rate: 1000 }]), taxRate: 0, notes: 'Test event from the admin panel',
+      status: event === 'invoice.paid' ? 'Paid' : 'Pending', issued: today, due: today, created: new Date().toISOString(), token: 'test-token' } }
+  const lead = { id: 0, source: event === 'brief.created' ? 'brief' : 'contact', ...client, company: '', service: 'Test service', message: 'Test event from the admin panel', status: 'New' }
+  return event === 'lead.updated' ? { lead, previousStatus: 'New' } : { lead }
 }
 
 async function guard(request: Request) {
@@ -155,7 +173,7 @@ export async function POST(request: Request, { params }: Context) {
     const url = str(body.url, 600)
     if (!name) return fail('Give the webhook a name.')
     if (!WEBHOOK_EVENTS.some((e) => e.value === event)) return fail('Choose which event triggers it.')
-    if (!isHttpUrl(url)) return fail('The URL must start with https:// (or http:// for a local n8n).')
+    if (!isAllowedUrl(url)) return fail('Use an https:// URL. Plain http:// is only allowed for a local or private-network n8n.')
     const enabled = body.enabled === false ? 0 : 1
     if (id) {
       // A blank secret keeps the stored one; send clearSecret to remove it.
@@ -169,12 +187,16 @@ export async function POST(request: Request, { params }: Context) {
     return ok({ id: Number(created.lastInsertRowid) })
   }
 
+  if (resource === 'webhook-retry') {
+    const result = db().prepare('UPDATE webhook_outbox SET failed = 0, attempts = 0, nextAttempt = ? WHERE failed = 1').run(Date.now())
+    await drainOutbox()
+    return ok({ retried: Number(result.changes) })
+  }
+
   if (resource === 'webhook-test') {
     const hook = db().prepare('SELECT * FROM webhooks WHERE id = ?').get(Number(body.id)) as { id: number; name: string; url: string; secret: string; event: string } | undefined
     if (!hook) return fail('Not found', 404)
-    const sample = hook.event.startsWith('booking') ? bookingData({ id: 0, name: 'Test Client', email: 'test@example.com', phone: '+919876543210', whatsapp: '+919876543210',
-      bestTime: 'Evening (4 – 8 PM)', type: 'project-discussion', date: new Date(Date.now() + 2 * 86_400_000).toISOString().slice(0, 10), time: '10:00 AM', notes: 'Test event from the admin panel', status: 'Pending' })
-      : { lead: { id: 0, name: 'Test Client', email: 'test@example.com', phone: '+919876543210', message: 'Test event from the admin panel' } }
+    const sample = sampleEvent(hook.event)
     const result = await deliver(hook, hook.event === '*' ? 'test' : hook.event, { test: true, ...sample })
     return result.ok ? ok({ detail: result.detail }) : fail(`The webhook failed: ${result.detail}`, 502)
   }
@@ -188,7 +210,7 @@ export async function POST(request: Request, { params }: Context) {
     const original = str(body.originalSlug, 80)
     const sort = Number.isInteger(body.sort) ? Number(body.sort) : 0
     const runUrl = str(body.runUrl, 500)
-    if (kind === 'automation' && runUrl && !/^https?:\/\//i.test(runUrl)) return fail('The webhook URL must start with https://')
+    if (kind === 'automation' && runUrl && !isAllowedUrl(runUrl)) return fail('Use an https:// webhook URL. Plain http:// is only allowed for a local or private-network n8n.')
     const clash = db().prepare('SELECT 1 FROM content WHERE kind = ? AND slug = ?').get(kind, item.slug)
     if (clash && item.slug !== original) return fail('Another item already uses that web address (slug).', 409)
     db().exec('BEGIN IMMEDIATE')
@@ -204,6 +226,9 @@ export async function POST(request: Request, { params }: Context) {
         if (original && original !== item.slug) db().prepare('UPDATE automation_hooks SET slug = ? WHERE slug = ?').run(item.slug, original)
         if (typeof body.runUrl === 'string')
           db().prepare('INSERT INTO automation_hooks (slug, url) VALUES (?, ?) ON CONFLICT (slug) DO UPDATE SET url = excluded.url').run(item.slug, runUrl)
+        // A blank secret keeps the stored one.
+        if (str(body.runSecret, 200))
+          db().prepare('UPDATE automation_hooks SET secret = ? WHERE slug = ?').run(str(body.runSecret, 200), item.slug)
       }
       if (kind === 'post' && original && original !== item.slug) db().prepare('UPDATE views SET slug = ? WHERE slug = ?').run(item.slug, original)
       db().exec('COMMIT')
@@ -241,19 +266,10 @@ export async function POST(request: Request, { params }: Context) {
 
   if (resource === 'run') {
     const slug = str(body.slug, 80)
-    const hook = db().prepare('SELECT url FROM automation_hooks WHERE slug = ?').get(slug) as { url: string } | undefined
+    const hook = db().prepare('SELECT url, secret FROM automation_hooks WHERE slug = ?').get(slug) as { url: string; secret: string } | undefined
     if (!hook?.url) return fail('Add a run webhook URL to this automation first.')
-    try {
-      const response = await fetch(hook.url, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ event: 'manual-run', automation: slug }),
-        signal: AbortSignal.timeout(10_000),
-      })
-      if (!response.ok) return fail(`The webhook answered with status ${response.status}.`, 502)
-    } catch {
-      return fail('Could not reach the webhook.', 502)
-    }
+    const result = await deliver({ id: 0, name: `Run: ${slug}`, url: hook.url, secret: hook.secret }, 'manual-run', { automation: slug })
+    if (!result.ok) return fail(`The webhook failed: ${result.detail}`, 502)
     db().prepare('UPDATE automation_hooks SET runs = runs + 1, last_run = ? WHERE slug = ?').run(new Date().toISOString(), slug)
     return ok()
   }
@@ -316,6 +332,8 @@ export async function PATCH(request: Request, { params }: Context) {
         set.time = time
         // Rescheduling onto a blocked slot is refused; the admin can remove the block first.
         const moved = date !== before.date || time !== before.time
+        // A new slot needs its own reminder and follow-up.
+        if (moved) { set.reminded = 0; set.followed = 0 }
         if (moved && slotState(date).blocked.includes(time)) problem ||= 'That slot is blocked in Availability.'
       }
     }
@@ -360,7 +378,10 @@ export async function DELETE(request: Request, { params }: Context) {
     return result.changes ? ok() : fail('Not found', 404)
   }
   if (!['leads', 'bookings', 'invoices', 'blocks', 'webhooks'].includes(resource)) return fail('Not found', 404)
-  if (resource === 'webhooks') db().prepare('DELETE FROM webhook_log WHERE hook = ?').run(Number(query.get('id')))
+  if (resource === 'webhooks') {
+    db().prepare('DELETE FROM webhook_log WHERE hook = ?').run(Number(query.get('id')))
+    db().prepare('DELETE FROM webhook_outbox WHERE hook = ?').run(Number(query.get('id')))
+  }
   const result = db().prepare(`DELETE FROM ${resource} WHERE id = ?`).run(Number(query.get('id')))
   return result.changes ? ok() : fail('Not found', 404)
 }

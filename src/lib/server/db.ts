@@ -47,6 +47,9 @@ function open(): DatabaseSync {
     CREATE TABLE IF NOT EXISTS webhook_log (
       id INTEGER PRIMARY KEY, hook INTEGER NOT NULL, name TEXT NOT NULL, event TEXT NOT NULL,
       ok INTEGER NOT NULL, detail TEXT NOT NULL DEFAULT '', created TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS webhook_outbox (
+      id INTEGER PRIMARY KEY, hook INTEGER NOT NULL, event TEXT NOT NULL, payload TEXT NOT NULL, deliveryId TEXT NOT NULL,
+      attempts INTEGER NOT NULL DEFAULT 0, nextAttempt INTEGER NOT NULL, failed INTEGER NOT NULL DEFAULT 0, created TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS oauth_clients (
       id TEXT PRIMARY KEY, name TEXT NOT NULL, redirect_uris TEXT NOT NULL, created INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS oauth_codes (
@@ -60,6 +63,7 @@ function open(): DatabaseSync {
   const add: Record<string, string[]> = {
     leads: ['updated', 'phone', 'whatsapp', 'bestTime', 'timezone', 'notes'],
     bookings: ['phone', 'whatsapp', 'bestTime', 'timezone', 'adminNote', 'reminded INTEGER NOT NULL DEFAULT 0', 'followed INTEGER NOT NULL DEFAULT 0'],
+    automation_hooks: ['secret'],
     invoices: ['created', 'email', 'address', "items TEXT NOT NULL DEFAULT '[]'", 'taxRate REAL NOT NULL DEFAULT 0', 'notes', 'token', 'reminders INTEGER NOT NULL DEFAULT 0', 'lastReminded'],
   }
   for (const [table, columns] of Object.entries(add)) {

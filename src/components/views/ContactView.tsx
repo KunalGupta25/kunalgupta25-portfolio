@@ -30,7 +30,7 @@ import {
 } from '@/components/ui/select'
 import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
-import { Honeypot, postJson } from '@/components/site/forms'
+import { Honeypot, Turnstile, postJson } from '@/components/site/forms'
 import { ContactFields, contactError, contactPayload, emptyContact, type ContactState } from '@/components/site/ContactFields'
 
 /* ------------------------------- Validation ------------------------------- */
@@ -211,6 +211,7 @@ export function ContactView() {
                   aria-label="Contact form"
                 >
                   <Honeypot value={website} onChange={setWebsite} />
+                  <Turnstile />
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div className="flex flex-col gap-2">
                       <Label htmlFor="contact-name">Your Name</Label>

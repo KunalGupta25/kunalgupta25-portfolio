@@ -48,13 +48,23 @@ The admin password needs at least 8 characters. Use a unique one.
 
 ## Webhooks (n8n)
 
-Admin → **Webhooks** holds as many slots as you like. Each has a trigger, a URL and an optional secret (sent as `x-webhook-secret`). Events: `booking.created`, `booking.updated`, `contact.created`, `brief.created`, `lead.updated`, `invoice.created`, `invoice.paid`, or `*` for all. Every call is a JSON POST: `{ "event": "...", "sentAt": "...", "booking": {...} }` (or `lead` / `invoice`). A booking carries `startsAt`, `endsAt` (UTC ISO) and `timeZone: "Asia/Kolkata"`, so a Google Calendar node can use them directly. Use **Send test** to try a slot; the last 40 deliveries are listed.
+Admin → **Webhooks** holds as many slots as you like. Each has a trigger, a URL and an optional secret. Events: `booking.created`, `booking.updated`, `contact.created`, `brief.created`, `lead.updated`, `invoice.created`, `invoice.paid`, or `*` for all. Every call is a JSON POST: `{ "event": "...", "sentAt": "...", "booking": {...} }` (or `lead` / `invoice`). A booking carries `startsAt`, `endsAt` (UTC ISO) and `timeZone: "Asia/Kolkata"`, so a Google Calendar node can use them directly. Use **Send test** to try a slot; the last 40 deliveries are listed.
+
+**Delivery.** A failed call is retried after 1, 5, 30, 120 and 360 minutes, then kept until you press **Retry failed**. Every call has a `deliveryId` (also the `x-webhook-id` header) that stays the same across retries, so a workflow can skip repeats. Redirects are not followed, so use the final URL. URLs must be `https://`; plain `http://` works only for local or private-network hosts.
+
+**Verifying calls.** With a secret set, `x-webhook-signature` is `sha256=` plus the HMAC-SHA256 of `<x-webhook-timestamp>.<raw body>`. Reject old timestamps. The plain `x-webhook-secret` header is still sent for existing workflows.
+
+Private admin fields (booking notes written by you, lead notes and value) are not sent. "Run now" uses the same signing and log, without retries.
 
 Example workflows:
 - **Consultation:** Webhook (`booking.created`) → Google Calendar "Create event" (start `{{$json.body.booking.startsAt}}`) → Send Email to `booking.email` → Discord message → HTTP Request back to the site to confirm.
 - **Contact form:** Webhook (`contact.created`) → Send Email to the visitor → HTTP Request to `/api/hooks/inbound` to record the reply.
 
-To write back, set `INBOUND_WEBHOOK_KEY` in `.env`, then POST to `/api/hooks/inbound` with `Authorization: Bearer <key>` and `{ "action": "lead.update" | "booking.update" | "invoice.update", "id": 12, "status": "Contacted", "note": "Replied by email" }`. A `note` is appended to the lead's notes (or the booking's private note).
+To write back, set `INBOUND_WEBHOOK_KEY` in `.env`, then POST to `/api/hooks/inbound` with `Authorization: Bearer <key>` and `{ "action": "lead.update" | "booking.update" | "invoice.update", "id": 12, "status": "Contacted", "note": "Replied by email" }`. A `note` is appended to the lead's notes (or the booking's private note), and on invoices to the notes printed on the PDF. A status change fires `booking.updated`, `lead.updated` or `invoice.paid`, so don't also send that email from the workflow that made the change.
+
+Other actions: `booking.reminded`, `booking.followed` and `invoice.reminded` (with `id`); `bookings.upcoming` (optional `hours`), `bookings.finished`, `invoices.overdue` and `digest` (read only). Set `INBOUND_WEBHOOK_READ_KEY` for a key limited to the read actions.
+
+**Spam protection.** Set `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` to require Cloudflare Turnstile on the booking, contact and project forms.
 
 ## Availability and invoices
 
